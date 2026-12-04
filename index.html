@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Księgi gruntowe Państwa Wielkoporębskiego — Indeks i źródła</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=Marck+Script&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf9;
+      --surface-alt: #efeae0;
+      --ink: #231f1a;
+      --muted: #665e53;
+      --border: #ddd4c3;
+      --accent: #6e3b1e;
+      --accent-hover: #532b14;
+      --accent-soft: #f4e8df;
+      --tag-bg: #e7efe8;
+      --tag-ink: #244b32;
+      --warn-bg: #fbf2de;
+      --warn-ink: #6d4c13;
+      --highlight: #ffe49e;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(35, 31, 26, 0.06);
+      --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'EB Garamond', Georgia, serif;
+      --font-script: 'Marck Script', 'EB Garamond', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 72ch;
+    }
+
+    .stats-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #e2cbb9;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-alt);
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .guide-box {
+      margin-top: 16px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .guide-item strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--ink);
+    }
+
+    .examples-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .examples-bar span.label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .chip-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover,
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 42px 13px 16px;
+      font-size: 1.02rem;
+      font-family: var(--font-ui);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(110, 59, 30, 0.12);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      line-height: 1;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    select.filter-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-family: var(--font-ui);
+    }
+
+    .toggles-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .more-filters-toggle {
+      margin-top: 12px;
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .more-filters-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .more-filters-drawer.open {
+      display: block;
+    }
+
+    .timeline-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .range-readout {
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .histogram {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 58px;
+      padding: 6px 4px 2px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .hist-bar {
+      flex: 1;
+      min-width: 2px;
+      background: #c7b8a3;
+      border-radius: 2px 2px 0 0;
+      transition: background 0.15s ease;
+    }
+
+    .hist-bar.in-range {
+      background: var(--accent);
+    }
+
+    .dual-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .dual-sliders {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-wrap label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    input[type='range'] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .timeline-footer {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .entry-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-book {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .badge-book:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .badge-place {
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+    }
+
+    .badge-recon {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .entry-date-page {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .participants-line {
+      font-size: 1.04rem;
+      margin: 6px 0 10px;
+      line-height: 1.5;
+    }
+
+    .participants-line .married-surname {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .entry-content {
+      margin: 6px 0 10px;
+      font-size: 0.96rem;
+    }
+
+    .entry-notes {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      margin: 8px 0 12px;
+    }
+
+    .glossary-hint {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .recon-note {
+      font-size: 0.84rem;
+      color: var(--warn-ink);
+      background: var(--warn-bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .relations-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+    }
+
+    .rel-label {
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .rel-link-btn {
+      display: inline-block;
+      margin: 2px 6px 4px 0;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid #d5c5b2;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .rel-link-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    mark {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .load-more-wrap {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 15, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--accent);
+    }
+
+    .modal-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .modal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .transcript-paper {
+      background: #fbf7ee;
+      border: 1px solid #e2d6be;
+      border-radius: 10px;
+      padding: 22px 24px;
+      box-shadow: inset 0 0 24px rgba(139, 99, 52, 0.06);
+    }
+
+    .transcript-paper.period-script {
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      line-height: 1.65;
+      color: #261b12;
+    }
+
+    .transcript-paper.period-serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.24rem;
+      line-height: 1.72;
+      color: #261b12;
+    }
+
+    .transcript-paper.plain-readable {
+      font-family: var(--font-ui);
+      font-style: normal;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .transcript-paper p {
+      margin: 0 0 14px;
+    }
+
+    .transcript-paper p:last-child {
+      margin-bottom: 0;
+    }
+
+    .scan-viewer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .scan-stage {
+      text-align: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .scan-stage img {
+      max-width: 100%;
+      max-height: 62vh;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .scan-stage iframe {
+      width: 100%;
+      height: 58vh;
+      border: 0;
+      border-radius: 6px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 id="heroTitle">Księgi gruntowe Państwa Wielkoporębskiego</h1>
+          <p class="subtitle" id="heroSubtitle">
+            Przeglądarka dawnych wpisów majątkowych, rodzinnych i sądowych dla mieszkańców, badaczy oraz osób rozpoczynających poszukiwania genealogiczne.
+          </p>
+        </div>
+        <div class="hero-right">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="pl">PL</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <div class="stats-pill" id="totalStatsPill">Ładowanie indeksu…</div>
+        </div>
+      </div>
+
+      <div class="guide-box">
+        <div class="guide-grid">
+          <div class="guide-item">
+            <strong id="guide1Title">1. Jak czytać nazwiska?</strong>
+            <span id="guide1Text">W polu uczestników <em>kursywa</em> oznacza nazwisko kobiety po mężu (np. nazwisko męża po nazwisku panieńskim lub rodowym).</span>
+          </div>
+          <div class="guide-item">
+            <strong id="guide2Title">2. Skąd pochodzą starsze księgi?</strong>
+            <span id="guide2Text">Księgi starsze niż X oraz Księga XI nie mają zachowanych skanów — ich wpisy odtworzono na podstawie wzmianek w innych księgach.</span>
+          </div>
+          <div class="guide-item">
+            <strong id="guide3Title">3. Transkrypcje i powiązania</strong>
+            <span id="guide3Text">Pełne odpisy aktów otwierają się w tym samym oknie w stylizowanym kroju pisma, a powiązane wpisy pozwalają przejść do dalszych losów sprawy.</span>
+          </div>
+        </div>
+
+        <div class="examples-bar">
+          <span class="label" id="examplesLabel">Przykłady na start:</span>
+          <button type="button" class="chip-btn" data-example-q="Krzan" id="exKrzan">Nazwisko: Krzan</button>
+          <button type="button" class="chip-btn" data-example-place="Konina" id="exKonina">Miejscowość: Konina</button>
+          <button type="button" class="chip-btn" data-example-q="wianowy" id="exWiano">Zapis wianowy</button>
+          <button type="button" class="chip-btn" data-example-q="spłat" id="exSplata">Spłat majątku</button>
+          <button type="button" class="chip-btn" id="resetAllBtn">Wyczyść wszystko</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-panel" aria-label="Search and filters">
+      <div class="search-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Wpisz nazwisko, imię, miejscowość, treść lub hasło z uwag (np. Krzan, Poręba Wielka, testament)…"
+          autocomplete="off"
+        />
+        <button type="button" class="clear-btn" id="clearSearchBtn" title="Wyczyść wyszukiwanie">×</button>
+      </div>
+
+      <div class="filters-row">
+        <div>
+          <select id="placeFilter" class="filter-select" aria-label="Locality filter">
+            <option value="">Wszystkie miejscowości</option>
+          </select>
+        </div>
+
+        <div class="toggles-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="onlyTranscriptsToggle" />
+            <span id="lblOnlyTranscripts">Tylko z transkrypcją</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="onlyRelationsToggle" />
+            <span id="lblOnlyRelations">Tylko z powiązanymi wpisami</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="onlyScansToggle" />
+            <span id="lblOnlyScans">Tylko ze skanami</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="button" class="more-filters-toggle" id="moreFiltersBtn">
+        Więcej filtrów (księga)
+      </button>
+      <div class="more-filters-drawer" id="moreFiltersDrawer">
+        <label for="bookFilter" id="lblBookFilter" style="display:block;font-size:0.84rem;color:var(--muted);margin-bottom:4px;">
+          Zawęź do konkretnej księgi:
+        </label>
+        <select id="bookFilter" class="filter-select" style="max-width:360px;">
+          <option value="">Wszystkie księgi</option>
+        </select>
+      </div>
+
+      <div class="timeline-box">
+        <div class="timeline-header">
+          <span class="timeline-title" id="timelineTitle">Oś czasu wpisów</span>
+          <span class="range-readout" id="yearRangeLabel">Zakres: —</span>
+        </div>
+
+        <div class="histogram" id="yearHistogram" aria-hidden="true"></div>
+
+        <div class="dual-sliders">
+          <div class="slider-wrap">
+            <label for="yearFromSlider"><span id="lblYearFrom">Rok początkowy:</span> <strong id="yearFromVal">—</strong></label>
+            <input type="range" id="yearFromSlider" min="1750" max="1875" value="1750" />
+          </div>
+          <div class="slider-wrap">
+            <label for="yearToSlider"><span id="lblYearTo">Rok końcowy:</span> <strong id="yearToVal">—</strong></label>
+            <input type="range" id="yearToSlider" min="1750" max="1875" value="1875" />
+          </div>
+        </div>
+
+        <div class="timeline-footer">
+          <label class="toggle-label">
+            <input type="checkbox" id="includeUndatedToggle" checked />
+            <span id="lblIncludeUndated">Uwzględniaj także wpisy bez daty w wpisie</span>
+          </label>
+          <button type="button" class="chip-btn" id="resetYearBtn">Cały zakres lat</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-meta">
+      <div id="resultsCount">Przygotowywanie wyników…</div>
+      <div id="activeFiltersSummary"></div>
+    </div>
+
+    <main class="cards-list" id="cardsContainer"></main>
+
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button type="button" class="btn btn-primary" id="loadMoreBtn">Pokaż więcej wpisów</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Podgląd</h2>
+          <div class="modal-meta" id="modalMeta"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn" id="modalBackBtn" style="display:none;">← Wróć</button>
+          <button type="button" class="btn" id="modalCloseBtn">Zamknij</button>
+        </div>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynW5LsBKgNMaacilsc5-dUDtTrEu8A0rgL8wjGgVTtpIg-8bUUTdMFZ9I1tQmdnc6YPw/exec';
+
+    const I18N = {
+      pl: {
+        pageTitle: 'Księgi gruntowe Państwa Wielkoporębskiego — Indeks i źródła',
+        heroTitle: 'Księgi gruntowe Państwa Wielkoporębskiego',
+        heroSubtitle: 'Przeglądarka dawnych wpisów majątkowych, rodzinnych i sądowych dla mieszkańców, badaczy oraz osób rozpoczynających poszukiwania genealogiczne.',
+        loading: 'Ładowanie indeksu…',
+        statsFmt: (entries, books) => `${entries} wpisów • ${books} ksiąg`,
+        guide1Title: '1. Jak czytać nazwiska?',
+        guide1Text: 'W polu uczestników <em>kursywa</em> oznacza nazwisko kobiety po mężu.',
+        guide2Title: '2. Skąd pochodzą starsze księgi?',
+        guide2Text: 'Księgi starsze niż X oraz Księga XI nie mają zachowanych skanów — ich wpisy odtworzono na podstawie wzmianek w innych księgach.',
+        guide3Title: '3. Transkrypcje i powiązania',
+        guide3Text: 'Pełne odpisy aktów otwierają się w tym samym oknie w stylizowanym kroju pisma, a powiązane wpisy pozwalają przejść do dalszych losów sprawy.',
+        examplesLabel: 'Przykłady na start:',
+        exKrzan: 'Nazwisko: Krzan',
+        exKonina: 'Miejscowość: Konina',
+        exWiano: 'Zapis wianowy',
+        exSplata: 'Spłat majątku',
+        resetAll: 'Wyczyść wszystko',
+        searchPlaceholder: 'Wpisz nazwisko, imię, miejscowość, treść lub hasło z uwag (np. Krzan, Poręba Wielka, testament)…',
+        clearSearchTitle: 'Wyczyść wyszukiwanie',
+        allPlaces: 'Wszystkie miejscowości',
+        allBooks: 'Wszystkie księgi',
+        reconstructedSuffix: 'zrekonstruowana',
+        onlyTranscripts: 'Tylko z transkrypcją',
+        onlyRelations: 'Tylko z powiązanymi wpisami',
+        onlyScans: 'Tylko ze skanami',
+        moreFilters: 'Więcej filtrów (księga)',
+        lblBookFilter: 'Zawęź do konkretnej księgi:',
+        timelineTitle: 'Oś czasu wpisów',
+        lblYearFrom: 'Rok początkowy:',
+        lblYearTo: 'Rok końcowy:',
+        yearSingle: (y) => `Rok: ${y}`,
+        yearRange: (a, b) => `Zakres: ${a} – ${b}`,
+        includeUndated: 'Uwzględniaj także wpisy bez daty w wpisie',
+        resetYear: 'Cały zakres lat',
+        foundCount: (n) => `Znaleziono ${n} wpisów`,
+        activeFiltersPrefix: 'Aktywne filtry: ',
+        filterPhrase: (q) => `fraza: „${q}”`,
+        filterPlace: (p) => `miejscowość: ${p}`,
+        filterBook: (b) => `księga: ${b}`,
+        filterTr: 'tylko z transkrypcją',
+        filterRel: 'tylko z powiązanymi',
+        filterScan: 'tylko ze skanami',
+        noResultsTitle: 'Brak wpisów spełniających bieżące kryteria',
+        noResultsHint: 'Spróbuj poszerzyć zakres lat na osi czasu, włączyć wpisy bez daty albo wyczyścić filtry.',
+        loadMore: (shown, total) => `Pokaż więcej wpisów (wyświetlono ${shown} z ${total})`,
+        reconBadge: 'Księga zrekonstruowana',
+        reconNoteDefault: 'Księga bez zachowanych skanów — wpis ułożony na podstawie wzmianek w innych księgach.',
+        noDateLabel: 'Data nieokreślona w wpisie',
+        entryNr: (nr) => `Nr wpisu: ${nr}`,
+        pageNr: (p) => `Strona: ${p}`,
+        bookTooltip: 'Kliknij, aby filtrować po tej księdze',
+        participantsLabel: 'Uczestnicy:',
+        contentLabel: 'Treść / regest:',
+        notesLabel: 'Uwagi:',
+        relationsHeader: 'Odsyłacze w księgach:',
+        relOutPrefix: 'Powiązany wpis: ',
+        relInPrefix: 'Wspomniany też w: ',
+        readTranscriptSingle: 'Czytaj transkrypcję w tym oknie',
+        readTranscriptMulti: (i) => `Czytaj transkrypcję (${i})`,
+        viewScansSingle: 'Zobacz skan aktu',
+        viewScansMulti: (n) => `Zobacz skany (${n} str.)`,
+        closeBtn: 'Zamknij',
+        backBtn: '← Wróć',
+        loadingTranscript: 'Wczytywanie treści transkrypcji z Dokumentu Google…',
+        fontLabel: 'Krój pisma:',
+        fontScript: 'Pismo odręczne z epoki',
+        fontSerifItalic: 'Dawna antykwa pochylona',
+        fontPlain: 'Zwykły czytelny tekst',
+        prevScan: '← Poprzedni skan',
+        nextScan: 'Następny skan →',
+        scanCounter: (i, n, name) => `Skan ${i} z ${n} (${name})`,
+        focusInList: 'Pokaż wpis na głównej liście',
+        nextRelationsHeader: 'Kolejne powiązania:',
+        glossary: {
+          'zapis wianowy': 'dawne rozporządzenie majątkowe (często związane z małżeństwem lub posagiem/wianem).',
+          'spłat': 'spłata części majątku lub udziałów rodzinnych.',
+          'podział majątku': 'rozdzielenie gruntów, budynków lub majątku między współwłaścicieli.',
+          'testament': 'ostatnia wola określająca przekazanie majątku lub obowiązków.',
+          'zastaw majątku': 'oddanie gruntu lub prawa w zastaw jako zabezpieczenie.',
+          'dyspartyment': 'dawny podział ciężarów lub świadczeń (np. podwód/fur).'
+        }
+      },
+      en: {
+        pageTitle: 'Land Registers of the Poręba Wielka Estate — Index & Sources',
+        heroTitle: 'Land Registers of the Poręba Wielka Estate',
+        heroSubtitle: 'Search and source viewer for historical property, family, and court entries for descendants, local researchers, and beginners.',
+        loading: 'Loading index…',
+        statsFmt: (entries, books) => `${entries} entries • ${books} books`,
+        guide1Title: '1. How to read names?',
+        guide1Text: 'In participants, <em>italics</em> mark a woman’s married surname.',
+        guide2Title: '2. Reconstructed early books',
+        guide2Text: 'Books earlier than X and Book XI have no surviving scans — entries were reconstructed from references in other books.',
+        guide3Title: '3. Transcripts & cross-references',
+        guide3Text: 'Full transcripts open in the same window in a period-styled typeface; cross-references jump to related entries.',
+        examplesLabel: 'Quick examples:',
+        exKrzan: 'Surname: Krzan',
+        exKonina: 'Village: Konina',
+        exWiano: 'Zapis wianowy',
+        exSplata: 'Spłat majątku',
+        resetAll: 'Reset all',
+        searchPlaceholder: 'Search surname, given name, village, summary, or notes (e.g., Krzan, Poręba Wielka, testament)…',
+        clearSearchTitle: 'Clear search',
+        allPlaces: 'All localities',
+        allBooks: 'All books',
+        reconstructedSuffix: 'reconstructed',
+        onlyTranscripts: 'Transcripts only',
+        onlyRelations: 'Cross-referenced only',
+        onlyScans: 'Scans only',
+        moreFilters: 'More filters (book)',
+        lblBookFilter: 'Filter by specific book:',
+        timelineTitle: 'Timeline',
+        lblYearFrom: 'Start year:',
+        lblYearTo: 'End year:',
+        yearSingle: (y) => `Year: ${y}`,
+        yearRange: (a, b) => `Range: ${a} – ${b}`,
+        includeUndated: 'Include entries without a recorded date',
+        resetYear: 'Full year range',
+        foundCount: (n) => `${n} entries found`,
+        activeFiltersPrefix: 'Active filters: ',
+        filterPhrase: (q) => `query: “${q}”`,
+        filterPlace: (p) => `locality: ${p}`,
+        filterBook: (b) => `book: ${b}`,
+        filterTr: 'transcripts only',
+        filterRel: 'cross-referenced only',
+        filterScan: 'scans only',
+        noResultsTitle: 'No entries match the current filters',
+        noResultsHint: 'Widen the timeline year range, include undated entries, or reset filters.',
+        loadMore: (shown, total) => `Show more entries (${shown} of ${total} shown)`,
+        reconBadge: 'Reconstructed book',
+        reconNoteDefault: 'Book without surviving scans — entry reconstructed from references in other books.',
+        noDateLabel: 'Date not specified in entry',
+        entryNr: (nr) => `Entry #: ${nr}`,
+        pageNr: (p) => `Page: ${p}`,
+        bookTooltip: 'Click to filter by this book',
+        participantsLabel: 'Participants:',
+        contentLabel: 'Summary / text:',
+        notesLabel: 'Notes:',
+        relationsHeader: 'Cross-references in books:',
+        relOutPrefix: 'Linked entry: ',
+        relInPrefix: 'Also cited in: ',
+        readTranscriptSingle: 'Read transcript in window',
+        readTranscriptMulti: (i) => `Read transcript (${i})`,
+        viewScansSingle: 'View scan',
+        viewScansMulti: (n) => `View scans (${n} pp.)`,
+        closeBtn: 'Close',
+        backBtn: '← Back',
+        loadingTranscript: 'Loading transcript text from Google Docs…',
+        fontLabel: 'Typeface:',
+        fontScript: 'Period handwriting',
+        fontSerifItalic: 'Old-style italic serif',
+        fontPlain: 'Plain readable text',
+        prevScan: '← Previous scan',
+        nextScan: 'Next scan →',
+        scanCounter: (i, n, name) => `Scan ${i} of ${n} (${name})`,
+        focusInList: 'Show entry in main list',
+        nextRelationsHeader: 'Further cross-references:',
+        glossary: {
+          'zapis wianowy': 'historical marital/property settlement (often tied to dowry or dower provision).',
+          'spłat': 'buyout or payout of family/sibling shares in property.',
+          'podział majątku': 'division of land, buildings, or estate among co-heirs/owners.',
+          'testament': 'last will/testamentary disposition of property or duties.',
+          'zastaw majątku': 'pledge/mortgage of land or rights as security.',
+          'dyspartyment': 'historical apportionment of levies or obligations (e.g., transport/carts).'
+        }
+      }
+    };
+
+    const LEGAL_GLOSSARY = {
+      'zapis wianowy': 'dawne rozporządzenie majątkowe (często związane z małżeństwem lub zabezpieczeniem posagu/wiana).',
+      'spłat': 'spłata części majątku lub udziałów rodzinnych (np. rodzeństwa na rzecz przejmującego grunt).',
+      'podział majątku': 'rozgraniczenie lub rozdzielenie gruntów, budynków albo ruchomości między współwłaścicieli.',
+      'testament': 'ostatnia wola określająca przekazanie majątku lub obowiązków po śmierci.',
+      'zastaw majątku': 'oddanie gruntu lub prawa w zastaw jako zabezpieczenie długu czy pożyczki.',
+      'dyspartyment': 'dawny podział ciężarów, podatków lub świadczeń (np. podwód/fur) między wsie lub gospodarzy.'
+    };
+
+    const state = {
+      lang: 'pl',
+      entries: [],
+      places: [],
+      books: [],
+      minYear: 1750,
+      maxYear: 1875,
+      yearFrom: 1750,
+      yearTo: 1875,
+      includeUndated: true,
+      query: '',
+      place: '',
+      book: '',
+      onlyTranscripts: false,
+      onlyRelations: false,
+      onlyScans: false,
+      visibleLimit: 40,
+      historyStack: [],
+      transcriptFontMode: 'script',
+      currentScanIndex: 0
+    };
+
+    const els = {
+      totalStatsPill: document.getElementById('totalStatsPill'),
+      searchInput: document.getElementById('searchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      placeFilter: document.getElementById('placeFilter'),
+      bookFilter: document.getElementById('bookFilter'),
+      moreFiltersBtn: document.getElementById('moreFiltersBtn'),
+      moreFiltersDrawer: document.getElementById('moreFiltersDrawer'),
+      onlyTranscriptsToggle: document.getElementById('onlyTranscriptsToggle'),
+      onlyRelationsToggle: document.getElementById('onlyRelationsToggle'),
+      onlyScansToggle: document.getElementById('onlyScansToggle'),
+      yearFromSlider: document.getElementById('yearFromSlider'),
+      yearToSlider: document.getElementById('yearToSlider'),
+      yearFromVal: document.getElementById('yearFromVal'),
+      yearToVal: document.getElementById('yearToVal'),
+      yearRangeLabel: document.getElementById('yearRangeLabel'),
+      yearHistogram: document.getElementById('yearHistogram'),
+      includeUndatedToggle: document.getElementById('includeUndatedToggle'),
+      resetYearBtn: document.getElementById('resetYearBtn'),
+      resetAllBtn: document.getElementById('resetAllBtn'),
+      resultsCount: document.getElementById('resultsCount'),
+      activeFiltersSummary: document.getElementById('activeFiltersSummary'),
+      cardsContainer: document.getElementById('cardsContainer'),
+      loadMoreWrap: document.getElementById('loadMoreWrap'),
+      loadMoreBtn: document.getElementById('loadMoreBtn'),
+      modal: document.getElementById('viewerModal'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalMeta: document.getElementById('modalMeta'),
+      modalBody: document.getElementById('modalBody'),
+      modalCloseBtn: document.getElementById('modalCloseBtn'),
+      modalBackBtn: document.getElementById('modalBackBtn')
+    };
+
+    function t() {
+      return I18N[state.lang] || I18N.pl;
+    }
+
+    function applyInterfaceLanguage() {
+      const tr = t();
+      document.documentElement.lang = state.lang;
+      document.title = tr.pageTitle;
+      document.getElementById('heroTitle').textContent = tr.heroTitle;
+      document.getElementById('heroSubtitle').textContent = tr.heroSubtitle;
+      document.getElementById('guide1Title').textContent = tr.guide1Title;
+      document.getElementById('guide1Text').innerHTML = tr.guide1Text;
+      document.getElementById('guide2Title').textContent = tr.guide2Title;
+      document.getElementById('guide2Text').textContent = tr.guide2Text;
+      document.getElementById('guide3Title').textContent = tr.guide3Title;
+      document.getElementById('guide3Text').textContent = tr.guide3Text;
+      document.getElementById('examplesLabel').textContent = tr.examplesLabel;
+      document.getElementById('exKrzan').textContent = tr.exKrzan;
+      document.getElementById('exKonina').textContent = tr.exKonina;
+      document.getElementById('exWiano').textContent = tr.exWiano;
+      document.getElementById('exSplata').textContent = tr.exSplata;
+      els.resetAllBtn.textContent = tr.resetAll;
+      els.searchInput.placeholder = tr.searchPlaceholder;
+      els.clearSearchBtn.title = tr.clearSearchTitle;
+      document.getElementById('lblOnlyTranscripts').textContent = tr.onlyTranscripts;
+      document.getElementById('lblOnlyRelations').textContent = tr.onlyRelations;
+      document.getElementById('lblOnlyScans').textContent = tr.onlyScans;
+      els.moreFiltersBtn.textContent = tr.moreFilters;
+      document.getElementById('lblBookFilter').textContent = tr.lblBookFilter;
+      document.getElementById('timelineTitle').textContent = tr.timelineTitle;
+      document.getElementById('lblYearFrom').textContent = tr.lblYearFrom;
+      document.getElementById('lblYearTo').textContent = tr.lblYearTo;
+      document.getElementById('lblIncludeUndated').textContent = tr.includeUndated;
+      els.resetYearBtn.textContent = tr.resetYear;
+      els.modalCloseBtn.textContent = tr.closeBtn;
+      els.modalBackBtn.textContent = tr.backBtn;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === state.lang);
+      });
+
+      if (state.entries.length > 0) {
+        els.totalStatsPill.textContent = tr.statsFmt(state.entries.length, state.books.length);
+        populateFilters();
+        updateYearLabels();
+        renderAll();
+      } else {
+        els.totalStatsPill.textContent = tr.loading;
+      }
+    }
+
+    function normalizePl(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/ą/g, 'a')
+        .replace(/ć/g, 'c')
+        .replace(/ę/g, 'e')
+        .replace(/ł/g, 'l')
+        .replace(/ń/g, 'n')
+        .replace(/ó/g, 'o')
+        .replace(/ś/g, 's')
+        .replace(/ź/g, 'z')
+        .replace(/ż/g, 'z')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightText(text, rawQuery) {
+      const safe = escapeHtml(text);
+      const qNorm = normalizePl(rawQuery);
+      if (!qNorm || qNorm.length < 2) return safe;
+
+      const orig = String(text || '');
+      const origNorm = normalizePl(orig);
+      const idx = origNorm.indexOf(qNorm);
+      if (idx === -1) return safe;
+
+      const before = escapeHtml(orig.slice(0, idx));
+      const match = escapeHtml(orig.slice(idx, idx + qNorm.length));
+      const after = escapeHtml(orig.slice(idx + qNorm.length));
+      return `${before}<mark>${match}</mark>${after}`;
+    }
+
+    async function init() {
+      bindEvents();
+      applyInterfaceLanguage();
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        if (!res.ok) throw new Error('Błąd sieci');
+        const data = await res.json();
+
+        state.entries = Array.isArray(data.entries) ? data.entries : [];
+        state.places = Array.isArray(data.places) ? data.places : [];
+        state.books = Array.isArray(data.books) ? data.books : [];
+
+        if (data.yearRange) {
+          state.minYear = Number(data.yearRange.min) || 1750;
+          state.maxYear = Number(data.yearRange.max) || 1875;
+        }
+        state.yearFrom = state.minYear;
+        state.yearTo = state.maxYear;
+
+        populateFilters();
+        configureSliders();
+        els.totalStatsPill.textContent = t().statsFmt(state.entries.length, state.books.length);
+        renderAll();
+      } catch (err) {
+        els.totalStatsPill.textContent = state.lang === 'en' ? 'Error loading data' : 'Błąd ładowania danych';
+        els.cardsContainer.innerHTML = `
+          <div class="entry-card">
+            <strong>${state.lang === 'en' ? 'Failed to load data from spreadsheet' : 'Nie udało się pobrać danych z arkusza'}</strong>
+          </div>
+        `;
+      }
+    }
+
+    function populateFilters() {
+      const tr = t();
+      const prevPlace = state.place;
+      const prevBook = state.book;
+
+      els.placeFilter.innerHTML = `<option value="">${escapeHtml(tr.allPlaces)}</option>`;
+      state.places.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p;
+        els.placeFilter.appendChild(opt);
+      });
+      els.placeFilter.value = prevPlace;
+
+      els.bookFilter.innerHTML = `<option value="">${escapeHtml(tr.allBooks)}</option>`;
+      state.books.forEach((b) => {
+        const opt = document.createElement('option');
+        opt.value = b.sheetName;
+        opt.textContent = b.isReconstructed
+          ? `${b.sheetName} (${tr.reconstructedSuffix}, ${b.count})`
+          : `${b.sheetName} (${b.count})`;
+        els.bookFilter.appendChild(opt);
+      });
+      els.bookFilter.value = prevBook;
+    }
+
+    function configureSliders() {
+      els.yearFromSlider.min = state.minYear;
+      els.yearFromSlider.max = state.maxYear;
+      els.yearFromSlider.value = state.yearFrom;
+
+      els.yearToSlider.min = state.minYear;
+      els.yearToSlider.max = state.maxYear;
+      els.yearToSlider.value = state.yearTo;
+
+      updateYearLabels();
+    }
+
+    function updateYearLabels() {
+      const tr = t();
+      els.yearFromVal.textContent = state.yearFrom;
+      els.yearToVal.textContent = state.yearTo;
+      els.yearRangeLabel.textContent =
+        state.yearFrom === state.yearTo
+          ? tr.yearSingle(state.yearFrom)
+          : tr.yearRange(state.yearFrom, state.yearTo);
+    }
+
+    function matchesNonYearFilters(entry) {
+      if (state.place) {
+        const pNorm = normalizePl(state.place);
+        if (!normalizePl(entry.place).includes(pNorm)) return false;
+      }
+
+      if (state.book && entry.sheetName !== state.book) {
+        return false;
+      }
+
+      if (state.onlyTranscripts && (!entry.transcripts || entry.transcripts.length === 0)) {
+        return false;
+      }
+
+      const hasRel =
+        (entry.relatedEntries && entry.relatedEntries.length > 0) ||
+        (entry.referencedByEntries && entry.referencedByEntries.length > 0);
+      if (state.onlyRelations && !hasRel) {
+        return false;
+      }
+
+      if (state.onlyScans && (!entry.scans || entry.scans.length === 0)) {
+        return false;
+      }
+
+      if (state.query) {
+        const qNorm = normalizePl(state.query);
+        const haystack = normalizePl([
+          entry.sheetName,
+          entry.nr,
+          entry.place,
+          entry.date,
+          entry.participants,
+          entry.contentText,
+          entry.notesText,
+          entry.page
+        ].join(' '));
+        if (!haystack.includes(qNorm)) return false;
+      }
+
+      return true;
+    }
+
+    function getFilteredEntries() {
+      return state.entries.filter((entry) => {
+        if (!matchesNonYearFilters(entry)) return false;
+
+        if (!entry.hasDate || typeof entry.year !== 'number') {
+          return state.includeUndated;
+        }
+
+        return entry.year >= state.yearFrom && entry.year <= state.yearTo;
+      });
+    }
+
+    function renderHistogram(baseEntries) {
+      const countsByYear = new Map();
+      baseEntries.forEach((e) => {
+        if (e.hasDate && typeof e.year === 'number') {
+          countsByYear.set(e.year, (countsByYear.get(e.year) || 0) + 1);
+        }
+      });
+
+      let maxCount = 1;
+      for (let y = state.minYear; y <= state.maxYear; y++) {
+        const c = countsByYear.get(y) || 0;
+        if (c > maxCount) maxCount = c;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (let y = state.minYear; y <= state.maxYear; y++) {
+        const c = countsByYear.get(y) || 0;
+        const pct = c === 0 ? 4 : Math.max(12, Math.round((c / maxCount) * 100));
+        const bar = document.createElement('div');
+        bar.className = 'hist-bar' + (y >= state.yearFrom && y <= state.yearTo ? ' in-range' : '');
+        bar.style.height = `${pct}%`;
+        bar.title = `${y}: ${c}`;
+        frag.appendChild(bar);
+      }
+
+      els.yearHistogram.innerHTML = '';
+      els.yearHistogram.appendChild(frag);
+    }
+
+    function renderParticipantsHtml(entry) {
+      if (Array.isArray(entry.participantsRuns) && entry.participantsRuns.length > 0) {
+        return entry.participantsRuns
+          .map((run) => {
+            const inner = highlightText(run.text, state.query);
+            return run.italic ? `<span class="married-surname">${inner}</span>` : inner;
+          })
+          .join('');
+      }
+      return highlightText(entry.participants || '—', state.query);
+    }
+
+    function renderNotesWithGlossary(notesText) {
+      if (!notesText) return '';
+      const gloss = t().glossary || LEGAL_GLOSSARY;
+      let html = highlightText(notesText, state.query);
+      const lower = notesText.toLowerCase();
+
+      Object.entries(gloss).forEach(([term, explanation]) => {
+        if (lower.includes(term)) {
+          html += `<span class="glossary-hint" title="${escapeHtml(explanation)}">${escapeHtml(term)}: ${escapeHtml(explanation)}</span>`;
+        }
+      });
+      return html;
+    }
+
+    function renderCard(entry) {
+      const tr = t();
+      const reconBadge = entry.isReconstructedBook
+        ? `<span class="badge badge-recon">${escapeHtml(tr.reconBadge)}</span>`
+        : '';
+
+      const reconNoteText = entry.reconstructionNote || tr.reconNoteDefault;
+      const reconNoteHtml = entry.isReconstructedBook
+        ? `<div class="recon-note">${escapeHtml(reconNoteText)}</div>`
+        : '';
+
+      const placeHtml = entry.place
+        ? `<span class="badge badge-place">${highlightText(entry.place, state.query)}</span>`
+        : '';
+
+      const datePageParts = [];
+      if (entry.date) datePageParts.push(`${highlightText(entry.date, state.query)}`);
+      else datePageParts.push(escapeHtml(tr.noDateLabel));
+      if (entry.nr) datePageParts.push(escapeHtml(tr.entryNr(entry.nr)));
+      if (entry.page) datePageParts.push(escapeHtml(tr.pageNr(entry.page)));
+
+      const contentHtml = entry.contentText
+        ? `<div class="entry-content"><strong>${escapeHtml(tr.contentLabel)}</strong> ${highlightText(entry.contentText, state.query)}</div>`
+        : '';
+
+      const notesHtml = entry.notesText
+        ? `<div class="entry-notes"><strong>${escapeHtml(tr.notesLabel)}</strong> ${renderNotesWithGlossary(entry.notesText)}</div>`
+        : '';
+
+      const relOut = entry.relatedEntries || [];
+      const relIn = entry.referencedByEntries || [];
+      let relationsHtml = '';
+
+      if (relOut.length > 0 || relIn.length > 0) {
+        let itemsHtml = '';
+        relOut.forEach((r) => {
+          const label = `${r.sheetName}${r.nr ? ', nr ' + r.nr : ''}${r.date ? ' (' + r.date + ')' : ''}${r.place ? ' — ' + r.place : ''}`;
+          itemsHtml += `<button type="button" class="rel-link-btn" data-jump-id="${escapeHtml(r.id)}">${escapeHtml(tr.relOutPrefix)}${escapeHtml(label)}</button>`;
+        });
+        relIn.forEach((r) => {
+          const label = `${r.sheetName}${r.nr ? ', nr ' + r.nr : ''}${r.date ? ' (' + r.date + ')' : ''}${r.place ? ' — ' + r.place : ''}`;
+          itemsHtml += `<button type="button" class="rel-link-btn" data-jump-id="${escapeHtml(r.id)}">${escapeHtml(tr.relInPrefix)}${escapeHtml(label)}</button>`;
+        });
+        relationsHtml = `
+          <div class="relations-box">
+            <div class="rel-label">${escapeHtml(tr.relationsHeader)}</div>
+            ${itemsHtml}
+          </div>
+        `;
+      }
+
+      let actionsHtml = '';
+      if (entry.transcripts && entry.transcripts.length > 0) {
+        entry.transcripts.forEach((trItem, idx) => {
+          const btnTitle = entry.transcripts.length > 1
+            ? tr.readTranscriptMulti(idx + 1)
+            : tr.readTranscriptSingle;
+          actionsHtml += `
+            <button type="button" class="btn btn-primary" data-open-transcript="${escapeHtml(entry.id)}" data-tr-index="${idx}">
+              ${escapeHtml(btnTitle)}
+            </button>
+          `;
+        });
+      }
+
+      if (!entry.isReconstructedBook && entry.scans && entry.scans.length > 0) {
+        const countLabel = entry.scans.length > 1
+          ? tr.viewScansMulti(entry.scans.length)
+          : tr.viewScansSingle;
+        actionsHtml += `
+          <button type="button" class="btn" data-open-scans="${escapeHtml(entry.id)}">
+            ${escapeHtml(countLabel)}
+          </button>
+        `;
+      }
+
+      const actionsBlock = actionsHtml ? `<div class="entry-actions">${actionsHtml}</div>` : '';
+
+      return `
+        <article class="entry-card" id="entry-${escapeHtml(entry.id)}">
+          <div class="entry-top">
+            <div class="entry-badges">
+              <button type="button" class="badge badge-book" data-select-book="${escapeHtml(entry.sheetName)}" title="${escapeHtml(tr.bookTooltip)}">
+                ${highlightText(entry.sheetName, state.query)}
+              </button>
+              ${placeHtml}
+              ${reconBadge}
+            </div>
+            <div class="entry-date-page">${datePageParts.join(' • ')}</div>
+          </div>
+
+          ${reconNoteHtml}
+
+          <div class="participants-line">
+            <strong>${escapeHtml(tr.participantsLabel)}</strong> ${renderParticipantsHtml(entry)}
+          </div>
+
+          ${contentHtml}
+          ${notesHtml}
+          ${relationsHtml}
+          ${actionsBlock}
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const tr = t();
+      const baseForTimeline = state.entries.filter(matchesNonYearFilters);
+      renderHistogram(baseForTimeline);
+
+      const filtered = getFilteredEntries();
+      els.resultsCount.textContent = tr.foundCount(filtered.length);
+
+      const activeChips = [];
+      if (state.query) activeChips.push(tr.filterPhrase(state.query));
+      if (state.place) activeChips.push(tr.filterPlace(state.place));
+      if (state.book) activeChips.push(tr.filterBook(state.book));
+      if (state.onlyTranscripts) activeChips.push(tr.filterTr);
+      if (state.onlyRelations) activeChips.push(tr.filterRel);
+      if (state.onlyScans) activeChips.push(tr.filterScan);
+      els.activeFiltersSummary.textContent = activeChips.length ? `${tr.activeFiltersPrefix}${activeChips.join(', ')}` : '';
+
+      if (filtered.length === 0) {
+        els.cardsContainer.innerHTML = `
+          <div class="entry-card">
+            <strong>${escapeHtml(tr.noResultsTitle)}</strong>
+            <p style="margin:6px 0 0;color:var(--muted);">
+              ${escapeHtml(tr.noResultsHint)}
+            </p>
+          </div>
+        `;
+        els.loadMoreWrap.style.display = 'none';
+        return;
+      }
+
+      const slice = filtered.slice(0, state.visibleLimit);
+      els.cardsContainer.innerHTML = slice.map(renderCard).join('');
+
+      if (filtered.length > state.visibleLimit) {
+        els.loadMoreWrap.style.display = 'block';
+        els.loadMoreBtn.textContent = tr.loadMore(slice.length, filtered.length);
+      } else {
+        els.loadMoreWrap.style.display = 'none';
+      }
+    }
+
+    async function openTranscriptModal(entryId, trIndex = 0) {
+      const tr = t();
+      const entry = state.entries.find((e) => e.id === entryId);
+      if (!entry || !entry.transcripts || !entry.transcripts[trIndex]) return;
+
+      const item = entry.transcripts[trIndex];
+      els.modalTitle.textContent = item.title || 'Transkrypcja aktu';
+      els.modalMeta.textContent = `${entry.sheetName}${entry.nr ? ', nr ' + entry.nr : ''} • ${entry.place || '—'} • ${entry.date || '—'}`;
+      els.modalBody.innerHTML = `<p style="color:var(--muted);">${escapeHtml(tr.loadingTranscript)}</p>`;
+      openModal();
+
+      const fontClass =
+        state.transcriptFontMode === 'script'
+          ? 'period-script'
+          : state.transcriptFontMode === 'serif-italic'
+          ? 'period-serif-italic'
+          : 'plain-readable';
+
+      const toolbarHtml = `
+        <div class="modal-toolbar">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">${escapeHtml(tr.fontLabel)}</span>
+            <button type="button" class="chip-btn ${state.transcriptFontMode === 'script' ? 'active' : ''}" data-font-mode="script">${escapeHtml(tr.fontScript)}</button>
+            <button type="button" class="chip-btn ${state.transcriptFontMode === 'serif-italic' ? 'active' : ''}" data-font-mode="serif-italic">${escapeHtml(tr.fontSerifItalic)}</button>
+            <button type="button" class="chip-btn ${state.transcriptFontMode === 'plain' ? 'active' : ''}" data-font-mode="plain">${escapeHtml(tr.fontPlain)}</button>
+          </div>
+        </div>
+      `;
+
+      if (!item.docId) {
+        els.modalBody.innerHTML = toolbarHtml + `<div class="transcript-paper ${fontClass}"><p>${escapeHtml(entry.contentText || '—')}</p></div>`;
+        bindModalFontButtons(entryId, trIndex);
+        return;
+      }
+
+      try {
+        const sep = APPS_SCRIPT_URL.includes('?') ? '&' : '?';
+        const url = `${APPS_SCRIPT_URL}${sep}action=transcript&docId=${encodeURIComponent(item.docId)}`;
+        const resp = await fetch(url);
+        const payload = await resp.json();
+
+        if (!payload.ok) {
+          els.modalBody.innerHTML = `
+            <p style="color:var(--warn-ink);">${escapeHtml(payload.error || 'Error')}</p>
+            <p style="font-size:0.9rem;color:var(--muted);">${escapeHtml(entry.contentText || '—')}</p>
+          `;
+          return;
+        }
+
+        const paras = Array.isArray(payload.paragraphs) && payload.paragraphs.length > 0
+          ? payload.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')
+          : '<p>—</p>';
+
+        els.modalBody.innerHTML = `
+          ${toolbarHtml}
+          <div class="transcript-paper ${fontClass}" id="transcriptPaperBox">
+            ${paras}
+          </div>
+        `;
+        bindModalFontButtons(entryId, trIndex);
+      } catch (err) {
+        els.modalBody.innerHTML = `<p style="color:var(--warn-ink);">Error</p>`;
+      }
+    }
+
+    function bindModalFontButtons(entryId, trIndex) {
+      els.modalBody.querySelectorAll('[data-font-mode]').forEach((btn) => {
+        btn.
