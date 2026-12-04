@@ -206,6 +206,17 @@
       color: var(--ink);
     }
 
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-input::-ms-clear {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     .search-input:focus {
       outline: none;
       border-color: var(--accent);
@@ -215,6 +226,7 @@
     .clear-btn {
       position: absolute;
       right: 10px;
+      display: none;
       background: transparent;
       border: none;
       font-size: 1.25rem;
@@ -222,6 +234,10 @@
       cursor: pointer;
       padding: 4px 8px;
       line-height: 1;
+    }
+
+    .clear-btn:hover {
+      color: var(--ink);
     }
 
     .filters-row {
@@ -724,7 +740,7 @@
         <div class="guide-grid">
           <div class="guide-item">
             <strong id="guide1Title">1. Jak czytać nazwiska?</strong>
-            <span id="guide1Text">W polu uczestników <em>kursywa</em> oznacza nazwisko kobiety po mężu (np. nazwisko męża po nazwisku panieńskim lub rodowym).</span>
+            <span id="guide1Text">W polu uczestników <em>kursywa</em> oznacza nazwisko kobiety po mężu.</span>
           </div>
           <div class="guide-item">
             <strong id="guide2Title">2. Skąd pochodzą starsze księgi?</strong>
@@ -1024,7 +1040,7 @@
     };
 
     const LEGAL_GLOSSARY = {
-      'zapis wianowy': 'dawne rozporządzenie majątkowe (często związane z małżeństwem lub zabezpieczeniem posagu/wiana).',
+      'zapis wianowy': 'dawne rozporządzenie majątkowe (często związane z małżeństwem lub posagiem/wianem).',
       'spłat': 'spłata części majątku lub udziałów rodzinnych (np. rodzeństwa na rzecz przejmującego grunt).',
       'podział majątku': 'rozgraniczenie lub rozdzielenie gruntów, budynków albo ruchomości między współwłaścicieli.',
       'testament': 'ostatnia wola określająca przekazanie majątku lub obowiązków po śmierci.',
@@ -1086,6 +1102,10 @@
       modalCloseBtn: document.getElementById('modalCloseBtn'),
       modalBackBtn: document.getElementById('modalBackBtn')
     };
+
+    function syncClearSearchBtn() {
+      els.clearSearchBtn.style.display = els.searchInput.value.length > 0 ? 'block' : 'none';
+    }
 
     function t() {
       return I18N[state.lang] || I18N.pl;
@@ -1180,6 +1200,7 @@
 
     async function init() {
       bindEvents();
+      syncClearSearchBtn();
       applyInterfaceLanguage();
 
       try {
@@ -1583,4 +1604,317 @@
 
     function bindModalFontButtons(entryId, trIndex) {
       els.modalBody.querySelectorAll('[data-font-mode]').forEach((btn) => {
-        btn.
+        btn.addEventListener('click', () => {
+          state.transcriptFontMode = btn.getAttribute('data-font-mode');
+          openTranscriptModal(entryId, trIndex);
+        });
+      });
+    }
+
+    function openScansModal(entryId, scanIdx = 0) {
+      const tr = t();
+      const entry = state.entries.find((e) => e.id === entryId);
+      if (!entry || !entry.scans || entry.scans.length === 0) return;
+
+      state.currentScanIndex = Math.max(0, Math.min(scanIdx, entry.scans.length - 1));
+      const scan = entry.scans[state.currentScanIndex];
+      const total = entry.scans.length;
+
+      els.modalTitle.textContent = `${entry.sheetName}${entry.nr ? ', nr ' + entry.nr : ''}`;
+      els.modalMeta.textContent = `${entry.place || '—'} • ${entry.date || '—'}${entry.page ? ' • ' + entry.page : ''}`;
+
+      const mediaHtml = scan.imageUrl
+        ? `<img src="${escapeHtml(scan.imageUrl)}" alt="${escapeHtml(scan.name)}" onerror="this.style.display='none'; document.getElementById('scanFallbackFrame').style.display='block';" />
+           <iframe id="scanFallbackFrame" src="${escapeHtml(scan.previewUrl)}" style="display:none;"></iframe>`
+        : scan.previewUrl
+        ? `<iframe src="${escapeHtml(scan.previewUrl)}"></iframe>`
+        : `<p style="color:var(--muted);"><strong>${escapeHtml(scan.name)}</strong></p>`;
+
+      els.modalBody.innerHTML = `
+        <div class="scan-viewer-controls">
+          <button type="button" class="btn" id="prevScanBtn" ${state.currentScanIndex === 0 ? 'disabled' : ''}>${escapeHtml(tr.prevScan)}</button>
+          <span style="font-weight:600;font-size:0.9rem;">
+            ${escapeHtml(tr.scanCounter(state.currentScanIndex + 1, total, scan.name))}
+          </span>
+          <button type="button" class="btn" id="nextScanBtn" ${state.currentScanIndex >= total - 1 ? 'disabled' : ''}>${escapeHtml(tr.nextScan)}</button>
+        </div>
+        <div class="scan-stage">
+          ${mediaHtml}
+        </div>
+      `;
+
+      openModal();
+
+      const prevBtn = document.getElementById('prevScanBtn');
+      const nextBtn = document.getElementById('nextScanBtn');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => openScansModal(entryId, state.currentScanIndex - 1));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => openScansModal(entryId, state.currentScanIndex + 1));
+      }
+    }
+
+    function openRelatedEntryModal(targetId, fromId = null) {
+      const tr = t();
+      const target = state.entries.find((e) => e.id === targetId);
+      if (!target) return;
+
+      if (fromId && fromId !== targetId) {
+        state.historyStack.push(fromId);
+      }
+
+      els.modalBackBtn.style.display = state.historyStack.length > 0 ? 'inline-block' : 'none';
+      els.modalTitle.textContent = `${target.sheetName}${target.nr ? ', nr ' + target.nr : ''}`;
+      els.modalMeta.textContent = `${target.place || '—'} • ${target.date || '—'}${target.page ? ' • ' + target.page : ''}`;
+
+      let linkedButtons = '';
+      (target.relatedEntries || []).forEach((r) => {
+        linkedButtons += `<button type="button" class="rel-link-btn" data-jump-id="${escapeHtml(r.id)}">${escapeHtml(tr.relOutPrefix)}${escapeHtml(r.sheetName)}${r.nr ? ', nr ' + r.nr : ''} ${r.date ? '(' + escapeHtml(r.date) + ')' : ''}</button>`;
+      });
+
+      els.modalBody.innerHTML = `
+        <div class="participants-line"><strong>${escapeHtml(tr.participantsLabel)}</strong> ${renderParticipantsHtml(target)}</div>
+        ${target.contentText ? `<p><strong>${escapeHtml(tr.contentLabel)}</strong> ${escapeHtml(target.contentText)}</p>` : ''}
+        ${target.notesText ? `<div class="entry-notes"><strong>${escapeHtml(tr.notesLabel)}</strong> ${renderNotesWithGlossary(target.notesText)}</div>` : ''}
+        ${target.isReconstructedBook ? `<div class="recon-note">${escapeHtml(target.reconstructionNote || tr.reconNoteDefault)}</div>` : ''}
+        ${linkedButtons ? `<div class="relations-box"><div class="rel-label">${escapeHtml(tr.nextRelationsHeader)}</div>${linkedButtons}</div>` : ''}
+        <div class="entry-actions">
+          <button type="button" class="btn btn-primary" id="focusEntryInListBtn">${escapeHtml(tr.focusInList)}</button>
+        </div>
+      `;
+
+      openModal();
+
+      els.modalBody.querySelectorAll('[data-jump-id]').forEach((b) => {
+        b.addEventListener('click', () => openRelatedEntryModal(b.getAttribute('data-jump-id'), target.id));
+      });
+
+      const focusBtn = document.getElementById('focusEntryInListBtn');
+      if (focusBtn) {
+        focusBtn.addEventListener('click', () => {
+          closeModal();
+          state.query = target.participants || target.place || '';
+          els.searchInput.value = state.query;
+          syncClearSearchBtn();
+          state.visibleLimit = 40;
+          renderAll();
+        });
+      }
+    }
+
+    function openModal() {
+      els.modal.classList.add('open');
+    }
+
+    function closeModal() {
+      els.modal.classList.remove('open');
+      state.historyStack = [];
+      els.modalBackBtn.style.display = 'none';
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.getAttribute('data-lang');
+          applyInterfaceLanguage();
+        });
+      });
+
+      let debounceTimer = null;
+      els.searchInput.addEventListener('input', () => {
+        syncClearSearchBtn();
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          state.query = els.searchInput.value;
+          state.visibleLimit = 40;
+          renderAll();
+        }, 140);
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        els.searchInput.value = '';
+        state.query = '';
+        syncClearSearchBtn();
+        state.visibleLimit = 40;
+        renderAll();
+        els.searchInput.focus();
+      });
+
+      els.placeFilter.addEventListener('change', () => {
+        state.place = els.placeFilter.value;
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.bookFilter.addEventListener('change', () => {
+        state.book = els.bookFilter.value;
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.moreFiltersBtn.addEventListener('click', () => {
+        els.moreFiltersDrawer.classList.toggle('open');
+      });
+
+      els.onlyTranscriptsToggle.addEventListener('change', () => {
+        state.onlyTranscripts = els.onlyTranscriptsToggle.checked;
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.onlyRelationsToggle.addEventListener('change', () => {
+        state.onlyRelations = els.onlyRelationsToggle.checked;
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.onlyScansToggle.addEventListener('change', () => {
+        state.onlyScans = els.onlyScansToggle.checked;
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.yearFromSlider.addEventListener('input', () => {
+        let fromVal = parseInt(els.yearFromSlider.value, 10);
+        if (fromVal > state.yearTo) {
+          state.yearTo = fromVal;
+          els.yearToSlider.value = fromVal;
+        }
+        state.yearFrom = fromVal;
+        updateYearLabels();
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.yearToSlider.addEventListener('input', () => {
+        let toVal = parseInt(els.yearToSlider.value, 10);
+        if (toVal < state.yearFrom) {
+          state.yearFrom = toVal;
+          els.yearFromSlider.value = toVal;
+        }
+        state.yearTo = toVal;
+        updateYearLabels();
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.includeUndatedToggle.addEventListener('change', () => {
+        state.includeUndated = els.includeUndatedToggle.checked;
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.resetYearBtn.addEventListener('click', () => {
+        state.yearFrom = state.minYear;
+        state.yearTo = state.maxYear;
+        configureSliders();
+        state.visibleLimit = 40;
+        renderAll();
+      });
+
+      els.resetAllBtn.addEventListener('click', () => {
+        state.query = '';
+        state.place = '';
+        state.book = '';
+        state.onlyTranscripts = false;
+        state.onlyRelations = false;
+        state.onlyScans = false;
+        state.includeUndated = true;
+        state.yearFrom = state.minYear;
+        state.yearTo = state.maxYear;
+        state.visibleLimit = 40;
+
+        els.searchInput.value = '';
+        syncClearSearchBtn();
+        els.placeFilter.value = '';
+        els.bookFilter.value = '';
+        els.onlyTranscriptsToggle.checked = false;
+        els.onlyRelationsToggle.checked = false;
+        els.onlyScansToggle.checked = false;
+        els.includeUndatedToggle.checked = true;
+        configureSliders();
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-example-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.query = btn.getAttribute('data-example-q');
+          els.searchInput.value = state.query;
+          syncClearSearchBtn();
+          state.visibleLimit = 40;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-example-place]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.place = btn.getAttribute('data-example-place');
+          els.placeFilter.value = state.place;
+          state.visibleLimit = 40;
+          renderAll();
+        });
+      });
+
+      els.loadMoreBtn.addEventListener('click', () => {
+        state.visibleLimit += 40;
+        renderAll();
+      });
+
+      els.cardsContainer.addEventListener('click', (e) => {
+        const bookBtn = e.target.closest('[data-select-book]');
+        if (bookBtn) {
+          state.book = bookBtn.getAttribute('data-select-book');
+          els.bookFilter.value = state.book;
+          els.moreFiltersDrawer.classList.add('open');
+          state.visibleLimit = 40;
+          renderAll();
+          return;
+        }
+
+        const trBtn = e.target.closest('[data-open-transcript]');
+        if (trBtn) {
+          openTranscriptModal(
+            trBtn.getAttribute('data-open-transcript'),
+            parseInt(trBtn.getAttribute('data-tr-index') || '0', 10)
+          );
+          return;
+        }
+
+        const scanBtn = e.target.closest('[data-open-scans]');
+        if (scanBtn) {
+          openScansModal(scanBtn.getAttribute('data-open-scans'), 0);
+          return;
+        }
+
+        const jumpBtn = e.target.closest('[data-jump-id]');
+        if (jumpBtn) {
+          const targetId = jumpBtn.getAttribute('data-jump-id');
+          const parentCard = jumpBtn.closest('.entry-card');
+          const fromId = parentCard ? parentCard.id.replace('entry-', '') : null;
+          openRelatedEntryModal(targetId, fromId);
+        }
+      });
+
+      els.modalCloseBtn.addEventListener('click', closeModal);
+      els.modal.addEventListener('click', (e) => {
+        if (e.target === els.modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && els.modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      els.modalBackBtn.addEventListener('click', () => {
+        const prevId = state.historyStack.pop();
+        if (prevId) {
+          openRelatedEntryModal(prevId, null);
+        }
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
