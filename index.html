@@ -3,56 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Księgi gruntowe Państwa Wielkoporębskiego — Indeks</title>
+  <title>Indeks Ksiąg Gruntowych Państwa Wielkoporębskiego</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --surface-alt: #fbfaf7;
-      --ink: #1f2421;
-      --ink-muted: #5a635e;
-      --accent: #6b3e26;
-      --accent-soft: #f3eae3;
-      --accent-hover: #532f1c;
-      --border: #e2ddd3;
-      --border-strong: #cfc7b8;
-      --badge-bg: #eef2ef;
-      --badge-ink: #2f483b;
-      --warn-bg: #fff8eb;
-      --warn-border: #f0d7a7;
-      --warn-ink: #7a4f08;
-      --shadow-sm: 0 1px 3px rgba(31, 36, 33, 0.06);
-      --shadow-md: 0 8px 24px rgba(31, 36, 33, 0.09);
-      --radius: 12px;
+      --bg-paper: #f6f2e9;
+      --bg-card: #fffdf9;
+      --bg-subtle: #efe9dc;
+      --ink-primary: #1f1b16;
+      --ink-secondary: #5a5146;
+      --ink-muted: #7d7265;
+      --accent: #7c2d12;
+      --accent-hover: #5c1f0a;
+      --accent-soft: #fdf2ec;
+      --border: #dfd6c5;
+      --border-strong: #c8bba4;
+      --highlight: #fef08a;
+      --badge-scan-bg: #eef5ee;
+      --badge-scan-ink: #1e4d2b;
+      --badge-scan-border: #b9d7bc;
+      --badge-tr-bg: #eef2fa;
+      --badge-tr-ink: #1f3d7a;
+      --badge-tr-border: #bfd0f0;
+      --badge-ref-bg: #f5efe6;
+      --badge-ref-ink: #6b4416;
+      --badge-ref-border: #dec9a8;
+      --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+      --shadow-md: 0 6px 20px rgba(31, 27, 22, 0.08);
+      --shadow-lg: 0 18px 48px rgba(20, 16, 12, 0.28);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
+      padding: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     .container {
-      max-width: 1180px;
-      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 20px 48px;
-      min-width: 0;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 12px 12px 36px;
-      }
+      padding: 20px 18px 64px;
     }
 
     /* Górny pasek z przełącznikiem języka */
@@ -63,116 +66,89 @@
       margin-bottom: 10px;
     }
 
-    /* Nagłówek główny */
-    .hero {
+    /* Nagłówek */
+    header.hero {
+      position: relative;
       background:
-        radial-gradient(circle at top right, rgba(166, 124, 82, 0.08), transparent 46%),
-        linear-gradient(180deg, #fffdf9 0%, #faf6ee 100%);
+        radial-gradient(circle at 12% 15%, rgba(180, 138, 72, 0.13), transparent 44%),
+        radial-gradient(circle at 88% 85%, rgba(124, 45, 18, 0.09), transparent 48%),
+        linear-gradient(180deg, #fffdf9 0%, #f9f3e7 100%);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 30px 24px;
+      border-radius: var(--radius-lg);
+      padding: 28px 30px 26px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
-      position: relative;
-      min-width: 0;
-      max-width: 100%;
+      overflow: hidden;
     }
 
-    @media (max-width: 600px) {
-      .hero {
-        padding: 18px 16px;
-      }
-    }
-
-    .hero::before {
-      content: "";
+    header.hero::before {
+      content: '';
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(107, 62, 38, 0.14);
-      border-radius: calc(var(--radius) - 4px);
+      border: 1px solid rgba(155, 126, 82, 0.24);
+      border-radius: calc(var(--radius-lg) - 5px);
       pointer-events: none;
     }
 
     .hero-top {
+      position: relative;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 20px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-copy {
-      flex: 1 1 560px;
-      max-width: 820px;
-      min-width: 0;
+      gap: 16px;
     }
 
     .hero-kicker {
       font-family: 'Crimson Pro', Georgia, serif;
       font-style: italic;
-      font-size: 0.96rem;
-      letter-spacing: 0.04em;
+      font-size: 0.98rem;
       color: var(--accent);
+      letter-spacing: 0.02em;
       margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
-    .hero-kicker::after {
-      content: "";
-      height: 1px;
-      width: 54px;
-      background: linear-gradient(90deg, rgba(107, 62, 38, 0.42), transparent);
-    }
-
-    .hero h1 {
-      margin: 0 0 10px;
+    .hero-title-group h1 {
+      margin: 0;
       font-family: 'Crimson Pro', Georgia, serif;
-      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-size: clamp(1.75rem, 3.3vw, 2.45rem);
       font-weight: 700;
       line-height: 1.15;
-      color: #3b2114;
-      letter-spacing: -0.015em;
-    }
-
-    .hero-subtitle-card {
-      background: rgba(243, 234, 227, 0.55);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 10px 10px 0;
-      padding: 11px 16px;
-      margin-top: 4px;
+      color: #2b160c;
+      letter-spacing: -0.01em;
     }
 
     .hero-subtitle {
-      margin: 0;
-      font-family: 'Crimson Pro', Georgia, serif;
-      color: #3a312b;
-      font-size: 1.08rem;
-      line-height: 1.55;
+      position: relative;
+      margin: 14px 0 0;
+      padding: 11px 16px;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      line-height: 1.62;
+      max-width: 82ch;
+      background: rgba(255, 253, 249, 0.72);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     }
 
     .lang-switch {
       display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 2px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-subtle);
+      flex-shrink: 0;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: var(--ink-muted);
+      padding: 7px 12px;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.8rem;
-      padding: 5px 10px;
-      border-radius: 7px;
+      color: var(--ink-secondary);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .lang-btn.active {
@@ -180,397 +156,27 @@
       color: #fff;
     }
 
-    /* Ramka przewodnika */
-    .guide-box {
-      position: relative;
-      z-index: 1;
-      margin-top: 18px;
-      background: var(--surface-alt);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .guide-banner {
-      background: var(--accent-soft);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 16px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px 18px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .guide-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-
-    .guide-item {
-      line-height: 1.55;
-    }
-
-    .guide-item strong.guide-heading {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--ink);
-      font-size: 0.92rem;
-    }
-
-    .nowrap-term {
-      white-space: nowrap;
-    }
-
-    /* Sekcja filtrów */
-    .filters-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    @media (max-width: 600px) {
-      .filters-panel {
-        padding: 14px 12px;
-      }
-    }
-
-    .filters-main-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1.25fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 860px) {
-      .filters-main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field-group {
-      min-width: 0;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      margin-bottom: 5px;
-    }
-
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-control,
-    .select-control {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      font-size: 0.94rem;
-      font-family: inherit;
-      color: var(--ink);
-      background: var(--surface);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input-control:focus,
-    .select-control:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(107, 62, 38, 0.12);
-    }
-
-    .clear-input-btn {
-      position: absolute;
-      right: 8px;
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 4px 7px;
-      border-radius: 6px;
-      display: none;
-    }
-
-    .clear-input-btn.visible {
-      display: inline-block;
-    }
-
-    .clear-input-btn:hover {
-      background: var(--surface-alt);
-      color: var(--ink);
-    }
-
-    /* Oś czasu i suwaki */
-    .timeline-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      min-width: 0;
-      max-width: 100%;
-      overflow: hidden;
-    }
-
-    @media (max-width: 600px) {
-      .timeline-box {
-        padding: 10px 10px;
-      }
-    }
-
-    .timeline-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-      min-width: 0;
-    }
-
-    .timeline-title {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .timeline-range-badge {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .histogram-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 44px;
-      padding: 4px 2px 0;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .hist-bar {
-      flex: 1 1 0;
-      min-width: 1px;
-      background: #d7cfc2;
-      border-radius: 2px 2px 0 0;
-      transition: background-color 0.1s ease, height 0.2s ease;
-    }
-
-    .hist-bar.in-range {
-      background: var(--accent);
-    }
-
-    .dual-slider-wrap {
-      position: relative;
-      height: 26px;
-      display: flex;
-      align-items: center;
-      margin-top: 2px;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      touch-action: none;
-    }
-
-    .slider-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: #dcd5c9;
-      border-radius: 999px;
-    }
-
-    .slider-track-active {
-      position: absolute;
-      height: 5px;
-      background: var(--accent);
-      border-radius: 999px;
-    }
-
-    .dual-slider-wrap input[type="range"] {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      height: 26px;
-      pointer-events: none;
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      margin: 0;
-      z-index: 2;
-    }
-
-    .dual-slider-wrap input[type="range"].is-top {
-      z-index: 4;
-    }
-
-    .dual-slider-wrap input[type="range"]::-webkit-slider-runnable-track {
-      height: 5px;
-      background: transparent;
-    }
-
-    .dual-slider-wrap input[type="range"]::-moz-range-track {
-      height: 5px;
-      background: transparent;
-    }
-
-    .dual-slider-wrap input[type="range"]::-webkit-slider-thumb {
-      pointer-events: auto;
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      margin-top: -6.5px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #fff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-      cursor: pointer;
-    }
-
-    .dual-slider-wrap input[type="range"]::-moz-range-thumb {
-      pointer-events: auto;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #fff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-      cursor: pointer;
-    }
-
-    .year-axis {
-      position: relative;
-      height: 18px;
-      margin-top: 2px;
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    @media (max-width: 600px) {
-      .year-axis {
-        font-size: 0.68rem;
-      }
-    }
-
-    .year-tick {
-      position: absolute;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .year-tick.edge-left {
-      transform: translateX(0);
-    }
-
-    .year-tick.edge-right {
-      transform: translateX(-100%);
-    }
-
-    /* Przełączniki dodatkowe */
-    .toggles-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .toggles-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .check-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.88rem;
-      color: var(--ink);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .check-label input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.15s ease;
       border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border-radius: var(--radius-sm);
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .btn:hover:not(:disabled) {
-      background: var(--surface-alt);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--bg-subtle);
+      border-color: var(--ink-muted);
     }
 
     .btn:disabled {
@@ -587,87 +193,448 @@
     .btn-primary:hover:not(:disabled) {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
-      color: #fff;
     }
 
-    /* Pasek aktywnych filtrów (czipy) */
-    .active-filters-bar {
-      display: none;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
     }
 
-    .active-filters-bar.visible {
+    .btn-scan {
+      background: var(--badge-scan-bg);
+      color: var(--badge-scan-ink);
+      border-color: var(--badge-scan-border);
+    }
+
+    .btn-scan:hover:not(:disabled) {
+      background: #dff0e0;
+    }
+
+    .btn-transcript {
+      background: var(--badge-tr-bg);
+      color: var(--badge-tr-ink);
+      border-color: var(--badge-tr-border);
+    }
+
+    .btn-transcript:hover:not(:disabled) {
+      background: #dde7fa;
+    }
+
+    /* Panel filtrów */
+    .filters-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field-group {
       display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
-    .filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(107, 62, 38, 0.25);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.81rem;
+    .col-search { grid-column: span 6; }
+    .col-book { grid-column: span 3; }
+    .col-place { grid-column: span 3; }
+    .col-person { grid-column: span 5; }
+    .col-sort { grid-column: span 3; }
+    .col-toggles { grid-column: span 4; }
+
+    @media (max-width: 900px) {
+      .col-search, .col-book, .col-place, .col-person, .col-sort, .col-toggles {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .col-search, .col-book, .col-place, .col-person, .col-sort, .col-toggles {
+        grid-column: span 12;
+      }
+    }
+
+    label {
+      font-size: 0.8rem;
       font-weight: 600;
+      color: var(--ink-secondary);
     }
 
-    .filter-pill button {
+    .input-control,
+    select.select-control {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--ink-primary);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .input-control:focus,
+    select.select-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 45, 18, 0.12);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap .input-control {
+      padding-right: 32px;
+    }
+
+    .clear-input-btn {
+      position: absolute;
+      right: 6px;
       border: none;
       background: transparent;
-      color: var(--accent);
-      font-size: 0.95rem;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
       line-height: 1;
-      padding: 0 2px;
+      padding: 4px 6px;
       cursor: pointer;
-      font-weight: 700;
+      display: none;
     }
 
-    .filter-pill button:hover {
-      color: var(--ink);
+    .clear-input-btn.visible {
+      display: inline-flex;
     }
 
-    /* Pasek statusu i sortowania */
-    .results-toolbar {
+    .toggles-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 4px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Oś czasu z histogramem */
+    .timeline-box {
+      margin-top: 16px;
+      padding-top: 15px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding: 0 2px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .results-summary {
-      font-size: 0.9rem;
+    .timeline-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .timeline-range-readout {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #ecc9b8;
+    }
+
+    .histogram-wrap {
+      position: relative;
+      height: 54px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      padding: 0 2px;
+      margin-bottom: 4px;
+      background: #faf6ee;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .hist-bar {
+      flex: 1;
+      min-width: 2px;
+      background: #cbbba0;
+      border-radius: 2px 2px 0 0;
+      transition: height 0.2s ease, background-color 0.15s ease;
+    }
+
+    .hist-bar.in-range {
+      background: var(--accent);
+      opacity: 0.82;
+    }
+
+    .dual-range-wrap {
+      position: relative;
+      height: 28px;
+      margin-top: -10px;
+      touch-action: none;
+    }
+
+    .dual-range-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 5px;
+      transform: translateY(-50%);
+      background: #dfd6c5;
+      border-radius: 999px;
+    }
+
+    .dual-range-fill {
+      position: absolute;
+      top: 50%;
+      height: 5px;
+      transform: translateY(-50%);
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    input[type="range"].range-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      transform: translateY(-50%);
+      margin: 0;
+      background: transparent;
+      pointer-events: none;
+      -webkit-appearance: none;
+      appearance: none;
+      z-index: 2;
+      touch-action: none;
+    }
+
+    input[type="range"].range-thumb::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: auto;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    input[type="range"].range-thumb::-moz-range-thumb {
+      pointer-events: auto;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    .timeline-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.78rem;
       color: var(--ink-muted);
     }
 
-    .results-summary strong {
-      color: var(--ink);
+    /* Pasek podsumowania i aktywnych filtrów */
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
     }
 
-    .toolbar-controls {
+    .summary-count strong {
+      color: var(--accent);
+    }
+
+    .active-filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      color: var(--ink-primary);
+    }
+
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .filter-chip button:hover {
+      color: var(--accent);
+    }
+
+    /* Pasek postępu wczytywania (w oknie nakładki) */
+    .loading-progress-panel {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .loading-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .loading-stage-text {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .loading-percent-text {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .loading-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loading-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent) 0%, #a8431e 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease-out;
+    }
+
+    .loading-sub-text {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Półprzezroczyste okno postępu ładowania na środku ekranu */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(26, 21, 16, 0.36);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .loading-overlay.open {
+      display: flex;
+    }
+
+    .loading-overlay-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .loading-overlay-header {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
+      margin-bottom: 6px;
     }
 
-    .select-compact {
-      padding: 6px 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      font-size: 0.84rem;
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
+    .loading-overlay-header .spinner {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      border-width: 2.5px;
+      flex-shrink: 0;
+    }
+
+    .loading-overlay-title {
+      margin: 0;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .loading-overlay-card .loading-progress-panel {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.85);
     }
 
     /* Karty wpisów */
@@ -678,10 +645,10 @@
     }
 
     .entry-card {
-      background: var(--surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -691,262 +658,207 @@
       box-shadow: var(--shadow-md);
     }
 
-    .entry-card.highlighted-target {
+    .entry-card.entry-highlighted {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(107, 62, 38, 0.2);
+      box-shadow: 0 0 0 3px rgba(124, 45, 18, 0.18);
     }
 
-    .entry-header {
+    .entry-meta-top {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
       margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--bg-subtle);
     }
 
-    .entry-meta-left {
+    .entry-badges {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
+      align-items: center;
+      gap: 6px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
       font-weight: 600;
-      background: var(--badge-bg);
-      color: var(--badge-ink);
-    }
-
-    .badge-book {
-      background: var(--accent-soft);
-      color: var(--accent);
-      cursor: pointer;
       border: 1px solid transparent;
     }
 
-    .badge-book:hover {
-      border-color: var(--accent);
+    .badge-nr {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+      font-variant-numeric: tabular-nums;
     }
 
-    .badge-place {
-      background: #edf3f8;
-      color: #244866;
-      cursor: pointer;
-    }
-
-    .badge-place:hover {
-      background: #dfeaf4;
+    .badge-book {
+      background: #f8f3e8;
+      color: #4a3520;
+      border-color: #dfd1b5;
     }
 
     .badge-date {
-      background: #f4f1ea;
-      color: #4d4539;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #ebc9b8;
     }
 
-    .badge-recon {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border: 1px solid var(--warn-border);
+    .badge-place {
+      background: #f3f1ec;
+      color: #3b352d;
+      border-color: #d8d0c2;
+    }
+
+    .badge-page {
+      background: #f7f7f5;
+      color: var(--ink-secondary);
+      border-color: var(--border);
+    }
+
+    .badge-reconstructed {
+      background: #fff8eb;
+      color: #854d0e;
+      border-color: #f3d28b;
     }
 
     .entry-actions {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .action-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--surface-alt);
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.81rem;
+    .entry-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entry-field {
+      font-size: 0.93rem;
+      line-height: 1.58;
+    }
+
+    .entry-field-label {
       font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-
-    .action-btn.icon-only {
-      padding: 5px 9px;
-      font-size: 0.92rem;
-      line-height: 1.2;
-    }
-
-    .action-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .action-btn.transcript-btn {
-      background: #eef6f0;
-      border-color: #c5dfd0;
-      color: #1f5c3a;
-    }
-
-    .action-btn.transcript-btn:hover {
-      background: #dff0e5;
-      border-color: #1f5c3a;
+      color: var(--ink-secondary);
+      margin-right: 5px;
     }
 
     .entry-participants {
-      font-weight: 600;
-      font-size: 0.98rem;
-      color: var(--ink);
-      margin-bottom: 6px;
-      line-height: 1.65;
-    }
-
-    .person-link {
-      cursor: pointer;
-      border-bottom: 1px dashed var(--border-strong);
-      border-radius: 4px;
-      padding: 1px 4px;
-      margin: 0 -2px;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .person-link:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .person-link.is-active-person {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(107, 62, 38, 0.35);
-      box-shadow: 0 1px 2px rgba(107, 62, 38, 0.08);
-    }
-
-    .entry-content {
-      font-size: 0.94rem;
-      color: #2c332f;
-      margin-bottom: 6px;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.48;
+      color: var(--ink-primary);
     }
 
     .entry-notes {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      background: var(--surface-alt);
-      padding: 7px 11px;
-      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      background: #faf7f0;
       border-left: 3px solid var(--border-strong);
-      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     }
 
-    .entry-relations {
-      margin-top: 9px;
+    .reconstruction-note {
+      font-size: 0.82rem;
+      color: #7c4a0a;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+    }
+
+    .relations-box {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+      flex-direction: column;
+      gap: 5px;
       font-size: 0.82rem;
     }
 
-    .rel-link {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--accent);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
+    .relations-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
-    .rel-link:hover {
-      background: var(--accent-soft);
+    .relation-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--badge-ref-bg);
+      color: var(--badge-ref-ink);
+      border: 1px solid var(--badge-ref-border);
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .relation-link-btn:hover {
+      background: #ebd9be;
     }
 
     mark.hl {
-      background: #fde68a;
-      color: #1f2421;
+      background: var(--highlight);
+      color: inherit;
       padding: 0 2px;
-      border-radius: 3px;
+      border-radius: 2px;
     }
 
     /* Paginacja */
     .pagination-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 12px;
-      margin-top: 18px;
-      padding: 14px 18px;
-      background: var(--surface);
+      margin-top: 22px;
+      padding: 12px 16px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-md);
+    }
+
+    .pagination-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
     .page-info {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
     }
 
-    /* Stany błędów / pustego wyniku */
+    /* Stany pusty / ładowania / błędu */
     .state-box {
-      background: var(--surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 20px;
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
       text-align: center;
-      color: var(--ink-muted);
-    }
-
-    .progress-wrap {
-      max-width: 420px;
-      margin: 14px auto 0;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.3s ease-out;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.81rem;
-      color: var(--ink-muted);
-    }
-
-    .progress-percent {
-      font-weight: 700;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sm);
     }
 
     .spinner {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border: 3px solid var(--border);
       border-top-color: var(--accent);
       border-radius: 50%;
@@ -958,79 +870,16 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Półprzezroczyste okno postępu ładowania na środku ekranu */
-    .loading-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(246, 244, 239, 0.62);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1100;
-      opacity: 0;
-      transition: opacity 0.22s ease;
-    }
-
-    .loading-overlay.open {
-      display: flex;
-      opacity: 1;
-    }
-
-    .loading-modal-card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(255, 253, 249, 0.94);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 26px 22px 24px;
-      box-shadow: var(--shadow-md);
-      text-align: center;
-      position: relative;
-    }
-
-    .loading-modal-card::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(107, 62, 38, 0.14);
-      border-radius: 10px;
-      pointer-events: none;
-    }
-
-    .loading-modal-title {
-      font-family: 'Crimson Pro', Georgia, serif;
-      font-size: 1.28rem;
-      font-weight: 700;
-      color: #3b2114;
-      margin-bottom: 6px;
-      position: relative;
-    }
-
-    .loading-modal-sub {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      position: relative;
-    }
-
-    .loading-modal-card .progress-wrap {
-      position: relative;
-      margin-top: 16px;
-      max-width: none;
-    }
-
-    /* Modal skanów i transkrypcji */
+    /* Modale: Podgląd skanu oraz Transkrypcja */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 24, 22, 0.65);
+      background: rgba(20, 16, 12, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
       z-index: 1000;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -1038,158 +887,168 @@
     }
 
     .modal-dialog {
-      background: var(--surface);
-      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
       width: 100%;
-      max-width: 960px;
-      max-height: 90vh;
+      max-width: 980px;
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-dialog.scan-dialog {
+      max-width: 1140px;
+      height: 90vh;
     }
 
     .modal-header {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: var(--surface-alt);
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title-wrap {
+      min-width: 0;
+      flex: 1;
     }
 
     .modal-title {
       margin: 0;
       font-size: 1rem;
       font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .modal-body {
-      padding: 18px;
-      overflow-y: auto;
-      flex: 1;
+    .modal-subtitle {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .modal-footer {
-      padding: 10px 18px;
-      border-top: 1px solid var(--border);
+    .modal-toolbar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      background: var(--surface-alt);
-    }
-
-    .scan-viewer-img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      transform-origin: center top;
-      transition: transform 0.15s ease;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .scan-viewer-img:active {
-      cursor: grabbing;
-    }
-
-    .scan-viewer-img.zoomed {
-      max-width: none;
-      margin: 0;
-      cursor: grab;
-    }
-
-    .scan-viewer-img.zoomed:active {
-      cursor: grabbing;
-    }
-
-    .scan-stage {
-      width: 100%;
-      height: 66vh;
-      overflow: auto;
-      display: block;
-      background: #efede8;
-      border-radius: 8px;
-      padding: 8px;
-    }
-
-    .zoom-controls {
-      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .zoom-badge {
-      font-size: 0.82rem;
-      font-weight: 600;
-      min-width: 48px;
-      text-align: center;
-      color: var(--ink-muted);
+    .scan-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #f5f0e6;
+      border-bottom: 1px solid var(--border);
     }
 
-    .scan-viewer-iframe {
+    .scan-stage {
+      position: relative;
+      flex: 1;
+      background: #231f1b;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .scan-stage.dragging {
+      cursor: grabbing;
+    }
+
+    .scan-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+
+    .scan-iframe {
       width: 100%;
-      height: 68vh;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      display: none;
+      height: 100%;
+      border: none;
+      background: #fff;
     }
 
-    .transcript-paper {
+    .transcript-body {
+      padding: 22px 26px;
+      overflow-y: auto;
       font-family: 'Crimson Pro', Georgia, serif;
       font-size: 1.15rem;
-      line-height: 1.7;
-      max-width: 740px;
-      margin: 0 auto;
-      color: #1c201e;
+      line-height: 1.72;
+      color: var(--ink-primary);
+      background: #fffdf9;
     }
 
-    .transcript-paper p {
+    .transcript-body p {
       margin: 0 0 12px;
     }
 
-    /* Powiadomienie (toast) */
+    /* Toast powiadomień */
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #1f2421;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #231d17;
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 9px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
       font-size: 0.86rem;
-      box-shadow: var(--shadow-md);
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(8px);
-      transition: all 0.2s ease;
-      z-index: 1200;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 2000;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Stopka */
-    .site-footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
+  <!-- Półprzezroczyste okno postępu ładowania na środku ekranu -->
+  <div id="loadingOverlay" class="loading-overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+    <div class="loading-overlay-card">
+      <div class="loading-overlay-header">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 id="overlayTitle" class="loading-overlay-title">Wczytywanie indeksu</h2>
+      </div>
+      <div id="overlayLoadingText" class="loading-sub-text">Pobieranie danych z arkusza...</div>
+      <div class="loading-progress-panel">
+        <div class="loading-progress-top">
+          <span id="overlayStageText" class="loading-stage-text">Łączenie z repozytorium...</span>
+          <span id="overlayPercentText" class="loading-percent-text">0%</span>
+        </div>
+        <div class="loading-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overlayProgressBarTrack">
+          <div id="overlayProgressBarFill" class="loading-bar-fill"></div>
+        </div>
+        <div id="overlaySubText" class="loading-sub-text">Przygotowywanie ksiąg, miejscowości oraz osi czasu.</div>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <!-- Przełącznik języka na samej górze -->
     <div class="top-bar">
@@ -1202,44 +1061,20 @@
     <!-- Nagłówek -->
     <header class="hero">
       <div class="hero-top">
-        <div class="hero-copy">
-          <div class="hero-kicker" id="heroKicker">Archiwum dawnych ksiąg sądowo-gruntowych</div>
-          <h1 id="heroTitle">Księgi gruntowe Państwa Wielkoporębskiego</h1>
-          <div class="hero-subtitle-card">
-            <p class="hero-subtitle" id="heroSubtitle">
-              Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie, uzupełniony o zrekonstruowane partie zapisów). Zbiór obejmuje sprawy majątkowe i spadkowe, umowy cywilne, wyroki oraz zarządzenia dotyczące mieszkańców dawnego Klucza Porębskiego.
-            </p>
-          </div>
+        <div class="hero-title-group">
+          <div id="heroKicker" class="hero-kicker">Archiwum dworskie i gromadzkie • Źródła historyczne</div>
+          <h1 id="heroTitle">Indeks Ksiąg Gruntowych Państwa Wielkoporębskiego</h1>
         </div>
       </div>
-
-      <!-- Przewodnik po zapisach -->
-      <div class="guide-box">
-        <div class="guide-banner">
-          <span aria-hidden="true">ℹ</span>
-          <span id="guideBannerTitle">Co warto wiedzieć?</span>
-        </div>
-        <div class="guide-grid">
-          <div class="guide-item">
-            <strong class="guide-heading" id="guide1Title">1. Jak czytać nazwiska i przydomki?</strong>
-            <span id="guide1Text">W opisie osób <em>kursywa</em> oznacza nazwisko kobiety po mężu. Zamiast nazwiska często występują przydomki, niekiedy pochodzące od nazwy roli lub zarębku.</span>
-          </div>
-          <div class="guide-item">
-            <strong class="guide-heading" id="guide2Title">2. Podziały gruntów (role i czwarcizny)</strong>
-            <span id="guide2Text">Dawne gospodarstwa chłopskie (<strong>role</strong>) dzielono dziedzicznie na mniejsze części — najczęściej na <strong>czwarcizny</strong> (ćwierci roli) i ich dalsze ułamki.</span>
-          </div>
-          <div class="guide-item">
-            <strong class="guide-heading" id="guide3Title">3. Dawne waluty w rozliczeniach</strong>
-            <span id="guide3Text">W zapisach występują <strong>złote górskie</strong> i <strong>złote reńskie</strong> oraz skróty <strong class="nowrap-term">W. W.</strong> (Waluta Wiedeńska) i <strong class="nowrap-term">Mon. Konw.</strong> (Moneta Konwencyjna; <span class="nowrap-term">1 Mon. Konw. = 2,5 W. W.</span>).</span>
-          </div>
-        </div>
-      </div>
+      <p id="heroSubtitle" class="hero-subtitle">
+        Przeszukiwalny indeks wpisów z ksiąg gruntowych dóbr wielkoporębskich z podglądem skanów, transkrypcji oraz powiązań między aktami.
+      </p>
     </header>
 
-    <!-- Sekcja filtrów -->
+    <!-- Panel filtrów -->
     <section class="filters-panel" aria-label="Filtry wyszukiwania">
-      <div class="filters-main-grid">
-        <div class="field-group">
+      <div class="filters-grid">
+        <div class="field-group col-search">
           <label for="searchInput" id="searchLabel">Szukaj</label>
           <div class="search-wrap">
             <input type="text" id="searchInput" class="input-control" placeholder="Np. imię, nazwisko, przydomek, miejscowość..." autocomplete="off" />
@@ -1247,1472 +1082,1572 @@
           </div>
         </div>
 
-        <div class="field-group">
+        <div class="field-group col-book">
+          <label for="bookSelect" id="bookLabel">Księga</label>
+          <select id="bookSelect" class="select-control">
+            <option value="">Wszystkie księgi</option>
+          </select>
+        </div>
+
+        <div class="field-group col-place">
           <label for="placeSelect" id="placeLabel">Miejscowość</label>
           <select id="placeSelect" class="select-control">
             <option value="">Wszystkie miejscowości</option>
           </select>
         </div>
 
-        <div class="field-group">
-          <label for="bookSelect" id="bookLabel">Księga</label>
-          <select id="bookSelect" class="select-control">
-            <option value="">Wszystkie księgi</option>
+        <div class="field-group col-person">
+          <label for="personInput" id="personLabel">Osoba / uczestnik</label>
+          <input type="text" id="personInput" class="input-control" list="participantsDatalist" placeholder="Np. Jan, Kowal, sołtys..." autocomplete="off" />
+          <datalist id="participantsDatalist"></datalist>
+        </div>
+
+        <div class="field-group col-sort">
+          <label for="sortSelect" id="sortLabel">Sortowanie</label>
+          <select id="sortSelect" class="select-control">
+            <option value="default">Kolejność ksiąg i wpisów</option>
+            <option value="year_asc">Rok: najstarsze</option>
+            <option value="year_desc">Rok: najnowsze</option>
+            <option value="place_asc">Miejscowość (A–Z)</option>
           </select>
+        </div>
+
+        <div class="field-group col-toggles">
+          <label id="onlyLabel">Dodatkowe zawężenia</label>
+          <div class="toggles-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="onlyScansCheckbox" />
+              <span id="onlyScansText">Tylko ze skanem</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="onlyTranscriptsCheckbox" />
+              <span id="onlyTranscriptsText">Tylko z transkrypcją</span>
+            </label>
+          </div>
         </div>
       </div>
 
       <!-- Oś czasu z histogramem -->
       <div class="timeline-box">
         <div class="timeline-header">
-          <span class="timeline-title" id="timelineTitle">Zakres chronologiczny wpisów</span>
-          <span class="timeline-range-badge" id="yearRangeLabel">1750 – 1875</span>
+          <span class="timeline-title" id="timelineTitle">Oś czasu (zakres lat)</span>
+          <span class="timeline-range-readout" id="timelineRangeReadout">—</span>
         </div>
-        <div class="histogram-bars" id="histogramBars" aria-hidden="true"></div>
-        <div class="dual-slider-wrap" id="dualSliderWrap">
-          <div class="slider-track"></div>
-          <div class="slider-track-active" id="sliderTrackActive"></div>
-          <input type="range" id="yearMinSlider" min="1750" max="1875" value="1750" aria-label="Rok początkowy" />
-          <input type="range" id="yearMaxSlider" min="1750" max="1875" value="1875" aria-label="Rok końcowy" />
-        </div>
-        <div class="year-axis" id="yearAxis"></div>
-      </div>
 
-      <!-- Dodatkowe przełączniki i reset -->
-      <div class="toggles-row">
-        <div class="toggles-group">
-          <label class="check-label">
-            <input type="checkbox" id="includeUndatedToggle" checked />
-            <span id="includeUndatedLabel">Uwzględnij także wpisy bez podanej daty</span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" id="onlyScansToggle" />
-            <span id="onlyScansLabel">Tylko ze skanami</span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" id="onlyTranscriptsToggle" />
-            <span id="onlyTranscriptsLabel">Tylko z transkrypcją</span>
-          </label>
-        </div>
-        <button type="button" class="btn" id="resetFiltersBtn">↺ <span id="resetFiltersLabel">Wyczyść filtry</span></button>
-      </div>
+        <div id="histogramWrap" class="histogram-wrap" aria-hidden="true"></div>
 
-      <!-- Pasek aktywnych filtrów -->
-      <div class="active-filters-bar" id="activeFiltersBar"></div>
+        <div class="dual-range-wrap">
+          <div class="dual-range-track"></div>
+          <div id="dualRangeFill" class="dual-range-fill"></div>
+          <input type="range" id="yearMinSlider" class="range-thumb" aria-label="Rok początkowy" />
+          <input type="range" id="yearMaxSlider" class="range-thumb" aria-label="Rok końcowy" />
+        </div>
+
+        <div class="timeline-footer">
+          <label class="checkbox-label">
+            <input type="checkbox" id="includeUndatedCheckbox" checked />
+            <span id="includeUndatedText">Uwzględnij także wpisy bez podanej daty</span>
+          </label>
+          <button type="button" id="resetFiltersBtn" class="btn btn-sm">Wyczyść wszystkie filtry</button>
+        </div>
+      </div>
     </section>
 
-    <!-- Pasek podsumowania i sortowania -->
-    <div class="results-toolbar">
-      <div class="results-summary" id="resultsSummary">Wczytywanie indeksu…</div>
-      <div class="toolbar-controls">
-        <select id="sortSelect" class="select-compact" aria-label="Sortowanie wyników">
-          <option value="default" id="sortDefaultOpt">Kolejność z ksiąg</option>
-          <option value="year-asc" id="sortYearAscOpt">Data: od najstarszych</option>
-          <option value="year-desc" id="sortYearDescOpt">Data: od najnowszych</option>
-          <option value="book-page" id="sortBookPageOpt">Według księgi i strony</option>
-        </select>
-
-        <select id="perPageSelect" class="select-compact" aria-label="Liczba wpisów na stronę">
-          <option value="25">25 / str.</option>
-          <option value="50" selected>50 / str.</option>
-          <option value="100">100 / str.</option>
-        </select>
-      </div>
+    <!-- Podsumowanie wyników -->
+    <div class="summary-bar">
+      <div id="summaryCount" class="summary-count">Wczytywanie danych...</div>
+      <div id="activeFiltersRow" class="active-filters-row"></div>
     </div>
 
-    <!-- Lista wyników -->
-    <main id="resultsContainer"></main>
+    <!-- Lista wyników (bez zduplikowanej sekcji ładowania w tle) -->
+    <main id="resultsContainer">
+      <div class="spinner" aria-hidden="true"></div>
+    </main>
 
     <!-- Paginacja -->
-    <nav class="pagination-bar" id="paginationBar" style="display:none;" aria-label="Paginacja wyników">
-      <button type="button" class="btn" id="prevPageBtn">← <span id="prevPageLabel">Poprzednia</span></button>
-      <span class="page-info" id="pageInfoText">Strona 1 z 1</span>
-      <button type="button" class="btn" id="nextPageBtn"><span id="nextPageLabel">Następna</span> →</button>
+    <nav id="paginationBar" class="pagination-bar" aria-label="Paginacja wyników" style="display: none;">
+      <div id="pageInfo" class="page-info"></div>
+      <div class="pagination-controls">
+        <button type="button" id="firstPageBtn" class="btn btn-sm">«</button>
+        <button type="button" id="prevPageBtn" class="btn btn-sm">‹</button>
+        <button type="button" id="nextPageBtn" class="btn btn-sm">›</button>
+        <button type="button" id="lastPageBtn" class="btn btn-sm">»</button>
+      </div>
     </nav>
-
-    <!-- Stopka -->
-    <footer class="site-footer" id="siteFooter">
-      Opracowanie: Grzegorz Karpierz, 2026.
-    </footer>
   </div>
 
-  <!-- Półprzezroczyste okno postępu ładowania -->
-  <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Postęp ładowania indeksu">
-    <div class="loading-modal-card">
-      <div class="spinner"></div>
-      <div class="loading-modal-title" id="overlayTitle">Wczytywanie indeksu</div>
-      <div class="loading-modal-sub" id="overlayLoadingText">Pobieranie danych z indeksu ksiąg gruntowych…</div>
-      <div class="progress-wrap">
-        <div class="progress-track">
-          <div class="progress-fill" id="overlayProgressFill"></div>
+  <!-- Modal podglądu skanu -->
+  <div id="scanModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scanModalTitle">
+    <div class="modal-dialog scan-dialog">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="scanModalTitle" class="modal-title">Podgląd skanu</h2>
+          <div id="scanModalSubtitle" class="modal-subtitle"></div>
         </div>
-        <div class="progress-meta">
-          <span id="overlayStageText">Inicjalizacja połączenia…</span>
-          <span class="progress-percent" id="overlayPercentText">0%</span>
+        <div class="modal-toolbar">
+          <button type="button" id="zoomOutBtn" class="btn btn-sm" title="Pomniejsz">−</button>
+          <span id="zoomReadout" style="font-size: 0.8rem; font-weight: 600; min-width: 44px; text-align: center;">100%</span>
+          <button type="button" id="zoomInBtn" class="btn btn-sm" title="Powiększ">+</button>
+          <button type="button" id="zoomResetBtn" class="btn btn-sm" title="Resetuj powiększenie">100%</button>
+          <button type="button" id="rotateScanBtn" class="btn btn-sm" title="Obróć o 90°">↻ 90°</button>
+          <a id="openOriginalScanLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Otwórz w karcie ↗</a>
+          <button type="button" id="closeScanModalBtn" class="btn btn-sm btn-primary">✕</button>
         </div>
+      </div>
+      <div id="scanSwitcher" class="scan-switcher" style="display: none;"></div>
+      <div id="scanStage" class="scan-stage">
+        <img id="scanImage" class="scan-image" alt="Skan księgi gruntowej" />
+        <iframe id="scanIframe" class="scan-iframe" style="display: none;" allow="autoplay"></iframe>
       </div>
     </div>
   </div>
 
-  <!-- Okno podglądu skanów / transkrypcji -->
-  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <!-- Modal transkrypcji -->
+  <div id="transcriptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="transcriptModalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle">Podgląd dokumentu</h2>
-        <button type="button" class="btn" id="closeModalBtn">✕ Zamknij</button>
+        <div class="modal-title-wrap">
+          <h2 id="transcriptModalTitle" class="modal-title">Transkrypcja aktu</h2>
+          <div id="transcriptModalSubtitle" class="modal-subtitle"></div>
+        </div>
+        <div class="modal-toolbar">
+          <button type="button" id="copyTranscriptBtn" class="btn btn-sm">Kopiuj tekst</button>
+          <a id="openTranscriptDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Dokument Google ↗</a>
+          <button type="button" id="closeTranscriptModalBtn" class="btn btn-sm btn-primary">✕</button>
+        </div>
       </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-footer" id="modalFooter"></div>
+      <div id="transcriptBody" class="transcript-body"></div>
     </div>
   </div>
 
-  <!-- Powiadomienie -->
-  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    (function () {
-      'use strict';
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz89h-4_1u89J2v-6i90q4o8t7r1w3e5y6u7i8o9p0a1s2d3f4g5h6j7k8l9/exec';
+    const PAGE_SIZE = 50;
+    const STORAGE_KEY = 'wielkoporebskie_index_cache_v1';
+    const STORAGE_TTL_MS = 1000 * 60 * 30;
 
-      // Adres wdrożenia Google Apps Script Web App
-      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynW5LsBKgNMaacilsc5-dUDtTrEu8A0rgL8wjGgVTtpIg-8bUUTdMFZ9I1tQmdnc6YPw/exec';
-      const STORAGE_KEY = 'ksiegi_wielkoporebskie_v7';
-      const STORAGE_TTL_MS = 1000 * 60 * 30; // 30 minut
-
-      const $ = (id) => document.getElementById(id);
-
-      const I18N = {
-        pl: {
-          heroKicker: 'Archiwum dawnych ksiąg sądowo-gruntowych',
-          heroTitle: 'Księgi gruntowe Państwa Wielkoporębskiego',
-          heroSubtitle: 'Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie, uzupełniony o zrekonstruowane partie zapisów). Zbiór obejmuje sprawy majątkowe i spadkowe, umowy cywilne, wyroki oraz zarządzenia dotyczące mieszkańców dawnego Klucza Porębskiego.',
-          guideBannerTitle: 'Co warto wiedzieć?',
-          guide1Title: '1. Jak czytać nazwiska i przydomki?',
-          guide1Text: 'W opisie osób <em>kursywa</em> oznacza nazwisko kobiety po mężu. Zamiast nazwiska często występują przydomki, niekiedy pochodzące od nazwy roli lub zarębku.',
-          guide2Title: '2. Podziały gruntów (role i czwarcizny)',
-          guide2Text: 'Dawne gospodarstwa chłopskie (<strong>role</strong>) dzielono dziedzicznie na mniejsze części — najczęściej na <strong>czwarcizny</strong> (ćwierci roli) i ich dalsze ułamki.',
-          guide3Title: '3. Dawne waluty w rozliczeniach',
-          guide3Text: 'W zapisach występują <strong>złote górskie</strong> i <strong>złote reńskie</strong> oraz skróty <strong class="nowrap-term">W. W.</strong> (Waluta Wiedeńska) i <strong class="nowrap-term">Mon. Konw.</strong> (Moneta Konwencyjna; <span class="nowrap-term">1 Mon. Konw. = 2,5 W. W.</span>).',
-          searchLabel: 'Szukaj',
-          searchPlaceholder: 'Np. imię, nazwisko, przydomek, miejscowość...',
-          placeLabel: 'Miejscowość',
-          allPlaces: 'Wszystkie miejscowości',
-          bookLabel: 'Księga',
-          allBooks: 'Wszystkie księgi',
-          timelineTitle: 'Zakres chronologiczny wpisów',
-          includeUndated: 'Uwzględnij także wpisy bez podanej daty',
-          undatedPill: 'Tylko z datą',
-          onlyScans: 'Tylko ze skanami',
-          onlyTranscripts: 'Tylko z transkrypcją',
-          resetFilters: 'Wyczyść filtry',
-          sortDefault: 'Kolejność z ksiąg',
-          sortYearAsc: 'Data: od najstarszych',
-          sortYearDesc: 'Data: od najnowszych',
-          sortBookPage: 'Według księgi i strony',
-          prevPage: 'Poprzednia',
-          nextPage: 'Następna',
-          footerText: 'Opracowanie: Grzegorz Karpierz, 2026.',
-          noResults: 'Brak wpisów spełniających wybrane kryteria filtrowania.',
-          scanBtn: 'Skan',
-          transcriptBtn: 'Transkrypcja',
-          copyRefBtn: 'Kopiuj przypis',
-          copiedToast: 'Skopiowano przypis do schowka.',
-          loadingMain: 'Pobieranie danych z indeksu ksiąg gruntowych…',
-          stageConnect: 'Łączenie z repozytorium arkusza…',
-          stageFetch: 'Wczytywanie wpisów, miejscowości i powiązań z ksiąg…',
-          stageParse: 'Przetwarzanie i indeksowanie danych…',
-          stageReady: 'Gotowe!',
-          filterByPersonTitle: 'Filtruj po osobie',
-          personPillPrefix: 'Osoba',
-          placePillPrefix: 'Miejscowość',
-          bookPillPrefix: 'Księga',
-          queryPillPrefix: 'Fraza',
-          relatedLabel: 'Powiązane wpisy:',
-          referencedByLabel: 'Wzmiankowany w:',
-          pageShort: 's.',
-          entryShort: 'nr',
-          reconstructedBadge: 'Rekonstrukcja',
-          closeModalBtn: '✕ Zamknij'
-        },
-        en: {
-          heroKicker: 'Archive of Historical Land & Court Registers',
-          heroTitle: 'Land Registers of the Poręba Wielka Estate',
-          heroSubtitle: 'Index of entries from the land and engrossment registers of the Poręba Wielka Estate (originals preserved at the National Archives in Kraków, supplemented with reconstructed sections). The collection encompasses property and inheritance matters, civil contracts, court rulings, and ordinances concerning the inhabitants of the former Poręba Estate.',
-          guideBannerTitle: 'Good to know',
-          guide1Title: '1. How to read surnames and bynames?',
-          guide1Text: 'In person descriptions, <em>italics</em> mark a woman’s married surname. Bynames (often derived from the name of a farmstead / <em>rola</em> or clearing) frequently appear instead of surnames.',
-          guide2Title: '2. Land divisions (role & czwarcizny)',
-          guide2Text: 'Hereditary peasant farmsteads (<strong>role</strong>) were subdivided among heirs — most commonly into quarters called <strong>czwarcizny</strong> and smaller fractions.',
-          guide3Title: '3. Historical currencies in settlements',
-          guide3Text: 'Amounts are given in <strong>Polish/mountain florins</strong> (<em>złote górskie</em>) and <strong>Rhenish florins</strong> (<em>złote reńskie</em>), with <strong class="nowrap-term">W. W.</strong> (Viennese Currency) and <strong class="nowrap-term">Mon. Konw.</strong> (Convention Coin; <span class="nowrap-term">1 Mon. Konw. = 2.5 W. W.</span>).',
-          searchLabel: 'Search',
-          searchPlaceholder: 'E.g. first name, surname, byname, locality...',
-          placeLabel: 'Locality',
-          allPlaces: 'All localities',
-          bookLabel: 'Register book',
-          allBooks: 'All register books',
-          timelineTitle: 'Chronological range of entries',
-          includeUndated: 'Also include entries without a specified date',
-          undatedPill: 'Only with date',
-          onlyScans: 'Only with scans',
-          onlyTranscripts: 'Only with transcript',
-          resetFilters: 'Clear filters',
-          sortDefault: 'Register order',
-          sortYearAsc: 'Date: oldest first',
-          sortYearDesc: 'Date: newest first',
-          sortBookPage: 'By book and page',
-          prevPage: 'Previous',
-          nextPage: 'Next',
-          footerText: 'Compiled by: Grzegorz Karpierz, 2026.',
-          noResults: 'No entries match the selected filter criteria.',
-          scanBtn: 'Scan',
-          transcriptBtn: 'Transcript',
-          copyRefBtn: 'Copy footnote',
-          copiedToast: 'Footnote copied to clipboard.',
-          loadingMain: 'Fetching data from the land registers index…',
-          stageConnect: 'Connecting to Google Sheets repository…',
-          stageFetch: 'Loading entries, localities, and cross-references…',
-          stageParse: 'Indexing and preparing filters…',
-          stageReady: 'Ready!',
-          filterByPersonTitle: 'Filter by person',
-          personPillPrefix: 'Person',
-          placePillPrefix: 'Locality',
-          bookPillPrefix: 'Register',
-          queryPillPrefix: 'Query',
-          relatedLabel: 'Related entries:',
-          referencedByLabel: 'Referenced in:',
-          pageShort: 'p.',
-          entryShort: 'no.',
-          reconstructedBadge: 'Reconstructed',
-          closeModalBtn: '✕ Close'
-        }
-      };
-
-      const state = {
-        lang: 'pl',
-        allEntries: [],
-        entriesById: new Map(),
-        baseFilteredEntries: [],
-        filteredEntries: [],
-        places: [],
-        books: [],
-        bookNotesByName: new Map(),
-        lastGeneratedAt: '',
-        globalMinYear: 1750,
-        globalMaxYear: 1875,
-        minBoundYear: 1750,
-        maxBoundYear: 1875,
-        yearMin: 1750,
-        yearMax: 1875,
-        query: '',
-        person: '',
-        place: '',
-        book: '',
-        includeUndated: true,
-        onlyScans: false,
-        onlyTranscripts: false,
-        sort: 'default',
-        page: 1,
-        perPage: 50
-      };
-
-      const els = {
-        searchInput: $('searchInput'),
-        clearSearchBtn: $('clearSearchBtn'),
-        placeSelect: $('placeSelect'),
-        bookSelect: $('bookSelect'),
-        dualSliderWrap: $('dualSliderWrap'),
-        yearMinSlider: $('yearMinSlider'),
-        yearMaxSlider: $('yearMaxSlider'),
-        yearRangeLabel: $('yearRangeLabel'),
-        sliderTrackActive: $('sliderTrackActive'),
-        histogramBars: $('histogramBars'),
-        yearAxis: $('yearAxis'),
-        includeUndatedToggle: $('includeUndatedToggle'),
-        onlyScansToggle: $('onlyScansToggle'),
-        onlyTranscriptsToggle: $('onlyTranscriptsToggle'),
-        resetFiltersBtn: $('resetFiltersBtn'),
-        activeFiltersBar: $('activeFiltersBar'),
-        resultsSummary: $('resultsSummary'),
-        sortSelect: $('sortSelect'),
-        perPageSelect: $('perPageSelect'),
-        resultsContainer: $('resultsContainer'),
-        paginationBar: $('paginationBar'),
-        prevPageBtn: $('prevPageBtn'),
-        nextPageBtn: $('nextPageBtn'),
-        pageInfoText: $('pageInfoText'),
-        previewModal: $('previewModal'),
-        modalTitle: $('modalTitle'),
-        modalBody: $('modalBody'),
-        modalFooter: $('modalFooter'),
-        closeModalBtn: $('closeModalBtn'),
-        toastMsg: $('toastMsg')
-      };
-
-      function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
-
-      function normalizeStr(str) {
-        return String(str == null ? '' : str)
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/ł/g, 'l')
-          .trim();
-      }
-
-      function formatBookName(sheetName) {
-        const raw = String(sheetName || '');
-        if (state.lang === 'en') {
-          return raw.replace(/^Księga\b/i, 'Register');
-        }
-        return raw;
-      }
-
-      function formatScanLabel(rawLabel, idx) {
-        const fallback = `${I18N[state.lang].scanBtn} ${idx + 1}`;
-        const raw = String(rawLabel || '').trim();
-        if (!raw) return fallback;
-        if (state.lang === 'en') {
-          return raw.replace(/^Skan\b/i, 'Scan');
-        }
-        return raw;
-      }
-
-      const MONTH_NAMES = {
-        pl: {
-          gen: [
-            'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
-            'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'
-          ],
-          nom: [
-            'styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec',
-            'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'
-          ]
-        },
-        en: [
+    const I18N = {
+      pl: {
+        heroKicker: 'Archiwum dworskie i gromadzkie • Źródła historyczne',
+        heroTitle: 'Indeks Ksiąg Gruntowych Państwa Wielkoporębskiego',
+        heroSubtitle: 'Przeszukiwalny indeks wpisów z ksiąg gruntowych dóbr wielkoporębskich z podglądem skanów, transkrypcji oraz powiązań między aktami.',
+        searchLabel: 'Szukaj',
+        searchPlaceholder: 'Np. imię, nazwisko, przydomek, miejscowość... lub "Jan Kowalski"',
+        clearSearch: 'Wyczyść frazę',
+        bookLabel: 'Księga',
+        allBooks: 'Wszystkie księgi',
+        placeLabel: 'Miejscowość',
+        allPlaces: 'Wszystkie miejscowości',
+        personLabel: 'Osoba / uczestnik',
+        personPlaceholder: 'Np. Jan, Kowal, sołtys...',
+        sortLabel: 'Sortowanie',
+        sortDefault: 'Kolejność ksiąg i wpisów',
+        sortYearAsc: 'Rok: najstarsze',
+        sortYearDesc: 'Rok: najnowsze',
+        sortPlaceAsc: 'Miejscowość (A–Z)',
+        onlyLabel: 'Dodatkowe zawężenia',
+        onlyScans: 'Tylko ze skanem',
+        onlyTranscripts: 'Tylko z transkrypcją',
+        timelineTitle: 'Oś czasu (zakres lat)',
+        includeUndated: 'Uwzględnij także wpisy bez podanej daty',
+        resetFilters: 'Wyczyść wszystkie filtry',
+        loadingMain: 'Pobieranie danych z arkusza...',
+        stageConnect: 'Łączenie z repozytorium...',
+        stageDownload: 'Pobieranie indeksu ksiąg...',
+        stageParse: 'Przetwarzanie wpisów i powiązań...',
+        stageBuildUi: 'Budowanie filtrów i osi czasu...',
+        stageReady: 'Gotowe',
+        subPrepare: 'Przygotowywanie ksiąg, miejscowości oraz osi czasu.',
+        subCached: 'Wczytano zapisaną kopię z pamięci przeglądarki.',
+        subBackgroundRefresh: 'W tle trwa sprawdzanie aktualizacji w arkuszu...',
+        subEntriesCount: (n) => `Przetworzono wpisów: ${n.toLocaleString('pl-PL')}`,
+        errorTitle: 'Nie udało się wczytać indeksu',
+        errorHint: 'Sprawdź adres publikacji Web App w Google Apps Script oraz uprawnienia dostępu („Każdy”).',
+        emptyTitle: 'Brak wpisów spełniających kryteria',
+        emptyHint: 'Zmień wybrane filtry, poszerz zakres lat na osi czasu lub wyczyść wyszukiwaną frazę.',
+        summaryFound: (shown, total) => `Znaleziono wpisów: <strong>${shown.toLocaleString('pl-PL')}</strong> z ${total.toLocaleString('pl-PL')}`,
+        pageInfo: (page, totalPages, start, end, total) => `Strona ${page} z ${totalPages} (wpisy ${start}–${end} z ${total})`,
+        fieldParticipants: 'Uczestnicy:',
+        fieldContent: 'Treść / regest:',
+        fieldNotes: 'Uwagi:',
+        fieldPage: 'Strona',
+        undated: 'brak daty',
+        scanBtn: 'Skan',
+        transcriptBtn: 'Transkrypcja',
+        citeBtn: 'Cytuj',
+        refersTo: 'Nawiązuje do:',
+        referencedBy: 'Powołane w:',
+        entryPrefix: 'Wp.',
+        copiedCitation: 'Skopiowano przypis do schowka',
+        copiedTranscript: 'Skopiowano tekst transkrypcji',
+        transcriptLoading: 'Wczytywanie transkrypcji z Dokumentów Google...',
+        transcriptError: 'Nie udało się pobrać treści transkrypcji.',
+        noScanImage: 'Brak bezpośredniego podglądu obrazu — otwieram podgląd pliku Google Drive.',
+        chipQuery: (q) => `Fraza: ${q}`,
+        chipBook: (b) => `Księga: ${b}`,
+        chipPlace: (p) => `Miejscowość: ${p}`,
+        chipPerson: (p) => `Osoba: ${p}`,
+        chipYears: (min, max) => `Lata: ${min}–${max}`,
+        chipOnlyScans: 'Tylko ze skanem',
+        chipOnlyTranscripts: 'Tylko z transkrypcją',
+        chipExcludeUndated: 'Bez wpisów bez daty',
+        monthsGenitive: [
+          'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
+          'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'
+        ]
+      },
+      en: {
+        heroKicker: 'Manorial & Village Archives • Historical Sources',
+        heroTitle: 'Land Registers Index of the Poręba Wielka Estate',
+        heroSubtitle: 'Searchable index of entries from the land registers of the Poręba Wielka estate with scan previews, transcripts, and cross-references.',
+        searchLabel: 'Search',
+        searchPlaceholder: 'E.g. first name, surname, byname, locality... or "Jan Kowalski"',
+        clearSearch: 'Clear query',
+        bookLabel: 'Register',
+        allBooks: 'All registers',
+        placeLabel: 'Locality',
+        allPlaces: 'All localities',
+        personLabel: 'Person / party',
+        personPlaceholder: 'E.g. John, Kowal, reeve...',
+        sortLabel: 'Sort by',
+        sortDefault: 'Register & entry order',
+        sortYearAsc: 'Year: oldest first',
+        sortYearDesc: 'Year: newest first',
+        sortPlaceAsc: 'Locality (A–Z)',
+        onlyLabel: 'Additional filters',
+        onlyScans: 'With scan only',
+        onlyTranscripts: 'With transcript only',
+        timelineTitle: 'Timeline (year range)',
+        includeUndated: 'Include entries without a date',
+        resetFilters: 'Reset all filters',
+        loadingMain: 'Fetching index data from spreadsheet...',
+        stageConnect: 'Connecting to repository...',
+        stageDownload: 'Downloading registers index...',
+        stageParse: 'Processing entries and cross-references...',
+        stageBuildUi: 'Building filters and timeline...',
+        stageReady: 'Ready',
+        subPrepare: 'Preparing registers, localities, and timeline.',
+        subCached: 'Loaded saved copy from browser storage.',
+        subBackgroundRefresh: 'Checking spreadsheet for updates in the background...',
+        subEntriesCount: (n) => `Entries processed: ${n.toLocaleString('en-US')}`,
+        errorTitle: 'Failed to load index',
+        errorHint: 'Check the Google Apps Script Web App URL and access permissions (“Anyone”).',
+        emptyTitle: 'No matching entries found',
+        emptyHint: 'Adjust your filters, widen the timeline range, or clear the search query.',
+        summaryFound: (shown, total) => `Matching entries: <strong>${shown.toLocaleString('en-US')}</strong> of ${total.toLocaleString('en-US')}`,
+        pageInfo: (page, totalPages, start, end, total) => `Page ${page} of ${totalPages} (entries ${start}–${end} of ${total})`,
+        fieldParticipants: 'Parties:',
+        fieldContent: 'Summary / entry:',
+        fieldNotes: 'Notes:',
+        fieldPage: 'Page',
+        undated: 'no date',
+        scanBtn: 'Scan',
+        transcriptBtn: 'Transcript',
+        citeBtn: 'Cite',
+        refersTo: 'Refers to:',
+        referencedBy: 'Referenced in:',
+        entryPrefix: 'No.',
+        copiedCitation: 'Citation copied to clipboard',
+        copiedTranscript: 'Transcript copied to clipboard',
+        transcriptLoading: 'Loading transcript from Google Docs...',
+        transcriptError: 'Failed to load transcript content.',
+        noScanImage: 'No direct image preview available — opening Google Drive viewer.',
+        chipQuery: (q) => `Query: ${q}`,
+        chipBook: (b) => `Register: ${b}`,
+        chipPlace: (p) => `Locality: ${p}`,
+        chipPerson: (p) => `Person: ${p}`,
+        chipYears: (min, max) => `Years: ${min}–${max}`,
+        chipOnlyScans: 'With scan only',
+        chipOnlyTranscripts: 'With transcript only',
+        chipExcludeUndated: 'Excluding undated',
+        monthsEnglish: [
           'January', 'February', 'March', 'April', 'May', 'June',
           'July', 'August', 'September', 'October', 'November', 'December'
         ]
-      };
-
-      function formatEntryDate(rawDate) {
-        const raw = String(rawDate == null ? '' : rawDate).trim();
-        if (!raw) return '';
-
-        const lang = state.lang === 'en' ? 'en' : 'pl';
-
-        const fullMatch = raw.match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})$/);
-        if (fullMatch) {
-          const year = fullMatch[1];
-          const monthIdx = parseInt(fullMatch[2], 10) - 1;
-          const day = parseInt(fullMatch[3], 10);
-          if (monthIdx >= 0 && monthIdx < 12 && day >= 1 && day <= 31) {
-            const monthName = lang === 'en'
-              ? MONTH_NAMES.en[monthIdx]
-              : MONTH_NAMES.pl.gen[monthIdx];
-            return `${day} ${monthName} ${year}`;
-          }
-        }
-
-        const ymMatch = raw.match(/^(\d{4})[.\-/](\d{1,2})$/);
-        if (ymMatch) {
-          const year = ymMatch[1];
-          const monthIdx = parseInt(ymMatch[2], 10) - 1;
-          if (monthIdx >= 0 && monthIdx < 12) {
-            const monthName = lang === 'en'
-              ? MONTH_NAMES.en[monthIdx]
-              : MONTH_NAMES.pl.nom[monthIdx];
-            return `${monthName} ${year}`;
-          }
-        }
-
-        return raw;
       }
+    };
 
-      let toastTimer = null;
-      function showToast(msg) {
-        els.toastMsg.textContent = msg;
-        els.toastMsg.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          els.toastMsg.classList.remove('show');
-        }, 2600);
-      }
+    const state = {
+      lang: 'pl',
+      allEntries: [],
+      entriesById: new Map(),
+      books: [],
+      places: [],
+      minYear: 1750,
+      maxYear: 1875,
+      yearMin: 1750,
+      yearMax: 1875,
+      query: '',
+      book: '',
+      place: '',
+      person: '',
+      sort: 'default',
+      onlyScans: false,
+      onlyTranscripts: false,
+      includeUndated: true,
+      filtered: [],
+      baseFiltered: [],
+      page: 1,
+      highlightedEntryId: null,
+      activeScanList: [],
+      activeScanIndex: 0,
+      activeScanEntry: null,
+      scanZoom: 1,
+      scanRotation: 0,
+      activeTranscriptText: '',
+      progressValue: 0,
+      progressTimer: null,
+      timelineRenderTimer: null,
+      isBackgroundSyncing: false
+    };
 
-      function applyLanguage(lang) {
-        state.lang = I18N[lang] ? lang : 'pl';
-        const d = I18N[state.lang];
-        document.documentElement.lang = state.lang;
+    const $ = (id) => document.getElementById(id);
 
-        document.querySelectorAll('.lang-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.lang === state.lang);
-        });
+    const els = {
+      heroKicker: $('heroKicker'),
+      heroTitle: $('heroTitle'),
+      heroSubtitle: $('heroSubtitle'),
+      searchLabel: $('searchLabel'),
+      searchInput: $('searchInput'),
+      clearSearchBtn: $('clearSearchBtn'),
+      bookLabel: $('bookLabel'),
+      bookSelect: $('bookSelect'),
+      placeLabel: $('placeLabel'),
+      placeSelect: $('placeSelect'),
+      personLabel: $('personLabel'),
+      personInput: $('personInput'),
+      participantsDatalist: $('participantsDatalist'),
+      sortLabel: $('sortLabel'),
+      sortSelect: $('sortSelect'),
+      onlyLabel: $('onlyLabel'),
+      onlyScansCheckbox: $('onlyScansCheckbox'),
+      onlyScansText: $('onlyScansText'),
+      onlyTranscriptsCheckbox: $('onlyTranscriptsCheckbox'),
+      onlyTranscriptsText: $('onlyTranscriptsText'),
+      timelineTitle: $('timelineTitle'),
+      timelineRangeReadout: $('timelineRangeReadout'),
+      histogramWrap: $('histogramWrap'),
+      dualRangeFill: $('dualRangeFill'),
+      yearMinSlider: $('yearMinSlider'),
+      yearMaxSlider: $('yearMaxSlider'),
+      includeUndatedCheckbox: $('includeUndatedCheckbox'),
+      includeUndatedText: $('includeUndatedText'),
+      resetFiltersBtn: $('resetFiltersBtn'),
+      summaryCount: $('summaryCount'),
+      activeFiltersRow: $('activeFiltersRow'),
+      resultsContainer: $('resultsContainer'),
+      paginationBar: $('paginationBar'),
+      pageInfo: $('pageInfo'),
+      firstPageBtn: $('firstPageBtn'),
+      prevPageBtn: $('prevPageBtn'),
+      nextPageBtn: $('nextPageBtn'),
+      lastPageBtn: $('lastPageBtn'),
+      loadingOverlay: $('loadingOverlay'),
+      overlayTitle: $('overlayTitle'),
+      overlayLoadingText: $('overlayLoadingText'),
+      overlayStageText: $('overlayStageText'),
+      overlayPercentText: $('overlayPercentText'),
+      overlayProgressBarTrack: $('overlayProgressBarTrack'),
+      overlayProgressBarFill: $('overlayProgressBarFill'),
+      overlaySubText: $('overlaySubText'),
+      scanModal: $('scanModal'),
+      scanModalTitle: $('scanModalTitle'),
+      scanModalSubtitle: $('scanModalSubtitle'),
+      scanSwitcher: $('scanSwitcher'),
+      scanStage: $('scanStage'),
+      scanImage: $('scanImage'),
+      scanIframe: $('scanIframe'),
+      zoomOutBtn: $('zoomOutBtn'),
+      zoomInBtn: $('zoomInBtn'),
+      zoomResetBtn: $('zoomResetBtn'),
+      zoomReadout: $('zoomReadout'),
+      rotateScanBtn: $('rotateScanBtn'),
+      openOriginalScanLink: $('openOriginalScanLink'),
+      closeScanModalBtn: $('closeScanModalBtn'),
+      transcriptModal: $('transcriptModal'),
+      transcriptModalTitle: $('transcriptModalTitle'),
+      transcriptModalSubtitle: $('transcriptModalSubtitle'),
+      transcriptBody: $('transcriptBody'),
+      copyTranscriptBtn: $('copyTranscriptBtn'),
+      openTranscriptDocLink: $('openTranscriptDocLink'),
+      closeTranscriptModalBtn: $('closeTranscriptModalBtn'),
+      toast: $('toast')
+    };
 
-        $('heroKicker').textContent = d.heroKicker;
-        $('heroTitle').textContent = d.heroTitle;
-        $('heroSubtitle').textContent = d.heroSubtitle;
-        $('guideBannerTitle').textContent = d.guideBannerTitle;
-        $('guide1Title').textContent = d.guide1Title;
-        $('guide1Text').innerHTML = d.guide1Text;
-        $('guide2Title').textContent = d.guide2Title;
-        $('guide2Text').innerHTML = d.guide2Text;
-        $('guide3Title').textContent = d.guide3Title;
-        $('guide3Text').innerHTML = d.guide3Text;
-        $('searchLabel').textContent = d.searchLabel;
-        els.searchInput.placeholder = d.searchPlaceholder;
-        $('placeLabel').textContent = d.placeLabel;
-        $('bookLabel').textContent = d.bookLabel;
-        $('timelineTitle').textContent = d.timelineTitle;
-        $('includeUndatedLabel').textContent = d.includeUndated;
-        $('onlyScansLabel').textContent = d.onlyScans;
-        $('onlyTranscriptsLabel').textContent = d.onlyTranscripts;
-        $('resetFiltersLabel').textContent = d.resetFilters;
-        $('sortDefaultOpt').textContent = d.sortDefault;
-        $('sortYearAscOpt').textContent = d.sortYearAsc;
-        $('sortYearDescOpt').textContent = d.sortYearDesc;
-        $('sortBookPageOpt').textContent = d.sortBookPage;
-        $('prevPageLabel').textContent = d.prevPage;
-        $('nextPageLabel').textContent = d.nextPage;
-        $('siteFooter').textContent = d.footerText;
-        els.closeModalBtn.textContent = d.closeModalBtn;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        els.toast.classList.remove('show');
+      }, 2400);
+    }
 
-        if (els.placeSelect.options.length > 0) {
-          els.placeSelect.options[0].textContent = d.allPlaces;
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeStr(str) {
+      return String(str == null ? '' : str)
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ł/g, 'l')
+        .trim();
+    }
+
+    function normalizeSearchPhrase(str) {
+      return normalizeStr(str).replace(/\s+/g, ' ').trim();
+    }
+
+    /**
+     * Rozbija zapytanie na:
+     * - exactPhrases: ciągi znaków ujęte w cudzysłów (np. "Jan Kowalski") wymagające dokładnego dopasowania kolejności słów
+     * - looseTerms: pojedyncze słowa poza cudzysłowem wymagające wystąpienia w dowolnym miejscu wpisu
+     */
+    function parseSearchQuery(rawQuery) {
+      const input = String(rawQuery || '');
+      const exactPhrases = [];
+      const looseTerms = [];
+
+      const withoutQuoted = input.replace(/["„“]([^"”\n]+)["”\n]/g, (_, phrase) => {
+        const normPhrase = normalizeSearchPhrase(phrase);
+        if (normPhrase) {
+          exactPhrases.push(normPhrase);
         }
-        if (els.bookSelect.options.length > 0) {
-          els.bookSelect.options[0].textContent = d.allBooks;
-        }
-
-        if (state.allEntries.length > 0) {
-          populateSelects();
-          renderActiveFilters();
-          renderResults();
-        }
-      }
-
-      // Sterowanie paskiem postępu podczas ładowania indeksu
-      let progressTimer = null;
-      let exactProgress = 0;
-      let currentProgress = 0;
-
-      function setLoadingOverlayVisible(visible) {
-        const overlay = $('loadingOverlay');
-        if (!overlay) return;
-        if (visible) {
-          overlay.classList.add('open');
-        } else {
-          overlay.classList.remove('open');
-        }
-      }
-
-      function updateLoadingProgress(percent, stageText) {
-        exactProgress = Math.max(0, Math.min(100, percent));
-        const rounded = Math.max(0, Math.min(100, Math.round(exactProgress)));
-        currentProgress = rounded;
-        const pctStr = `${rounded}%`;
-        const widthStr = `${exactProgress.toFixed(1)}%`;
-
-        const overlayFill = $('overlayProgressFill');
-        const overlayPctEl = $('overlayPercentText');
-        const overlayStageEl = $('overlayStageText');
-        if (overlayFill) overlayFill.style.width = widthStr;
-        if (overlayPctEl) overlayPctEl.textContent = pctStr;
-        if (overlayStageEl && stageText) overlayStageEl.textContent = stageText;
-      }
-
-      function renderLoadingState() {
-        const dict = I18N[state.lang] || I18N.pl;
-        const overlayTitle = $('overlayTitle');
-        const overlayMain = $('overlayLoadingText');
-        if (overlayTitle) {
-          overlayTitle.textContent = state.lang === 'en' ? 'Loading Index' : 'Wczytywanie indeksu';
-        }
-        if (overlayMain) {
-          overlayMain.textContent = dict.loadingMain;
-        }
-        els.resultsContainer.innerHTML = '';
-        setLoadingOverlayVisible(true);
-        updateLoadingProgress(6, dict.stageConnect);
-      }
-
-      function startSimulatedProgress() {
-        stopSimulatedProgress();
-        const dict = I18N[state.lang] || I18N.pl;
-        exactProgress = 8;
-        updateLoadingProgress(exactProgress, dict.stageConnect);
-
-        const TICK_MS = 400;
-        progressTimer = setInterval(() => {
-          if (exactProgress < 25) {
-            updateLoadingProgress(exactProgress + 2.2, dict.stageConnect);
-          } else if (exactProgress < 78) {
-            const step = Math.max(0.6, (80 - exactProgress) * 0.11);
-            updateLoadingProgress(exactProgress + step, dict.stageFetch);
-          } else if (exactProgress < 94) {
-            updateLoadingProgress(exactProgress + 0.32, dict.stageParse);
-          } else if (exactProgress < 97) {
-            updateLoadingProgress(exactProgress + 0.08, dict.stageParse);
-          }
-        }, TICK_MS);
-      }
-
-      function stopSimulatedProgress() {
-        if (progressTimer) {
-          clearInterval(progressTimer);
-          progressTimer = null;
-        }
-      }
-
-      async function loadIndexData() {
-        const dict = I18N[state.lang] || I18N.pl;
-        let hasWarmCache = false;
-        let isCacheFresh = false;
-
-        try {
-          const rawCached = localStorage.getItem(STORAGE_KEY);
-          if (rawCached) {
-            const parsedCache = JSON.parse(rawCached);
-            if (parsedCache && parsedCache.payload && Array.isArray(parsedCache.payload.entries)) {
-              hydrateIndexData(parsedCache.payload);
-              hasWarmCache = true;
-              isCacheFresh = Boolean(parsedCache.savedAt && (Date.now() - parsedCache.savedAt < STORAGE_TTL_MS));
-            }
-          }
-        } catch (err) {
-          // Ignoruj błędy localStorage
-        }
-
-        if (isCacheFresh) {
-          return;
-        }
-
-        if (!hasWarmCache) {
-          renderLoadingState();
-          startSimulatedProgress();
-        }
-
-        try {
-          const response = await fetch(APPS_SCRIPT_URL, { method: 'GET' });
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
-          if (!hasWarmCache) {
-            stopSimulatedProgress();
-            updateLoadingProgress(Math.max(currentProgress, 84), dict.stageParse);
-          }
-
-          const data = await response.json();
-          if (data && data.ok === false) {
-            throw new Error(data.error || 'Błąd skryptu Google Apps Script');
-          }
-
-          if (!hasWarmCache) {
-            updateLoadingProgress(94, dict.stageParse);
-          }
-
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
-              savedAt: Date.now(),
-              payload: data
-            }));
-          } catch (err) {
-            // Ignoruj przekroczenie limitu localStorage
-          }
-
-          const nextGeneratedAt = String(data.generatedAt || '');
-          const shouldRehydrate = !hasWarmCache
-            || (nextGeneratedAt && nextGeneratedAt !== state.lastGeneratedAt)
-            || (Array.isArray(data.entries) && data.entries.length !== state.allEntries.length);
-
-          if (shouldRehydrate) {
-            hydrateIndexData(data, hasWarmCache);
-          }
-
-          if (!hasWarmCache) {
-            updateLoadingProgress(100, dict.stageReady);
-            setTimeout(() => setLoadingOverlayVisible(false), 220);
-          }
-        } catch (err) {
-          if (hasWarmCache) {
-            // Ciche niepowodzenie odświeżania w tle — zachowujemy już wyświetlone dane z pamięci lokalnej
-            return;
-          }
-          stopSimulatedProgress();
-          setLoadingOverlayVisible(false);
-          const detail = err && err.message ? escapeHtml(err.message) : '';
-          els.resultsContainer.innerHTML = `
-            <div class="state-box">
-              <strong>Nie udało się pobrać danych z indeksu.</strong>
-              <p style="margin:8px 0 6px;">Sprawdź połączenie z internetem lub spróbuj odświeżyć dane.</p>
-              ${detail ? `<p style="margin:0 0 14px;font-size:0.82rem;color:#8a3b2b;">Szczegóły: ${detail}</p>` : ''}
-              <button type="button" class="btn btn-primary" onclick="location.reload()">Spróbuj ponownie</button>
-            </div>
-          `;
-        }
-      }
-
-      function hydrateIndexData(data, preserveUserFilters = false) {
-        const rawEntries = Array.isArray(data.entries) ? data.entries : [];
-
-        state.lastGeneratedAt = String(data.generatedAt || '');
-        state.places = Array.isArray(data.places) ? data.places : [];
-        state.books = Array.isArray(data.books) ? data.books : [];
-        state.bookNotesByName = new Map();
-        state.books.forEach((b) => {
-          if (b && b.sheetName && b.reconstructionNote) {
-            state.bookNotesByName.set(b.sheetName, b.reconstructionNote);
-          }
-        });
-
-        const resolveSheetName = (obj) => {
-          if (!obj) return '';
-          if (typeof obj.b === 'number' && state.books[obj.b]) {
-            return state.books[obj.b].sheetName || '';
-          }
-          return obj.sheetName || '';
-        };
-
-        const resolveGid = (obj) => {
-          if (!obj) return '';
-          if (typeof obj.b === 'number' && state.books[obj.b]) {
-            return state.books[obj.b].gid || '';
-          }
-          return obj.gid || '';
-        };
-
-        const mapRelList = (list) => {
-          if (!Array.isArray(list) || list.length === 0) return [];
-          return list.map((rel) => ({
-            ...rel,
-            sheetName: resolveSheetName(rel)
-          }));
-        };
-
-        state.entriesById = new Map();
-        state.allEntries = rawEntries.map((entry, idx) => {
-          const sheetName = resolveSheetName(entry);
-          const gid = resolveGid(entry);
-          const peopleTokens = splitParticipantsTokens(entry.participants || '', entry.participantsRuns || []);
-          let resolvedYear = typeof entry.year === 'number' && Number.isFinite(entry.year) ? entry.year : null;
-          let resolvedHasDate = Boolean(entry.hasDate);
-          if (resolvedYear === null && entry.date) {
-            const yearMatch = String(entry.date).match(/\b(1[5-9][0-9]{2}|20[0-9]{2})\b/);
-            if (yearMatch) {
-              resolvedYear = parseInt(yearMatch[1], 10);
-              resolvedHasDate = true;
-            }
-          }
-
-          const searchBlob = normalizeStr([
-            sheetName,
-            entry.nr,
-            entry.place,
-            (entry.placesList || []).join(' '),
-            entry.date,
-            entry.participants,
-            entry.contentText,
-            entry.notesText,
-            entry.page
-          ].join(' '));
-
-          const hydrated = {
-            ...entry,
-            gid: gid,
-            sheetName: sheetName,
-            year: resolvedYear,
-            hasDate: resolvedHasDate,
-            relatedEntries: mapRelList(entry.relatedEntries),
-            referencedByEntries: mapRelList(entry.referencedByEntries),
-            reconstructionNote: entry.reconstructionNote || state.bookNotesByName.get(sheetName) || '',
-            _orderIndex: idx,
-            _peopleTokens: peopleTokens,
-            _normPeople: peopleTokens.map((t) => normalizeStr(t.text)).filter(Boolean),
-            _searchBlob: searchBlob
-          };
-
-          state.entriesById.set(hydrated.id, hydrated);
-          return hydrated;
-        });
-
-        const minY = data.yearRange && Number.isFinite(data.yearRange.min) ? data.yearRange.min : 1750;
-        const maxY = data.yearRange && Number.isFinite(data.yearRange.max) ? data.yearRange.max : 1875;
-
-        state.globalMinYear = minY;
-        state.globalMaxYear = maxY;
-
-        if (!preserveUserFilters) {
-          state.minBoundYear = minY;
-          state.maxBoundYear = maxY;
-          state.yearMin = minY;
-          state.yearMax = maxY;
-        }
-
-        populateSelects();
-        if (!preserveUserFilters) {
-          setupTimeline();
-        }
-        applyFiltersAndRender(!preserveUserFilters, preserveUserFilters);
-      }
-
-      function splitParticipantsTokens(plainText, runs) {
-        if (!plainText && (!Array.isArray(runs) || runs.length === 0)) return [];
-
-        const effectiveRuns = Array.isArray(runs) && runs.length > 0
-          ? runs
-          : [{ text: plainText, italic: false }];
-
-        const tokens = [];
-        let currentParts = [];
-
-        const flushToken = () => {
-          const full = currentParts.map((p) => p.text).join('').trim();
-          if (full) {
-            tokens.push({
-              text: full,
-              parts: currentParts
-            });
-          }
-          currentParts = [];
-        };
-
-        effectiveRuns.forEach((run) => {
-          const pieces = String(run.text || '').split(',');
-          pieces.forEach((piece, i) => {
-            if (i > 0) {
-              flushToken();
-            }
-            if (piece) {
-              if (currentParts.length === 0) {
-                const trimmedStart = piece.replace(/^\s+/, '');
-                if (trimmedStart) {
-                  currentParts.push({ text: trimmedStart, italic: Boolean(run.italic) });
-                }
-              } else {
-                currentParts.push({ text: piece, italic: Boolean(run.italic) });
-              }
-            }
-          });
-        });
-
-        flushToken();
-        return tokens;
-      }
-
-      function populateSelects() {
-        const d = I18N[state.lang];
-
-        const prevPlace = state.place;
-        els.placeSelect.innerHTML = `<option value="">${escapeHtml(d.allPlaces)}</option>`;
-        state.places.forEach((p) => {
-          const opt = document.createElement('option');
-          opt.value = p;
-          opt.textContent = p;
-          els.placeSelect.appendChild(opt);
-        });
-        els.placeSelect.value = prevPlace;
-
-        const prevBook = state.book;
-        els.bookSelect.innerHTML = `<option value="">${escapeHtml(d.allBooks)}</option>`;
-        state.books.forEach((b) => {
-          const opt = document.createElement('option');
-          opt.value = b.sheetName;
-          opt.textContent = `${formatBookName(b.sheetName)} (${b.count})`;
-          els.bookSelect.appendChild(opt);
-        });
-        els.bookSelect.value = prevBook;
-      }
-
-      function setupTimeline() {
-        els.yearMinSlider.min = String(state.minBoundYear);
-        els.yearMinSlider.max = String(state.maxBoundYear);
-        els.yearMinSlider.value = String(state.yearMin);
-
-        els.yearMaxSlider.min = String(state.minBoundYear);
-        els.yearMaxSlider.max = String(state.maxBoundYear);
-        els.yearMaxSlider.value = String(state.yearMax);
-
-        buildHistogram();
-        buildYearAxis();
-        updateTimelineVisuals();
-      }
-
-      function rescaleTimelineBounds(entriesSubset) {
-        const wasAtMin = state.yearMin <= state.minBoundYear;
-        const wasAtMax = state.yearMax >= state.maxBoundYear;
-
-        let subMin = null;
-        let subMax = null;
-
-        entriesSubset.forEach((e) => {
-          if (e.hasDate && typeof e.year === 'number' && !e.isAnomalousDate && e.year <= state.globalMaxYear) {
-            if (subMin === null || e.year < subMin) subMin = e.year;
-            if (subMax === null || e.year > subMax) subMax = e.year;
-          }
-        });
-
-        const nextMin = subMin !== null ? subMin : state.globalMinYear;
-        const nextMax = subMax !== null ? Math.max(nextMin, subMax) : state.globalMaxYear;
-
-        state.minBoundYear = nextMin;
-        state.maxBoundYear = nextMax;
-
-        if (wasAtMin || state.yearMin < nextMin || state.yearMin > nextMax) {
-          state.yearMin = nextMin;
-        }
-        if (wasAtMax || state.yearMax > nextMax || state.yearMax < nextMin) {
-          state.yearMax = nextMax;
-        }
-        if (state.yearMin > state.yearMax) {
-          state.yearMin = nextMin;
-          state.yearMax = nextMax;
-        }
-
-        els.yearMinSlider.min = String(nextMin);
-        els.yearMinSlider.max = String(nextMax);
-        els.yearMinSlider.value = String(state.yearMin);
-
-        els.yearMaxSlider.min = String(nextMin);
-        els.yearMaxSlider.max = String(nextMax);
-        els.yearMaxSlider.value = String(state.yearMax);
-
-        buildYearAxis();
-      }
-
-      function buildHistogram(sourceEntries = state.allEntries) {
-        const minY = state.minBoundYear;
-        const maxY = state.maxBoundYear;
-        const span = Math.max(1, maxY - minY + 1);
-        const counts = new Array(span).fill(0);
-
-        sourceEntries.forEach((e) => {
-          if (e.hasDate && typeof e.year === 'number' && !e.isAnomalousDate && e.year >= minY && e.year <= maxY) {
-            counts[e.year - minY]++;
-          }
-        });
-
-        const peak = Math.max(1, ...counts);
-        els.histogramBars.innerHTML = '';
-
-        for (let i = 0; i < span; i++) {
-          const year = minY + i;
-          const bar = document.createElement('div');
-          bar.className = 'hist-bar';
-          if (year >= state.yearMin && year <= state.yearMax) {
-            bar.classList.add('in-range');
-          }
-          bar.dataset.year = String(year);
-          const pct = counts[i] === 0 ? 4 : Math.max(12, Math.round((counts[i] / peak) * 100));
-          bar.style.height = `${pct}%`;
-          bar.title = `${year}: ${counts[i]}`;
-          els.histogramBars.appendChild(bar);
-        }
-      }
-
-      function buildYearAxis() {
-        const minY = state.minBoundYear;
-        const maxY = state.maxBoundYear;
-        const span = Math.max(1, maxY - minY);
-        els.yearAxis.innerHTML = '';
-
-        const axisWidth = els.yearAxis.clientWidth || window.innerWidth || 360;
-        const maxLabels = axisWidth < 400 ? 3 : axisWidth < 640 ? 4 : 6;
-
-        if (maxY === minY) {
-          const el = document.createElement('span');
-          el.className = 'year-tick edge-left';
-          el.style.left = '0%';
-          el.textContent = String(minY);
-          els.yearAxis.appendChild(el);
-          return;
-        }
-
-        const candidateSteps = [5, 10, 20, 25, 50, 100];
-        let chosenStep = 100;
-        for (let i = 0; i < candidateSteps.length; i++) {
-          const s = candidateSteps[i];
-          const firstR = Math.ceil((minY + 1) / s) * s;
-          const midCount = firstR < maxY - Math.floor(s * 0.4)
-            ? Math.floor((maxY - Math.floor(s * 0.4) - firstR) / s) + 1
-            : 0;
-          if (midCount + 2 <= maxLabels) {
-            chosenStep = s;
-            break;
-          }
-        }
-
-        const ticks = [minY];
-        const firstRounded = Math.ceil((minY + 1) / chosenStep) * chosenStep;
-        for (let y = firstRounded; y < maxY - Math.floor(chosenStep * 0.4); y += chosenStep) {
-          ticks.push(y);
-        }
-        ticks.push(maxY);
-
-        ticks.forEach((y, idx) => {
-          const el = document.createElement('span');
-          el.className = 'year-tick';
-          if (idx === 0) el.classList.add('edge-left');
-          if (idx === ticks.length - 1) el.classList.add('edge-right');
-          const leftPct = ((y - minY) / span) * 100;
-          el.style.left = `${leftPct}%`;
-          el.textContent = String(y);
-          els.yearAxis.appendChild(el);
-        });
-      }
-
-      function updateTimelineVisuals() {
-        const minY = state.minBoundYear;
-        const maxY = state.maxBoundYear;
-        const span = Math.max(1, maxY - minY);
-
-        els.yearRangeLabel.textContent = `${state.yearMin} – ${state.yearMax}`;
-
-        const leftPct = ((state.yearMin - minY) / span) * 100;
-        const rightPct = ((state.yearMax - minY) / span) * 100;
-        els.sliderTrackActive.style.left = `${leftPct}%`;
-        els.sliderTrackActive.style.width = `${Math.max(0, rightPct - leftPct)}%`;
-
-        const bars = els.histogramBars.children;
-        for (let i = 0; i < bars.length; i++) {
-          const y = minY + i;
-          bars[i].classList.toggle('in-range', y >= state.yearMin && y <= state.yearMax);
-        }
-      }
-
-      // Optymalizacja A + G: filtrowanie zakresu lat na już zawężonym podzbiorze
-      function applyYearFilterAndRender(resetPage = true) {
-        if (resetPage) state.page = 1;
-
-        const isYearFiltered = state.yearMin > state.minBoundYear || state.yearMax < state.maxBoundYear;
-        const baseList = state.baseFilteredEntries;
-
-        const filtered = baseList.filter((e) => {
-          if (!e.hasDate || typeof e.year !== 'number') {
-            return state.includeUndated;
-          }
-          if (isYearFiltered && (e.year < state.yearMin || e.year > state.yearMax)) {
-            return false;
-          }
-          return true;
-        });
-
-        sortEntries(filtered);
-        state.filteredEntries = filtered;
-        renderActiveFilters();
-        renderResults();
-      }
-
-      function applyFiltersAndRender(resetPage = true, keepBounds = false) {
-        if (resetPage) state.page = 1;
-
-        const queryTerms = normalizeStr(state.query)
-          .split(/\s+/)
-          .filter(Boolean);
-        const normPerson = normalizeStr(state.person);
-
-        const filteredWithoutYear = state.allEntries.filter((e) => {
-          if (state.book && e.sheetName !== state.book) return false;
-
-          if (state.place) {
-            const matchesPlace = Array.isArray(e.placesList) && e.placesList.length > 0
-              ? e.placesList.includes(state.place)
-              : e.place === state.place;
-            if (!matchesPlace) return false;
-          }
-
-          if (normPerson) {
-            if (!e._normPeople.includes(normPerson)) return false;
-          }
-
-          if (state.onlyScans && (!e.scans || e.scans.length === 0)) return false;
-          if (state.onlyTranscripts && (!e.transcripts || e.transcripts.length === 0)) return false;
-
-          if (queryTerms.length > 0) {
-            for (let i = 0; i < queryTerms.length; i++) {
-              if (!e._searchBlob.includes(queryTerms[i])) return false;
-            }
-          }
-
-          return true;
-        });
-
-        state.baseFilteredEntries = filteredWithoutYear;
-
-        if (!keepBounds) {
-          rescaleTimelineBounds(filteredWithoutYear);
-        }
-        buildHistogram(filteredWithoutYear);
-        updateTimelineVisuals();
-        applyYearFilterAndRender(resetPage);
-      }
-
-      function sortEntries(list) {
-        const mode = state.sort;
-        if (mode === 'default') {
-          list.sort((a, b) => a._orderIndex - b._orderIndex);
-          return;
-        }
-        if (mode === 'year-asc') {
-          list.sort((a, b) => {
-            const ya = a.hasDate && typeof a.year === 'number' ? a.year : 99999;
-            const yb = b.hasDate && typeof b.year === 'number' ? b.year : 99999;
-            return ya !== yb ? ya - yb : a._orderIndex - b._orderIndex;
-          });
-          return;
-        }
-        if (mode === 'year-desc') {
-          list.sort((a, b) => {
-            const ya = a.hasDate && typeof a.year === 'number' ? a.year : -1;
-            const yb = b.hasDate && typeof b.year === 'number' ? b.year : -1;
-            return ya !== yb ? yb - ya : a._orderIndex - b._orderIndex;
-          });
-          return;
-        }
-        if (mode === 'book-page') {
-          list.sort((a, b) => {
-            if (a.sheetName !== b.sheetName) return a.sheetName.localeCompare(b.sheetName, 'pl');
-            const pa = parseInt(String(a.page || '').replace(/\D+/g, ''), 10) || 99999;
-            const pb = parseInt(String(b.page || '').replace(/\D+/g, ''), 10) || 99999;
-            return pa !== pb ? pa - pb : a._orderIndex - b._orderIndex;
-          });
-        }
-      }
-
-      function renderActiveFilters() {
-        const d = I18N[state.lang];
-        const pills = [];
-
-        if (state.query) {
-          pills.push({ type: 'query', label: `${d.queryPillPrefix}: „${state.query}”` });
-        }
-        if (state.person) {
-          pills.push({ type: 'person', label: `${d.personPillPrefix}: ${state.person}` });
-        }
-        if (state.place) {
-          pills.push({ type: 'place', label: `${d.placePillPrefix}: ${state.place}` });
-        }
-        if (state.book) {
-          pills.push({ type: 'book', label: `${d.bookPillPrefix}: ${formatBookName(state.book)}` });
-        }
-        if (state.yearMin > state.minBoundYear || state.yearMax < state.maxBoundYear) {
-          pills.push({ type: 'year', label: `${state.yearMin}–${state.yearMax}` });
-        }
-        if (!state.includeUndated) {
-          pills.push({ type: 'undated', label: d.undatedPill });
-        }
-        if (state.onlyScans) {
-          pills.push({ type: 'scans', label: d.onlyScans });
-        }
-        if (state.onlyTranscripts) {
-          pills.push({ type: 'transcripts', label: d.onlyTranscripts });
-        }
-
-        els.activeFiltersBar.innerHTML = '';
-        if (pills.length === 0) {
-          els.activeFiltersBar.classList.remove('visible');
-          return;
-        }
-
-        els.activeFiltersBar.classList.add('visible');
-        pills.forEach((p) => {
-          const span = document.createElement('span');
-          span.className = 'filter-pill';
-          span.innerHTML = `${escapeHtml(p.label)} <button type="button" data-clear-pill="${escapeHtml(p.type)}" aria-label="Usuń filtr">×</button>`;
-          els.activeFiltersBar.appendChild(span);
-        });
-      }
-
-      function highlightMatches(text, rawQuery) {
-        const safe = escapeHtml(text);
-        const terms = String(rawQuery || '').trim().split(/\s+/).filter((t) => t.length >= 2);
-        if (terms.length === 0) return safe;
-
-        const escapedTerms = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-        const re = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
-        return safe.replace(re, '<mark class="hl">$1</mark>');
-      }
-
-      function renderParticipantsHtml(entry) {
-        const d = I18N[state.lang];
-        if (!Array.isArray(entry._peopleTokens) || entry._peopleTokens.length === 0) {
-          return highlightMatches(entry.participants || '', state.query);
-        }
-
-        const activeNormPerson = normalizeStr(state.person);
-
-        return entry._peopleTokens
-          .map((tok) => {
-            const inner = tok.parts
-              .map((part) => {
-                const chunk = highlightMatches(part.text, state.query);
-                return part.italic ? `<em>${chunk}</em>` : chunk;
-              })
-              .join('');
-
-            const isSelected = activeNormPerson && normalizeStr(tok.text) === activeNormPerson;
-            const activeClass = isSelected ? ' is-active-person' : '';
-            const tooltip = `${d.filterByPersonTitle}: ${tok.text}`;
-
-            return `<span class="person-link${activeClass}" data-filter-person="${escapeHtml(tok.text)}" title="${escapeHtml(tooltip)}">${inner}</span>`;
-          })
-          .join(', ');
-      }
-
-      function buildFootnoteText(entry) {
-        const parts = ['Księgi gruntowe Państwa Wielkoporębskiego'];
-        if (entry.sheetName) parts.push(entry.sheetName);
-        if (entry.nr) parts.push(`nr ${entry.nr}`);
-        if (entry.page) parts.push(`s. ${entry.page}`);
-        if (entry.date) parts.push(formatEntryDate(entry.date));
-        return parts.join(', ');
-      }
-
-      function renderResults() {
-        const d = I18N[state.lang];
-        const total = state.filteredEntries.length;
-        const totalAll = state.allEntries.length;
-        const perPage = state.perPage;
-        const totalPages = Math.max(1, Math.ceil(total / perPage));
-        if (state.page > totalPages) state.page = totalPages;
-
-        els.resultsSummary.innerHTML = state.lang === 'en'
-          ? `Showing <strong>${total}</strong> of <strong>${totalAll}</strong> entries`
-          : `Wyświetlono <strong>${total}</strong> z <strong>${totalAll}</strong> wpisów`;
-
-        if (total === 0) {
-          els.resultsContainer.innerHTML = `<div class="state-box">${escapeHtml(d.noResults)}</div>`;
-          els.paginationBar.style.display = 'none';
-          return;
-        }
-
-        const startIdx = (state.page - 1) * perPage;
-        const pageSlice = state.filteredEntries.slice(startIdx, startIdx + perPage);
-
-        const cardsHtml = pageSlice.map((entry) => {
-          const placesBadges = (Array.isArray(entry.placesList) && entry.placesList.length > 0
-            ? entry.placesList
-            : (entry.place ? [entry.place] : []))
-            .map((pl) => `<span class="badge badge-place" data-filter-place="${escapeHtml(pl)}">📍 ${escapeHtml(pl)}</span>`)
-            .join('');
-
-          const scanButtons = (entry.scans || [])
-            .map((sc, idx) => `<button type="button" class="action-btn" data-open-scan="${escapeHtml(entry.id)}" data-scan-idx="${idx}">🖼 ${escapeHtml(formatScanLabel(sc.label, idx))}</button>`)
-            .join('');
-
-          const transcriptButtons = (entry.transcripts || [])
-            .map((tr, idx) => `<button type="button" class="action-btn transcript-btn" data-open-transcript="${escapeHtml(entry.id)}" data-tr-idx="${idx}">📜 ${escapeHtml(d.transcriptBtn)}</button>`)
-            .join('');
-
-          const relatedHtml = [];
-          if (Array.isArray(entry.relatedEntries) && entry.relatedEntries.length > 0) {
-            const btns = entry.relatedEntries
-              .map((rel) => `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(rel.id)}">${escapeHtml(formatBookName(rel.sheetName))}${rel.nr ? ` (${d.entryShort} ${escapeHtml(rel.nr)})` : ''}</button>`)
-              .join(' ');
-            relatedHtml.push(`<span>${escapeHtml(d.relatedLabel)}</span> ${btns}`);
-          }
-          if (Array.isArray(entry.referencedByEntries) && entry.referencedByEntries.length > 0) {
-            const btns = entry.referencedByEntries
-              .map((rel) => `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(rel.id)}">${escapeHtml(formatBookName(rel.sheetName))}${rel.nr ? ` (${d.entryShort} ${escapeHtml(rel.nr)})` : ''}</button>`)
-              .join(' ');
-            relatedHtml.push(`<span>${escapeHtml(d.referencedByLabel)}</span> ${btns}`);
-          }
-
-          return `
-            <article class="entry-card" id="card-${escapeHtml(entry.id)}">
-              <div class="entry-header">
-                <div class="entry-meta-left">
-                  <span class="badge badge-book" data-filter-book="${escapeHtml(entry.sheetName)}">📘 ${escapeHtml(formatBookName(entry.sheetName))}</span>
-                  ${entry.nr ? `<span class="badge">${escapeHtml(d.entryShort)} ${escapeHtml(entry.nr)}</span>` : ''}
-                  ${entry.page ? `<span class="badge">${escapeHtml(d.pageShort)} ${escapeHtml(entry.page)}</span>` : ''}
-                  ${entry.date ? `<span class="badge badge-date">📅 ${escapeHtml(formatEntryDate(entry.date))}</span>` : ''}
-                  ${placesBadges}
-                  ${entry.isReconstructedBook ? `<span class="badge badge-recon" title="${escapeHtml(entry.reconstructionNote || '')}">⚠ ${escapeHtml(d.reconstructedBadge)}</span>` : ''}
-                </div>
-                <div class="entry-actions">
-                  ${transcriptButtons}
-                  ${scanButtons}
-                  <button type="button" class="action-btn icon-only" data-copy-ref="${escapeHtml(entry.id)}" title="${escapeHtml(d.copyRefBtn)}" aria-label="${escapeHtml(d.copyRefBtn)}">⎘</button>
-                </div>
-              </div>
-
-              ${entry.participants ? `<div class="entry-participants">${renderParticipantsHtml(entry)}</div>` : ''}
-              ${entry.contentText ? `<div class="entry-content">${highlightMatches(entry.contentText, state.query)}</div>` : ''}
-              ${entry.notesText ? `<div class="entry-notes">${highlightMatches(entry.notesText, state.query)}</div>` : ''}
-              ${relatedHtml.length > 0 ? `<div class="entry-relations">${relatedHtml.join(' &nbsp;•&nbsp; ')}</div>` : ''}
-            </article>
-          `;
-        }).join('');
-
-        els.resultsContainer.innerHTML = `<div class="entries-list">${cardsHtml}</div>`;
-
-        if (totalPages > 1) {
-          els.paginationBar.style.display = 'flex';
-          els.prevPageBtn.disabled = state.page <= 1;
-          els.nextPageBtn.disabled = state.page >= totalPages;
-          els.pageInfoText.textContent = state.lang === 'en'
-            ? `Page ${state.page} of ${totalPages}`
-            : `Strona ${state.page} z ${totalPages}`;
-        } else {
-          els.paginationBar.style.display = 'none';
-        }
-      }
-
-      // Podgląd skanu z przybliżaniem i przeciąganiem we wszystkich kierunkach (Optymalizacja B: pojedyncze nasłuchiwacze)
-      let currentZoom = 1;
-      let isDraggingScan = false;
-      let suppressBackdropClose = false;
-      let modalMouseDownOnBackdrop = false;
-      const scanDragState = {
-        stage: null,
-        startX: 0,
-        startY: 0,
-        scrollLeftStart: 0,
-        scrollTopStart: 0
-      };
-
-      window.addEventListener('mousemove', (ev) => {
-        if (!isDraggingScan || !scanDragState.stage) return;
-        ev.preventDefault();
-        scanDragState.stage.scrollLeft = scanDragState.scrollLeftStart - (ev.clientX - scanDragState.startX);
-        scanDragState.stage.scrollTop = scanDragState.scrollTopStart - (ev.clientY - scanDragState.startY);
+        return ' ';
       });
 
-      window.addEventListener('mouseup', () => {
-        if (isDraggingScan) {
-          isDraggingScan = false;
-          scanDragState.stage = null;
-          setTimeout(() => {
-            suppressBackdropClose = false;
-          }, 0);
+      const cleanedLoose = withoutQuoted.replace(/["„“”]/g, ' ');
+      const normLooseTerms = normalizeSearchPhrase(cleanedLoose)
+        .split(' ')
+        .filter(Boolean);
+
+      normLooseTerms.forEach((term) => looseTerms.push(term));
+
+      return {
+        exactPhrases,
+        looseTerms
+      };
+    }
+
+    function formatBookName(sheetName) {
+      return String(sheetName || '').trim();
+    }
+
+    function formatScanLabel(rawLabel, idx) {
+      const num = idx + 1;
+      const clean = String(rawLabel || '').trim();
+      if (state.lang === 'en') {
+        if (/^skan\s*(\d+)$/i.test(clean)) {
+          return clean.replace(/^skan/i, 'Scan');
         }
-      });
+        return `Scan ${num}`;
+      }
+      return clean || `Skan ${num}`;
+    }
 
-      function openScanModal(entry, scanIdx) {
-        const d = I18N[state.lang];
-        const scan = entry.scans[scanIdx] || entry.scans[0];
-        if (!scan) return;
+    /**
+     * Formatuje datę wpisu: dzień bez zera wiodącego, miesiąc słownie
+     * (w dopełniaczu dla PL, np. "5 maja 1824", oraz po angielsku dla EN, np. "5 May 1824") i pełny rok.
+     */
+    function formatEntryDate(rawDate) {
+      const dict = I18N[state.lang] || I18N.pl;
+      const str = String(rawDate == null ? '' : rawDate).trim();
+      if (!str) return dict.undated;
 
-        currentZoom = 1;
-        isDraggingScan = false;
-        suppressBackdropClose = false;
-        scanDragState.stage = null;
-        const scanNumLabel = formatScanLabel(scan.label, scanIdx);
-        els.modalTitle.textContent = `${formatBookName(entry.sheetName)}${entry.page ? ` — ${d.pageShort} ${entry.page}` : ''} (${scanNumLabel})`;
+      const monthsList = state.lang === 'en' ? dict.monthsEnglish : dict.monthsGenitive;
+      const formatWithMonth = (dayNum, monthNum, yearStr) => {
+        const mIdx = monthNum - 1;
+        const monthName = (mIdx >= 0 && mIdx < 12) ? monthsList[mIdx] : String(monthNum).padStart(2, '0');
+        const dPart = dayNum ? `${dayNum} ` : '';
+        return `${dPart}${monthName} ${yearStr}`.trim();
+      };
 
-        if (scan.imageUrl) {
-          els.modalBody.innerHTML = `
-            <div class="scan-stage" id="scanStage">
-              <img src="${escapeHtml(scan.imageUrl)}" alt="${escapeHtml(scan.name || scan.label)}" class="scan-viewer-img" id="scanViewerImg" draggable="false" />
-            </div>
-            <iframe src="${escapeHtml(scan.previewUrl)}" class="scan-viewer-iframe" id="scanFallbackIframe" title="Podgląd skanu"></iframe>
-          `;
+      let m = str.match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})$/);
+      if (m) {
+        return formatWithMonth(parseInt(m[3], 10), parseInt(m[2], 10), m[1]);
+      }
 
-          els.modalFooter.innerHTML = `
-            <div class="zoom-controls">
-              <button type="button" class="btn" id="zoomOutBtn" title="Oddal">−</button>
-              <span class="zoom-badge" id="zoomBadge">100%</span>
-              <button type="button" class="btn" id="zoomInBtn" title="Przybliż">+</button>
-              <button type="button" class="btn" id="zoomResetBtn">100%</button>
-            </div>
-            <div></div>
-          `;
+      m = str.match(/^(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{4})$/);
+      if (m) {
+        return formatWithMonth(parseInt(m[1], 10), parseInt(m[2], 10), m[3]);
+      }
 
-          const img = $('scanViewerImg');
-          const stage = $('scanStage');
-          const iframe = $('scanFallbackIframe');
+      m = str.match(/^(\d{4})[.\-\/](\d{1,2})$/);
+      if (m) {
+        return formatWithMonth(null, parseInt(m[2], 10), m[1]);
+      }
 
-          img.addEventListener('error', () => {
-            if (scan.previewUrl) {
-              stage.style.display = 'none';
-              iframe.style.display = 'block';
-            }
-          });
+      m = str.match(/^(\d{1,2})[.\-\/](\d{4})$/);
+      if (m) {
+        return formatWithMonth(null, parseInt(m[1], 10), m[2]);
+      }
 
-          const applyZoom = (nextZoom) => {
-            currentZoom = Math.max(1, Math.min(4, Number(nextZoom.toFixed(2))));
-            const badge = $('zoomBadge');
-            if (badge) badge.textContent = `${Math.round(currentZoom * 100)}%`;
+      const yearMatch = str.match(/\b(1[6-9][0-9]{2}|20[0-9]{2})\b/);
+      if (yearMatch) {
+        const yr = yearMatch[1];
+        const rest = str.replace(yearMatch[0], '').replace(/[.,\-\/]+/g, ' ').trim();
+        return rest ? `${rest} ${yr}` : yr;
+      }
 
-            if (currentZoom <= 1) {
-              img.classList.remove('zoomed');
-              img.style.width = '';
-            } else {
-              img.classList.add('zoomed');
-              const baseW = stage.clientWidth - 16;
-              img.style.width = `${Math.round(baseW * currentZoom)}px`;
-            }
-          };
+      return str;
+    }
 
-          $('zoomInBtn').addEventListener('click', () => applyZoom(currentZoom + 0.35));
-          $('zoomOutBtn').addEventListener('click', () => applyZoom(currentZoom - 0.35));
-          $('zoomResetBtn').addEventListener('click', () => applyZoom(1));
+    function setLoadingOverlayVisible(visible) {
+      if (!els.loadingOverlay) return;
+      els.loadingOverlay.classList.toggle('open', Boolean(visible));
+    }
 
-          stage.addEventListener('wheel', (ev) => {
-            ev.preventDefault();
-            const delta = ev.deltaY < 0 ? 0.25 : -0.25;
-            applyZoom(currentZoom + delta);
-          }, { passive: false });
+    /**
+     * Ustawia wartość paska postępu (0–100%) oraz opis bieżącego etapu.
+     */
+    function updateLoadingProgress(percent, stageText, subText) {
+      const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+      if (clamped < state.progressValue && clamped < 100) return;
+      state.progressValue = clamped;
 
-          stage.addEventListener('mousedown', (ev) => {
-            if (ev.button !== 0) return;
-            const canScrollX = stage.scrollWidth > stage.clientWidth;
-            const canScrollY = stage.scrollHeight > stage.clientHeight;
-            if (!canScrollX && !canScrollY && currentZoom <= 1) return;
-            ev.preventDefault();
-            isDraggingScan = true;
-            suppressBackdropClose = true;
-            scanDragState.stage = stage;
-            scanDragState.startX = ev.clientX;
-            scanDragState.startY = ev.clientY;
-            scanDragState.scrollLeftStart = stage.scrollLeft;
-            scanDragState.scrollTopStart = stage.scrollTop;
-          });
-        } else if (scan.previewUrl) {
-          els.modalBody.innerHTML = `<iframe src="${escapeHtml(scan.previewUrl)}" class="scan-viewer-iframe" style="display:block;" title="Podgląd skanu"></iframe>`;
-          els.modalFooter.innerHTML = '';
+      if (els.overlayProgressBarFill) {
+        els.overlayProgressBarFill.style.width = `${clamped}%`;
+      }
+      if (els.overlayProgressBarTrack) {
+        els.overlayProgressBarTrack.setAttribute('aria-valuenow', String(clamped));
+      }
+      if (els.overlayPercentText) {
+        els.overlayPercentText.textContent = `${clamped}%`;
+      }
+      if (stageText && els.overlayStageText) {
+        els.overlayStageText.textContent = stageText;
+      }
+      if (typeof subText === 'string' && els.overlaySubText) {
+        els.overlaySubText.textContent = subText;
+      }
+    }
+
+    /**
+     * Płynnie przesuwa pasek postępu w trakcie oczekiwania na odpowiedź serwera:
+     * - do 78% dochodzi w miarę żwawo,
+     * - powyżej 78% łagodnie zwalnia i pnie się w górę do 94% przez ok. 20 sekund,
+     *   a następnie bardzo powoli do 97%, aż odpowiedź serwera domknie go do 100%.
+     */
+    function startSimulatedProgress() {
+      stopSimulatedProgress();
+      const dict = I18N[state.lang] || I18N.pl;
+      const startTime = Date.now();
+      const slowPhaseStartMs = 3200;
+      const slowPhaseDurationMs = 20000;
+
+      state.progressTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        let nextVal = state.progressValue;
+
+        if (elapsed < slowPhaseStartMs) {
+          const t = elapsed / slowPhaseStartMs;
+          nextVal = 18 + t * (78 - 18);
+        } else if (elapsed < slowPhaseStartMs + slowPhaseDurationMs) {
+          const slowT = (elapsed - slowPhaseStartMs) / slowPhaseDurationMs;
+          const eased = 1 - Math.pow(1 - slowT, 1.85);
+          nextVal = 78 + eased * (94 - 78);
         } else {
-          els.modalBody.innerHTML = `<div class="state-box">Brak bezpośredniego podglądu pliku (${escapeHtml(scan.name || '')}).</div>`;
-          els.modalFooter.innerHTML = '';
+          const postSlowSec = (elapsed - slowPhaseStartMs - slowPhaseDurationMs) / 1000;
+          nextVal = 94 + Math.min(3, postSlowSec * 0.15);
         }
 
-        els.previewModal.classList.add('open');
-      }
-
-      async function openTranscriptModal(entry, trIdx) {
-        const tr = entry.transcripts[trIdx] || entry.transcripts[0];
-        if (!tr) return;
-
-        els.modalTitle.textContent = tr.title || 'Transkrypcja aktu';
-        els.modalBody.innerHTML = `<div class="state-box"><div class="spinner"></div><div>Wczytywanie transkrypcji…</div></div>`;
-        els.modalFooter.innerHTML = '';
-        els.previewModal.classList.add('open');
-
-        try {
-          const url = `${APPS_SCRIPT_URL}?action=transcript&docId=${encodeURIComponent(tr.docId || tr.url)}`;
-          const resp = await fetch(url);
-          const data = await resp.json();
-          if (!data || !data.ok) {
-            throw new Error((data && data.error) || 'Nie udało się pobrać transkrypcji.');
-          }
-          const paragraphsHtml = (data.paragraphs || [])
-            .map((p) => `<p>${escapeHtml(p)}</p>`)
-            .join('');
-          els.modalBody.innerHTML = `<div class="transcript-paper">${paragraphsHtml || '<p>Dokument jest pusty.</p>'}</div>`;
-        } catch (err) {
-          els.modalBody.innerHTML = `
-            <div class="state-box">
-              <strong>Nie udało się wczytać transkrypcji w oknie podglądu.</strong>
-              <p style="margin:8px 0 0;">Sprawdź uprawnienia udostępniania dokumentu transkrypcji.</p>
-            </div>
-          `;
+        if (nextVal > state.progressValue && state.progressValue < 97) {
+          updateLoadingProgress(
+            Math.min(97, nextVal),
+            dict.stageDownload,
+            dict.subPrepare
+          );
         }
+      }, 220);
+    }
+
+    function stopSimulatedProgress() {
+      if (state.progressTimer) {
+        clearInterval(state.progressTimer);
+        state.progressTimer = null;
       }
+    }
 
-      function closeModal() {
-        isDraggingScan = false;
-        scanDragState.stage = null;
-        els.previewModal.classList.remove('open');
-        els.modalBody.innerHTML = '';
-        els.modalFooter.innerHTML = '';
-      }
+    function applyLanguage() {
+      const dict = I18N[state.lang] || I18N.pl;
+      document.documentElement.lang = state.lang;
 
-      function jumpToEntry(targetId) {
-        if (!state.entriesById.has(targetId)) return;
-
-        const visibleIdx = state.filteredEntries.findIndex((e) => e.id === targetId);
-        if (visibleIdx < 0) {
-          resetAllFilters(false);
-        }
-
-        const idxAfter = state.filteredEntries.findIndex((e) => e.id === targetId);
-        if (idxAfter < 0) return;
-
-        state.page = Math.floor(idxAfter / state.perPage) + 1;
-        renderResults();
-
-        requestAnimationFrame(() => {
-          const card = document.getElementById(`card-${targetId}`);
-          if (card) {
-            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            card.classList.add('highlighted-target');
-            setTimeout(() => card.classList.remove('highlighted-target'), 2400);
-          }
-        });
-      }
-
-      function resetAllFilters(rerender = true) {
-        state.query = '';
-        state.person = '';
-        state.place = '';
-        state.book = '';
-        state.minBoundYear = state.globalMinYear;
-        state.maxBoundYear = state.globalMaxYear;
-        state.yearMin = state.globalMinYear;
-        state.yearMax = state.globalMaxYear;
-        state.includeUndated = true;
-        state.onlyScans = false;
-        state.onlyTranscripts = false;
-
-        els.searchInput.value = '';
-        els.clearSearchBtn.classList.remove('visible');
-        els.placeSelect.value = '';
-        els.bookSelect.value = '';
-        els.yearMinSlider.min = String(state.minBoundYear);
-        els.yearMinSlider.max = String(state.maxBoundYear);
-        els.yearMinSlider.value = String(state.yearMin);
-        els.yearMaxSlider.min = String(state.minBoundYear);
-        els.yearMaxSlider.max = String(state.maxBoundYear);
-        els.yearMaxSlider.value = String(state.yearMax);
-        els.includeUndatedToggle.checked = true;
-        els.onlyScansToggle.checked = false;
-        els.onlyTranscriptsToggle.checked = false;
-
-        buildYearAxis();
-        updateTimelineVisuals();
-        if (rerender) applyFiltersAndRender(true);
-      }
-
-      // Zdarzenia interfejsu
       document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+        btn.classList.toggle('active', btn.dataset.lang === state.lang);
       });
 
-      let resizeTimer = null;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          if (state.allEntries.length > 0) {
-            buildYearAxis();
+      els.heroKicker.textContent = dict.heroKicker;
+      els.heroTitle.textContent = dict.heroTitle;
+      els.heroSubtitle.textContent = dict.heroSubtitle;
+      els.searchLabel.textContent = dict.searchLabel;
+      els.searchInput.placeholder = dict.searchPlaceholder;
+      els.clearSearchBtn.setAttribute('aria-label', dict.clearSearch);
+      els.bookLabel.textContent = dict.bookLabel;
+      els.placeLabel.textContent = dict.placeLabel;
+      els.personLabel.textContent = dict.personLabel;
+      els.personInput.placeholder = dict.personPlaceholder;
+      els.sortLabel.textContent = dict.sortLabel;
+      els.onlyLabel.textContent = dict.onlyLabel;
+      els.onlyScansText.textContent = dict.onlyScans;
+      els.onlyTranscriptsText.textContent = dict.onlyTranscripts;
+      els.timelineTitle.textContent = dict.timelineTitle;
+      els.includeUndatedText.textContent = dict.includeUndated;
+      els.resetFiltersBtn.textContent = dict.resetFilters;
+
+      if (els.overlayTitle) {
+        els.overlayTitle.textContent = state.lang === 'en' ? 'Loading Index' : 'Wczytywanie indeksu';
+      }
+      if (els.overlayLoadingText) {
+        els.overlayLoadingText.textContent = dict.loadingMain;
+      }
+
+      const currentBook = els.bookSelect.value;
+      els.bookSelect.innerHTML = `<option value="">${escapeHtml(dict.allBooks)}</option>`;
+      state.books.forEach((b) => {
+        const opt = document.createElement('option');
+        opt.value = b.sheetName;
+        const countLabel = typeof b.count === 'number' ? ` (${b.count})` : '';
+        opt.textContent = `${formatBookName(b.sheetName)}${countLabel}`;
+        els.bookSelect.appendChild(opt);
+      });
+      els.bookSelect.value = currentBook;
+
+      const currentPlace = els.placeSelect.value;
+      els.placeSelect.innerHTML = `<option value="">${escapeHtml(dict.allPlaces)}</option>`;
+      state.places.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = p;
+        els.placeSelect.appendChild(opt);
+      });
+      els.placeSelect.value = currentPlace;
+
+      const currentSort = els.sortSelect.value;
+      els.sortSelect.innerHTML = `
+        <option value="default">${escapeHtml(dict.sortDefault)}</option>
+        <option value="year_asc">${escapeHtml(dict.sortYearAsc)}</option>
+        <option value="year_desc">${escapeHtml(dict.sortYearDesc)}</option>
+        <option value="place_asc">${escapeHtml(dict.sortPlaceAsc)}</option>
+      `;
+      els.sortSelect.value = currentSort;
+
+      updateTimelineReadout();
+      if (state.allEntries.length > 0) {
+        applyFiltersAndRender(false, true);
+      }
+    }
+
+    function hydrateIndexData(data) {
+      const rawEntries = Array.isArray(data.entries) ? data.entries : [];
+      const booksList = Array.isArray(data.books) ? data.books : [];
+      const bookMetaByIndex = new Map();
+
+      booksList.forEach((b, idx) => {
+        bookMetaByIndex.set(idx, {
+          sheetName: String(b.sheetName || ''),
+          gid: String(b.gid || ''),
+          reconstructionNote: b.reconstructionNote || ''
+        });
+      });
+
+      const entriesById = new Map();
+
+      const hydratedEntries = rawEntries.map((e) => {
+        const bookIdx = typeof e.b === 'number' ? e.b : null;
+        const bookMeta = bookIdx !== null ? bookMetaByIndex.get(bookIdx) : null;
+        const sheetName = e.sheetName || (bookMeta ? bookMeta.sheetName : '');
+        const gid = e.gid || (bookMeta ? bookMeta.gid : '');
+        const reconstructionNote = e.reconstructionNote || (e.isReconstructedBook && bookMeta ? bookMeta.reconstructionNote : '');
+
+        const participantsText = e.participants || '';
+        const contentText = e.contentText || '';
+        const notesText = e.notesText || '';
+        const placeText = e.place || '';
+        const dateText = e.date || '';
+
+        let resolvedYear = typeof e.year === 'number' ? e.year : null;
+        if (resolvedYear === null && dateText) {
+          const yrMatch = String(dateText).match(/\b(1[6-9][0-9]{2}|20[0-9]{2})\b/);
+          if (yrMatch) {
+            resolvedYear = parseInt(yrMatch[1], 10);
           }
-        }, 120);
+        }
+
+        const resolvedHasDate = Boolean(e.hasDate) || resolvedYear !== null || Boolean(dateText);
+
+        const normPeople = normalizeStr(participantsText);
+        const searchBlob = normalizeSearchPhrase(
+          [
+            e.nr,
+            placeText,
+            dateText,
+            participantsText,
+            contentText,
+            notesText,
+            sheetName,
+            e.page
+          ].join(' ')
+        );
+
+        const hydrated = {
+          ...e,
+          b: bookIdx,
+          sheetName,
+          gid,
+          reconstructionNote,
+          place: placeText,
+          date: dateText,
+          year: resolvedYear,
+          hasDate: resolvedHasDate,
+          participants: participantsText,
+          contentText,
+          notesText,
+          _normPeople: normPeople,
+          _searchBlob: searchBlob
+        };
+
+        entriesById.set(hydrated.id, hydrated);
+        return hydrated;
       });
 
-      let searchDebounce = null;
-      els.searchInput.addEventListener('input', () => {
-        const val = els.searchInput.value;
-        els.clearSearchBtn.classList.toggle('visible', val.length > 0);
-        clearTimeout(searchDebounce);
-        searchDebounce = setTimeout(() => {
-          state.query = val.trim();
+      state.entriesById = entriesById;
+      state.allEntries = hydratedEntries;
+      state.books = booksList;
+      state.places = Array.isArray(data.places) ? data.places : [];
+
+      const yrRange = data.yearRange || {};
+      const minY = typeof yrRange.min === 'number' ? yrRange.min : 1750;
+      const maxY = typeof yrRange.max === 'number' ? yrRange.max : 1875;
+
+      state.minYear = minY;
+      state.maxYear = maxY;
+      state.yearMin = minY;
+      state.yearMax = maxY;
+
+      els.yearMinSlider.min = String(minY);
+      els.yearMinSlider.max = String(maxY);
+      els.yearMinSlider.value = String(minY);
+
+      els.yearMaxSlider.min = String(minY);
+      els.yearMaxSlider.max = String(maxY);
+      els.yearMaxSlider.value = String(maxY);
+
+      const peopleCandidates = new Set();
+      state.allEntries.forEach((e) => {
+        if (!e.participants) return;
+        e.participants
+          .split(/[,;()\/]+|\b(?:i|oraz|z|ze|w|we|przeciwko|kontra)\b/gi)
+          .map((s) => s.trim())
+          .filter((s) => s.length >= 3 && s.length <= 45)
+          .forEach((chunk) => peopleCandidates.add(chunk));
+      });
+
+      const sortedPeople = Array.from(peopleCandidates).slice(0, 1500);
+      els.participantsDatalist.innerHTML = sortedPeople
+        .map((p) => `<option value="${escapeHtml(p)}"></option>`)
+        .join('');
+    }
+
+    function readLocalCache(allowExpired = false) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.savedAt || !parsed.data) return null;
+        const isExpired = (Date.now() - parsed.savedAt) > STORAGE_TTL_MS;
+        if (isExpired && !allowExpired) return null;
+        return {
+          data: parsed.data,
+          isExpired,
+          savedAt: parsed.savedAt
+        };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function writeLocalCache(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          savedAt: Date.now(),
+          data
+        }));
+      } catch (err) {
+        // Pomija błąd przepełnienia localStorage
+      }
+    }
+
+    async function fetchRemoteIndexData() {
+      const url = `${WEB_APP_URL}${WEB_APP_URL.includes('?') ? '&' : '?'}action=index&t=${Date.now()}`;
+      const resp = await fetch(url, { method: 'GET' });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const data = await resp.json();
+      if (!data || !Array.isArray(data.entries)) {
+        throw new Error((data && data.error) || 'Nieprawidłowa struktura odpowiedzi JSON');
+      }
+      return data;
+    }
+
+    /**
+     * Ładuje dane z wykorzystaniem wzorca Stale-While-Revalidate:
+     * - świeży cache z localStorage używa natychmiast bez sieci,
+     * - przestarzały cache z localStorage wyświetla od razu, a w tle pobiera nowsze dane,
+     * - przy braku jakiegokolwiek cache pokazuje okno postępu i pobiera dane z sieci.
+     */
+    async function loadIndexData() {
+      const dict = I18N[state.lang] || I18N.pl;
+      const freshEntry = readLocalCache(false);
+
+      if (freshEntry && freshEntry.data) {
+        setLoadingOverlayVisible(true);
+        updateLoadingProgress(40, dict.stageParse, dict.subCached);
+        hydrateIndexData(freshEntry.data);
+        updateLoadingProgress(85, dict.stageBuildUi, dict.subEntriesCount(state.allEntries.length));
+        applyLanguage();
+        buildHistogram();
+        updateTimelineVisuals();
+        applyFiltersAndRender(true);
+        updateLoadingProgress(100, dict.stageReady, dict.subCached);
+        setTimeout(() => setLoadingOverlayVisible(false), 180);
+        return;
+      }
+
+      const staleEntry = readLocalCache(true);
+      if (staleEntry && staleEntry.data) {
+        hydrateIndexData(staleEntry.data);
+        applyLanguage();
+        buildHistogram();
+        updateTimelineVisuals();
+        applyFiltersAndRender(true);
+        showToast(dict.subBackgroundRefresh);
+
+        if (!state.isBackgroundSyncing) {
+          state.isBackgroundSyncing = true;
+          try {
+            const freshRemote = await fetchRemoteIndexData();
+            const prevCount = state.allEntries.length;
+            const prevGen = staleEntry.data.generatedAt || '';
+            const nextGen = freshRemote.generatedAt || '';
+            writeLocalCache(freshRemote);
+
+            if (nextGen !== prevGen || (freshRemote.entries && freshRemote.entries.length !== prevCount)) {
+              hydrateIndexData(freshRemote);
+              applyLanguage();
+              buildHistogram();
+              updateTimelineVisuals();
+              applyFiltersAndRender(false, true);
+              showToast(dict.subEntriesCount(state.allEntries.length));
+            }
+          } catch (bgErr) {
+            // W tle zachowujemy wcześniejszą kopię lokalną
+          } finally {
+            state.isBackgroundSyncing = false;
+          }
+        }
+        return;
+      }
+
+      updateLoadingProgress(0, dict.stageConnect, dict.subPrepare);
+      els.resultsContainer.innerHTML = `<div class="spinner" aria-hidden="true"></div>`;
+      setLoadingOverlayVisible(true);
+      updateLoadingProgress(18, dict.stageConnect, dict.subPrepare);
+      startSimulatedProgress();
+
+      try {
+        const data = await fetchRemoteIndexData();
+        stopSimulatedProgress();
+        updateLoadingProgress(82, dict.stageParse, dict.subEntriesCount(data.entries.length));
+
+        writeLocalCache(data);
+        hydrateIndexData(data);
+
+        updateLoadingProgress(94, dict.stageBuildUi, dict.subEntriesCount(state.allEntries.length));
+        applyLanguage();
+        buildHistogram();
+        updateTimelineVisuals();
+        applyFiltersAndRender(true);
+
+        updateLoadingProgress(100, dict.stageReady, dict.subEntriesCount(state.allEntries.length));
+        setTimeout(() => {
+          setLoadingOverlayVisible(false);
+        }, 240);
+      } catch (err) {
+        stopSimulatedProgress();
+        setLoadingOverlayVisible(false);
+        const errDict = I18N[state.lang] || I18N.pl;
+        els.resultsContainer.innerHTML = `
+          <div class="state-box">
+            <h3>${escapeHtml(errDict.errorTitle)}</h3>
+            <p style="color: var(--ink-secondary); margin: 8px 0 6px;">${escapeHtml(err.message || String(err))}</p>
+            <p style="color: var(--ink-muted); font-size: 0.85rem;">${escapeHtml(errDict.errorHint)}</p>
+          </div>
+        `;
+        els.summaryCount.textContent = errDict.errorTitle;
+      }
+    }
+
+    function buildHistogram() {
+      const binsCount = 48;
+      const span = Math.max(1, state.maxYear - state.minYear + 1);
+      const counts = new Array(binsCount).fill(0);
+
+      state.allEntries.forEach((e) => {
+        if (!e.hasDate || typeof e.year !== 'number' || e.isAnomalousDate) return;
+        if (e.year < state.minYear || e.year > state.maxYear) return;
+        const idx = Math.min(
+          binsCount - 1,
+          Math.floor(((e.year - state.minYear) / span) * binsCount)
+        );
+        counts[idx]++;
+      });
+
+      const maxVal = Math.max(1, ...counts);
+      els.histogramWrap.innerHTML = '';
+
+      counts.forEach((c, idx) => {
+        const bar = document.createElement('div');
+        bar.className = 'hist-bar';
+        bar.dataset.binIndex = String(idx);
+        const pct = c === 0 ? 4 : Math.max(12, Math.round((c / maxVal) * 100));
+        bar.style.height = `${pct}%`;
+        els.histogramWrap.appendChild(bar);
+      });
+
+      updateHistogramHighlight();
+    }
+
+    function updateHistogramHighlight() {
+      const bars = els.histogramWrap.querySelectorAll('.hist-bar');
+      const totalBins = bars.length;
+      if (totalBins === 0) return;
+
+      const span = Math.max(1, state.maxYear - state.minYear + 1);
+      bars.forEach((bar, idx) => {
+        const binStart = state.minYear + (idx / totalBins) * span;
+        const binEnd = state.minYear + ((idx + 1) / totalBins) * span - 1;
+        const overlaps = binEnd >= state.yearMin && binStart <= state.yearMax;
+        bar.classList.toggle('in-range', overlaps);
+      });
+    }
+
+    function updateTimelineReadout() {
+      els.timelineRangeReadout.textContent = `${state.yearMin} – ${state.yearMax}`;
+      const span = Math.max(1, state.maxYear - state.minYear);
+      const leftPct = ((state.yearMin - state.minYear) / span) * 100;
+      const rightPct = ((state.yearMax - state.minYear) / span) * 100;
+      els.dualRangeFill.style.left = `${leftPct}%`;
+      els.dualRangeFill.style.width = `${Math.max(0, rightPct - leftPct)}%`;
+    }
+
+    /**
+     * Natychmiastowa aktualizacja wizualna suwaka i histogramu podczas ruchu palcem/myszą.
+     */
+    function updateTimelineVisuals() {
+      updateTimelineReadout();
+      updateHistogramHighlight();
+    }
+
+    /**
+     * Rozdziela uchwyty suwaków (min / max), gdy spotkają się w tym samym punkcie lub nałożą na siebie:
+     * ruch w lewo faworyzuje dolny uchwyt (yearMinSlider), a ruch w prawo — górny (yearMaxSlider).
+     */
+    function prioritizeClosestThumb(clientX) {
+      const rect = els.yearMinSlider.getBoundingClientRect();
+      if (!rect || rect.width <= 0) return;
+
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const minVal = Number(els.yearMinSlider.min);
+      const maxVal = Number(els.yearMinSlider.max);
+      const pointerYear = minVal + ratio * (maxVal - minVal);
+
+      const curMin = Number(els.yearMinSlider.value);
+      const curMax = Number(els.yearMaxSlider.value);
+
+      const distMin = Math.abs(pointerYear - curMin);
+      const distMax = Math.abs(pointerYear - curMax);
+
+      if (curMin === curMax) {
+        if (pointerYear < curMin) {
+          els.yearMinSlider.style.zIndex = '4';
+          els.yearMaxSlider.style.zIndex = '2';
+        } else {
+          els.yearMaxSlider.style.zIndex = '4';
+          els.yearMinSlider.style.zIndex = '2';
+        }
+        return;
+      }
+
+      if (distMin <= distMax) {
+        els.yearMinSlider.style.zIndex = '4';
+        els.yearMaxSlider.style.zIndex = '2';
+      } else {
+        els.yearMaxSlider.style.zIndex = '4';
+        els.yearMinSlider.style.zIndex = '2';
+      }
+    }
+
+    function handleRangeInput(source, deferListRender = false) {
+      let minVal = parseInt(els.yearMinSlider.value, 10);
+      let maxVal = parseInt(els.yearMaxSlider.value, 10);
+
+      if (minVal > maxVal) {
+        if (source === 'min') {
+          maxVal = minVal;
+          els.yearMaxSlider.value = String(maxVal);
+        } else {
+          minVal = maxVal;
+          els.yearMinSlider.value = String(minVal);
+        }
+      }
+
+      state.yearMin = minVal;
+      state.yearMax = maxVal;
+      updateTimelineVisuals();
+
+      if (deferListRender) {
+        clearTimeout(state.timelineRenderTimer);
+        state.timelineRenderTimer = setTimeout(() => {
+          applyFiltersAndRender(true, true);
+        }, 130);
+      } else {
+        clearTimeout(state.timelineRenderTimer);
+        applyFiltersAndRender(true, true);
+      }
+    }
+
+    function computeBaseFiltered() {
+      const parsedQuery = parseSearchQuery(state.query);
+      const normPerson = normalizeStr(state.person);
+
+      return state.allEntries.filter((e) => {
+        if (state.book && e.sheetName !== state.book) return false;
+
+        if (state.place) {
+          const matchesPlace = Array.isArray(e.placesList) && e.placesList.length > 0
+            ? e.placesList.includes(state.place)
+            : e.place === state.place;
+          if (!matchesPlace) return false;
+        }
+
+        if (normPerson) {
+          if (!e._normPeople.includes(normPerson)) return false;
+        }
+
+        if (state.onlyScans && (!e.scans || e.scans.length === 0)) return false;
+        if (state.onlyTranscripts && (!e.transcripts || e.transcripts.length === 0)) return false;
+
+        if (parsedQuery.exactPhrases.length > 0) {
+          for (let i = 0; i < parsedQuery.exactPhrases.length; i++) {
+            if (!e._searchBlob.includes(parsedQuery.exactPhrases[i])) return false;
+          }
+        }
+
+        if (parsedQuery.looseTerms.length > 0) {
+          for (let i = 0; i < parsedQuery.looseTerms.length; i++) {
+            if (!e._searchBlob.includes(parsedQuery.looseTerms[i])) return false;
+          }
+        }
+
+        return true;
+      });
+    }
+
+    function applyFiltersAndRender(resetPage = true, keepBounds = false) {
+      if (resetPage) state.page = 1;
+
+      if (!keepBounds) {
+        state.baseFiltered = computeBaseFiltered();
+      }
+
+      const isYearFiltered = state.yearMin > state.minYear || state.yearMax < state.maxYear;
+
+      const list = state.baseFiltered.filter((e) => {
+        if (!e.hasDate) {
+          return state.includeUndated;
+        }
+        if (isYearFiltered && typeof e.year === 'number') {
+          if (e.year < state.yearMin || e.year > state.yearMax) return false;
+        }
+        return true;
+      });
+
+      sortEntries(list);
+      state.filtered = list;
+
+      renderActiveFilterChips();
+      renderResults();
+      renderPagination();
+    }
+
+    function sortEntries(arr) {
+      if (state.sort === 'year_asc') {
+        arr.sort((a, b) => {
+          const ya = typeof a.year === 'number' ? a.year : 999999;
+          const yb = typeof b.year === 'number' ? b.year : 999999;
+          return ya - yb;
+        });
+      } else if (state.sort === 'year_desc') {
+        arr.sort((a, b) => {
+          const ya = typeof a.year === 'number' ? a.year : -999999;
+          const yb = typeof b.year === 'number' ? b.year : -999999;
+          return yb - ya;
+        });
+      } else if (state.sort === 'place_asc') {
+        arr.sort((a, b) => String(a.place || '').localeCompare(String(b.place || ''), 'pl'));
+      }
+    }
+
+    function renderActiveFilterChips() {
+      const dict = I18N[state.lang] || I18N.pl;
+      const chips = [];
+
+      if (state.query.trim()) {
+        chips.push({ label: dict.chipQuery(state.query.trim()), clear: () => { state.query = ''; els.searchInput.value = ''; els.clearSearchBtn.classList.remove('visible'); } });
+      }
+      if (state.book) {
+        chips.push({ label: dict.chipBook(formatBookName(state.book)), clear: () => { state.book = ''; els.bookSelect.value = ''; } });
+      }
+      if (state.place) {
+        chips.push({ label: dict.chipPlace(state.place), clear: () => { state.place = ''; els.placeSelect.value = ''; } });
+      }
+      if (state.person.trim()) {
+        chips.push({ label: dict.chipPerson(state.person.trim()), clear: () => { state.person = ''; els.personInput.value = ''; } });
+      }
+      if (state.yearMin > state.minYear || state.yearMax < state.maxYear) {
+        chips.push({
+          label: dict.chipYears(state.yearMin, state.yearMax),
+          clear: () => {
+            state.yearMin = state.minYear;
+            state.yearMax = state.maxYear;
+            els.yearMinSlider.value = String(state.minYear);
+            els.yearMaxSlider.value = String(state.maxYear);
+            updateTimelineVisuals();
+          }
+        });
+      }
+      if (state.onlyScans) {
+        chips.push({ label: dict.chipOnlyScans, clear: () => { state.onlyScans = false; els.onlyScansCheckbox.checked = false; } });
+      }
+      if (state.onlyTranscripts) {
+        chips.push({ label: dict.chipOnlyTranscripts, clear: () => { state.onlyTranscripts = false; els.onlyTranscriptsCheckbox.checked = false; } });
+      }
+      if (!state.includeUndated) {
+        chips.push({ label: dict.chipExcludeUndated, clear: () => { state.includeUndated = true; els.includeUndatedCheckbox.checked = true; } });
+      }
+
+      els.activeFiltersRow.innerHTML = '';
+      chips.forEach((ch) => {
+        const span = document.createElement('span');
+        span.className = 'filter-chip';
+        span.innerHTML = `${escapeHtml(ch.label)} <button type="button" aria-label="Usuń filtr">×</button>`;
+        span.querySelector('button').addEventListener('click', () => {
+          ch.clear();
           applyFiltersAndRender(true);
-        }, 180);
+        });
+        els.activeFiltersRow.appendChild(span);
+      });
+    }
+
+    function highlightMatches(text, rawQuery) {
+      const safe = escapeHtml(text);
+      const raw = String(rawQuery || '').trim();
+      if (!raw) return safe;
+
+      const needles = new Set();
+
+      const quoteMatches = raw.match(/["„“]([^"”\n]+)["”\n]/g) || [];
+      quoteMatches.forEach((q) => {
+        const clean = q.replace(/^["„“]|["”\n]$/g, '').trim().replace(/\s+/g, '\\s+');
+        if (clean.length >= 2) {
+          needles.add(clean);
+        }
       });
 
-      els.clearSearchBtn.addEventListener('click', () => {
-        els.searchInput.value = '';
-        els.clearSearchBtn.classList.remove('visible');
-        state.query = '';
+      const withoutQuotes = raw.replace(/["„“]([^"”\n]*)["”\n]/g, ' ').replace(/["„“”]/g, ' ');
+      withoutQuotes
+        .trim()
+        .split(/\s+/)
+        .filter((t) => t.length >= 2)
+        .forEach((t) => {
+          needles.add(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        });
+
+      if (needles.size === 0) return safe;
+
+      const re = new RegExp(`(${Array.from(needles).join('|')})`, 'gi');
+      return safe.replace(re, '<mark class="hl">$1</mark>');
+    }
+
+    function renderParticipantsHtml(entry) {
+      if (Array.isArray(entry.participantsRuns) && entry.participantsRuns.length > 0) {
+        return entry.participantsRuns
+          .map((run) => {
+            const hl = highlightMatches(run.text, state.query);
+            return run.italic ? `<em>${hl}</em>` : hl;
+          })
+          .join('');
+      }
+      return highlightMatches(entry.participants || '', state.query);
+    }
+
+    function renderRelationsHtml(entry) {
+      const dict = I18N[state.lang] || I18N.pl;
+      const refsTo = Array.isArray(entry.relatedEntries) ? entry.relatedEntries : [];
+      const refBy = Array.isArray(entry.referencedByEntries) ? entry.referencedByEntries : [];
+
+      if (refsTo.length === 0 && refBy.length === 0) return '';
+
+      const buildGroup = (label, items) => {
+        if (!items.length) return '';
+        const btns = items
+          .map((item) => {
+            const yr = item.year ? ` (${item.year})` : '';
+            const nr = item.nr ? ` ${dict.entryPrefix} ${item.nr}` : '';
+            const text = `${item.place || formatBookName(item.sheetName)}${nr}${yr}`;
+            return `<button type="button" class="relation-link-btn" data-jump-id="${escapeHtml(item.id)}">↳ ${escapeHtml(text)}</button>`;
+          })
+          .join('');
+        return `<div class="relations-line"><strong>${escapeHtml(label)}</strong> ${btns}</div>`;
+      };
+
+      return `
+        <div class="relations-box">
+          ${buildGroup(dict.refersTo, refsTo)}
+          ${buildGroup(dict.referencedBy, refBy)}
+        </div>
+      `;
+    }
+
+    function renderResults() {
+      const dict = I18N[state.lang] || I18N.pl;
+      const total = state.filtered.length;
+      els.summaryCount.innerHTML = dict.summaryFound(total, state.allEntries.length);
+
+      if (total === 0) {
+        els.resultsContainer.innerHTML = `
+          <div class="state-box">
+            <h3>${escapeHtml(dict.emptyTitle)}</h3>
+            <p style="color: var(--ink-secondary); margin-top: 6px;">${escapeHtml(dict.emptyHint)}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const startIdx = (state.page - 1) * PAGE_SIZE;
+      const pageItems = state.filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      const listEl = document.createElement('div');
+      listEl.className = 'entries-list';
+
+      pageItems.forEach((entry) => {
+        const card = document.createElement('article');
+        card.className = 'entry-card';
+        card.dataset.entryId = entry.id;
+        if (state.highlightedEntryId === entry.id) {
+          card.classList.add('entry-highlighted');
+        }
+
+        const scans = Array.isArray(entry.scans) ? entry.scans : [];
+        const transcripts = Array.isArray(entry.transcripts) ? entry.transcripts : [];
+
+        const scanButtonsHtml = scans
+          .map((sc, idx) => `<button type="button" class="btn btn-sm btn-scan" data-scan-entry="${escapeHtml(entry.id)}" data-scan-idx="${idx}">${escapeHtml(formatScanLabel(sc.label, idx))}</button>`)
+          .join('');
+
+        const transcriptButtonsHtml = transcripts
+          .map((tr, idx) => `<button type="button" class="btn btn-sm btn-transcript" data-tr-entry="${escapeHtml(entry.id)}" data-tr-idx="${idx}">${escapeHtml(dict.transcriptBtn)}${transcripts.length > 1 ? ` ${idx + 1}` : ''}</button>`)
+          .join('');
+
+        const reconNoteHtml = entry.isReconstructedBook && entry.reconstructionNote
+          ? `<div class="reconstruction-note">ℹ ${escapeHtml(entry.reconstructionNote)}</div>`
+          : '';
+
+        const notesHtml = entry.notesText
+          ? `<div class="entry-notes"><span class="entry-field-label">${escapeHtml(dict.fieldNotes)}</span>${highlightMatches(entry.notesText, state.query)}</div>`
+          : '';
+
+        card.innerHTML = `
+          <div class="entry-meta-top">
+            <div class="entry-badges">
+              ${entry.nr ? `<span class="badge badge-nr">${escapeHtml(dict.entryPrefix)} ${escapeHtml(entry.nr)}</span>` : ''}
+              ${entry.sheetName ? `<span class="badge badge-book">${escapeHtml(formatBookName(entry.sheetName))}</span>` : ''}
+              <span class="badge badge-date">${escapeHtml(formatEntryDate(entry.date))}</span>
+              ${entry.place ? `<span class="badge badge-place">${escapeHtml(entry.place)}</span>` : ''}
+              ${entry.page ? `<span class="badge badge-page">${escapeHtml(dict.fieldPage)} ${escapeHtml(entry.page)}</span>` : ''}
+              ${entry.isReconstructedBook ? `<span class="badge badge-reconstructed">${state.lang === 'en' ? 'Reconstructed' : 'Rekonstrukcja'}</span>` : ''}
+            </div>
+            <div class="entry-actions">
+              ${scanButtonsHtml}
+              ${transcriptButtonsHtml}
+              <button type="button" class="btn btn-sm" data-cite-entry="${escapeHtml(entry.id)}">${escapeHtml(dict.citeBtn)}</button>
+            </div>
+          </div>
+          <div class="entry-body">
+            ${reconNoteHtml}
+            ${entry.participants ? `<div class="entry-field entry-participants"><span class="entry-field-label">${escapeHtml(dict.fieldParticipants)}</span>${renderParticipantsHtml(entry)}</div>` : ''}
+            ${entry.contentText ? `<div class="entry-field"><span class="entry-field-label">${escapeHtml(dict.fieldContent)}</span>${highlightMatches(entry.contentText, state.query)}</div>` : ''}
+            ${notesHtml}
+            ${renderRelationsHtml(entry)}
+          </div>
+        `;
+
+        listEl.appendChild(card);
+      });
+
+      els.resultsContainer.innerHTML = '';
+      els.resultsContainer.appendChild(listEl);
+    }
+
+    function renderPagination() {
+      const dict = I18N[state.lang] || I18N.pl;
+      const total = state.filtered.length;
+      if (total <= PAGE_SIZE) {
+        els.paginationBar.style.display = 'none';
+        return;
+      }
+
+      els.paginationBar.style.display = 'flex';
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      state.page = Math.max(1, Math.min(state.page, totalPages));
+
+      const start = (state.page - 1) * PAGE_SIZE + 1;
+      const end = Math.min(total, state.page * PAGE_SIZE);
+
+      els.pageInfo.textContent = dict.pageInfo(state.page, totalPages, start, end, total);
+      els.firstPageBtn.disabled = state.page === 1;
+      els.prevPageBtn.disabled = state.page === 1;
+      els.nextPageBtn.disabled = state.page === totalPages;
+      els.lastPageBtn.disabled = state.page === totalPages;
+    }
+
+    function jumpToEntry(targetId) {
+      const idx = state.filtered.findIndex((e) => e.id === targetId);
+      if (idx === -1) {
+        resetAllFilters();
+        const afterResetIdx = state.filtered.findIndex((e) => e.id === targetId);
+        if (afterResetIdx === -1) return;
+        state.page = Math.floor(afterResetIdx / PAGE_SIZE) + 1;
+      } else {
+        state.page = Math.floor(idx / PAGE_SIZE) + 1;
+      }
+
+      state.highlightedEntryId = targetId;
+      renderResults();
+      renderPagination();
+
+      setTimeout(() => {
+        const card = els.resultsContainer.querySelector(`[data-entry-id="${CSS.escape(targetId)}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    function buildFootnoteText(entry) {
+      const book = formatBookName(entry.sheetName);
+      const nrPart = entry.nr ? `nr ${entry.nr}` : '';
+      const datePart = entry.date ? formatEntryDate(entry.date) : '';
+      const placePart = entry.place ? `${entry.place}` : '';
+      const pagePart = entry.page ? `s. ${entry.page}` : '';
+      const whoPart = entry.participants ? ` — ${entry.participants}` : '';
+
+      const metaBits = [book, placePart, datePart, nrPart, pagePart].filter(Boolean).join(', ');
+      return `${metaBits}${whoPart}.`;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Nie udało się skopiować');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function applyScanTransform() {
+      els.scanImage.style.transform = `scale(${state.scanZoom}) rotate(${state.scanRotation}deg)`;
+      els.zoomReadout.textContent = `${Math.round(state.scanZoom * 100)}%`;
+    }
+
+    function loadScanAtIndex(idx) {
+      const dict = I18N[state.lang] || I18N.pl;
+      if (!state.activeScanList.length) return;
+      state.activeScanIndex = Math.max(0, Math.min(idx, state.activeScanList.length - 1));
+      const sc = state.activeScanList[state.activeScanIndex];
+      const entry = state.activeScanEntry;
+
+      state.scanZoom = 1;
+      state.scanRotation = 0;
+      applyScanTransform();
+
+      els.scanModalTitle.textContent = formatScanLabel(sc.label, state.activeScanIndex);
+      const subParts = [];
+      if (entry && entry.sheetName) subParts.push(formatBookName(entry.sheetName));
+      if (entry && entry.page) subParts.push(`${dict.fieldPage} ${entry.page}`);
+      els.scanModalSubtitle.textContent = subParts.join(' • ');
+
+      els.openOriginalScanLink.href = sc.url || sc.previewUrl || '#';
+
+      els.scanSwitcher.querySelectorAll('button').forEach((btn, bIdx) => {
+        btn.classList.toggle('btn-primary', bIdx === state.activeScanIndex);
+      });
+
+      if (sc.imageUrl) {
+        els.scanIframe.style.display = 'none';
+        els.scanIframe.src = '';
+        els.scanImage.style.display = 'block';
+        els.scanImage.src = sc.imageUrl;
+        els.scanImage.onerror = () => {
+          if (sc.previewUrl) {
+            showToast(dict.noScanImage);
+            els.scanImage.style.display = 'none';
+            els.scanIframe.style.display = 'block';
+            els.scanIframe.src = sc.previewUrl;
+          }
+        };
+      } else if (sc.previewUrl || sc.url) {
+        els.scanImage.style.display = 'none';
+        els.scanIframe.style.display = 'block';
+        els.scanIframe.src = sc.previewUrl || sc.url;
+      }
+    }
+
+    function openScanModal(entryId, scanIdx) {
+      const entry = state.entriesById.get(entryId);
+      if (!entry || !Array.isArray(entry.scans) || entry.scans.length === 0) return;
+
+      state.activeScanEntry = entry;
+      state.activeScanList = entry.scans;
+
+      if (entry.scans.length > 1) {
+        els.scanSwitcher.style.display = 'flex';
+        els.scanSwitcher.innerHTML = entry.scans
+          .map((sc, idx) => `<button type="button" class="btn btn-sm" data-switch-scan="${idx}">${escapeHtml(formatScanLabel(sc.label, idx))}</button>`)
+          .join('');
+        els.scanSwitcher.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            loadScanAtIndex(parseInt(btn.dataset.switchScan, 10));
+          });
+        });
+      } else {
+        els.scanSwitcher.style.display = 'none';
+        els.scanSwitcher.innerHTML = '';
+      }
+
+      els.scanModal.classList.add('open');
+      loadScanAtIndex(scanIdx || 0);
+    }
+
+    function closeScanModal() {
+      els.scanModal.classList.remove('open');
+      els.scanImage.src = '';
+      els.scanIframe.src = '';
+      state.activeScanList = [];
+      state.activeScanEntry = null;
+    }
+
+    async function openTranscriptModal(entryId, trIdx) {
+      const dict = I18N[state.lang] || I18N.pl;
+      const entry = state.entriesById.get(entryId);
+      if (!entry || !Array.isArray(entry.transcripts) || !entry.transcripts[trIdx]) return;
+
+      const tr = entry.transcripts[trIdx];
+      state.activeTranscriptText = '';
+      els.transcriptModalTitle.textContent = tr.title || dict.transcriptBtn;
+      els.transcriptModalSubtitle.textContent = `${formatBookName(entry.sheetName)}${entry.page ? ` • ${dict.fieldPage} ${entry.page}` : ''}`;
+      els.openTranscriptDocLink.href = tr.url || '#';
+      els.transcriptBody.innerHTML = `<div class="spinner" aria-hidden="true"></div><p style="text-align:center;">${escapeHtml(dict.transcriptLoading)}</p>`;
+      els.transcriptModal.classList.add('open');
+
+      try {
+        const docParam = tr.docId ? `docId=${encodeURIComponent(tr.docId)}` : `url=${encodeURIComponent(tr.url)}`;
+        const endpoint = `${WEB_APP_URL}${WEB_APP_URL.includes('?') ? '&' : '?'}action=transcript&${docParam}`;
+        const resp = await fetch(endpoint);
+        const payload = await resp.json();
+
+        if (!payload || !payload.ok || !Array.isArray(payload.paragraphs)) {
+          throw new Error((payload && payload.error) || dict.transcriptError);
+        }
+
+        state.activeTranscriptText = payload.paragraphs.join('\n\n');
+        els.transcriptBody.innerHTML = payload.paragraphs.length
+          ? payload.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')
+          : `<p style="color: var(--ink-muted);">${escapeHtml(dict.transcriptError)}</p>`;
+      } catch (err) {
+        els.transcriptBody.innerHTML = `<p style="color: var(--accent);">${escapeHtml(err.message || dict.transcriptError)}</p>`;
+      }
+    }
+
+    function closeTranscriptModal() {
+      els.transcriptModal.classList.remove('open');
+    }
+
+    function resetAllFilters() {
+      clearTimeout(state.timelineRenderTimer);
+      state.query = '';
+      state.book = '';
+      state.place = '';
+      state.person = '';
+      state.sort = 'default';
+      state.onlyScans = false;
+      state.onlyTranscripts = false;
+      state.includeUndated = true;
+      state.yearMin = state.minYear;
+      state.yearMax = state.maxYear;
+
+      els.searchInput.value = '';
+      els.clearSearchBtn.classList.remove('visible');
+      els.bookSelect.value = '';
+      els.placeSelect.value = '';
+      els.personInput.value = '';
+      els.sortSelect.value = 'default';
+      els.onlyScansCheckbox.checked = false;
+      els.onlyTranscriptsCheckbox.checked = false;
+      els.includeUndatedCheckbox.checked = true;
+      els.yearMinSlider.value = String(state.minYear);
+      els.yearMaxSlider.value = String(state.maxYear);
+
+      updateTimelineVisuals();
+      applyFiltersAndRender(true);
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.dataset.lang;
+          applyLanguage();
+        });
+      });
+
+      els.searchInput.addEventListener('input', () => {
+        state.query = els.searchInput.value;
+        els.clearSearchBtn.classList.toggle('visible', Boolean(state.query));
         applyFiltersAndRender(true);
       });
 
-      els.placeSelect.addEventListener('change', () => {
-        state.place = els.placeSelect.value;
+      els.clearSearchBtn.addEventListener('click', () => {
+        state.query = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.remove('visible');
         applyFiltersAndRender(true);
       });
 
@@ -2721,283 +2656,202 @@
         applyFiltersAndRender(true);
       });
 
-      function prioritizeClosestThumb(clientX) {
-        const rect = els.dualSliderWrap.getBoundingClientRect();
-        if (!rect.width) return;
-        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const span = Math.max(1, state.maxBoundYear - state.minBoundYear);
-        const hoverYear = state.minBoundYear + ratio * span;
-
-        if (Math.abs(state.yearMax - state.yearMin) <= 1) {
-          if (hoverYear < state.yearMin - 0.15) {
-            els.yearMinSlider.classList.add('is-top');
-            els.yearMaxSlider.classList.remove('is-top');
-            return;
-          }
-          if (hoverYear > state.yearMax + 0.15) {
-            els.yearMaxSlider.classList.add('is-top');
-            els.yearMinSlider.classList.remove('is-top');
-            return;
-          }
-        }
-
-        const distMin = Math.abs(hoverYear - state.yearMin);
-        const distMax = Math.abs(hoverYear - state.yearMax);
-
-        if (distMin < distMax) {
-          els.yearMinSlider.classList.add('is-top');
-          els.yearMaxSlider.classList.remove('is-top');
-        } else if (distMax < distMin) {
-          els.yearMaxSlider.classList.add('is-top');
-          els.yearMinSlider.classList.remove('is-top');
-        } else if (hoverYear <= state.yearMin) {
-          els.yearMinSlider.classList.add('is-top');
-          els.yearMaxSlider.classList.remove('is-top');
-        } else {
-          els.yearMaxSlider.classList.add('is-top');
-          els.yearMinSlider.classList.remove('is-top');
-        }
-      }
-
-      els.dualSliderWrap.addEventListener('mousemove', (ev) => {
-        prioritizeClosestThumb(ev.clientX);
-      });
-
-      els.dualSliderWrap.addEventListener('touchstart', (ev) => {
-        if (ev.touches && ev.touches[0]) {
-          prioritizeClosestThumb(ev.touches[0].clientX);
-        }
-      }, { passive: true });
-
-      els.dualSliderWrap.addEventListener('touchmove', (ev) => {
-        if (ev.touches && ev.touches[0]) {
-          prioritizeClosestThumb(ev.touches[0].clientX);
-        }
-      }, { passive: true });
-
-      els.yearMinSlider.addEventListener('pointerdown', (ev) => {
-        if (typeof ev.clientX === 'number') {
-          prioritizeClosestThumb(ev.clientX);
-        } else {
-          els.yearMinSlider.classList.add('is-top');
-          els.yearMaxSlider.classList.remove('is-top');
-        }
-      });
-
-      els.yearMaxSlider.addEventListener('pointerdown', (ev) => {
-        if (typeof ev.clientX === 'number') {
-          prioritizeClosestThumb(ev.clientX);
-        } else {
-          els.yearMaxSlider.classList.add('is-top');
-          els.yearMinSlider.classList.remove('is-top');
-        }
-      });
-
-      // Optymalizacja A: natychmiastowa aktualizacja wizualna suwaka + odroczone renderowanie kart
-      let yearFilterDebounce = null;
-      function syncYearSliderValues() {
-        let minVal = parseInt(els.yearMinSlider.value, 10);
-        let maxVal = parseInt(els.yearMaxSlider.value, 10);
-
-        if (minVal > maxVal) {
-          if (document.activeElement === els.yearMinSlider || els.yearMinSlider.classList.contains('is-top')) {
-            maxVal = minVal;
-            els.yearMaxSlider.value = String(maxVal);
-          } else {
-            minVal = maxVal;
-            els.yearMinSlider.value = String(minVal);
-          }
-        }
-
-        state.yearMin = minVal;
-        state.yearMax = maxVal;
-        updateTimelineVisuals();
-      }
-
-      function handleYearSliderInput() {
-        syncYearSliderValues();
-        clearTimeout(yearFilterDebounce);
-        yearFilterDebounce = setTimeout(() => {
-          applyYearFilterAndRender(true);
-        }, 130);
-      }
-
-      function handleYearSliderCommit() {
-        syncYearSliderValues();
-        clearTimeout(yearFilterDebounce);
-        applyYearFilterAndRender(true);
-      }
-
-      els.yearMinSlider.addEventListener('input', handleYearSliderInput);
-      els.yearMaxSlider.addEventListener('input', handleYearSliderInput);
-      els.yearMinSlider.addEventListener('change', handleYearSliderCommit);
-      els.yearMaxSlider.addEventListener('change', handleYearSliderCommit);
-
-      els.includeUndatedToggle.addEventListener('change', () => {
-        state.includeUndated = els.includeUndatedToggle.checked;
-        applyYearFilterAndRender(true);
-      });
-
-      els.onlyScansToggle.addEventListener('change', () => {
-        state.onlyScans = els.onlyScansToggle.checked;
+      els.placeSelect.addEventListener('change', () => {
+        state.place = els.placeSelect.value;
         applyFiltersAndRender(true);
       });
 
-      els.onlyTranscriptsToggle.addEventListener('change', () => {
-        state.onlyTranscripts = els.onlyTranscriptsToggle.checked;
+      els.personInput.addEventListener('input', () => {
+        state.person = els.personInput.value;
         applyFiltersAndRender(true);
-      });
-
-      els.resetFiltersBtn.addEventListener('click', () => {
-        resetAllFilters(true);
       });
 
       els.sortSelect.addEventListener('change', () => {
         state.sort = els.sortSelect.value;
-        sortEntries(state.filteredEntries);
-        renderResults();
+        applyFiltersAndRender(false, true);
       });
 
-      els.perPageSelect.addEventListener('change', () => {
-        state.perPage = parseInt(els.perPageSelect.value, 10) || 50;
+      els.onlyScansCheckbox.addEventListener('change', () => {
+        state.onlyScans = els.onlyScansCheckbox.checked;
+        applyFiltersAndRender(true);
+      });
+
+      els.onlyTranscriptsCheckbox.addEventListener('change', () => {
+        state.onlyTranscripts = els.onlyTranscriptsCheckbox.checked;
+        applyFiltersAndRender(true);
+      });
+
+      els.includeUndatedCheckbox.addEventListener('change', () => {
+        state.includeUndated = els.includeUndatedCheckbox.checked;
+        applyFiltersAndRender(true, true);
+      });
+
+      els.yearMinSlider.addEventListener('mousedown', (e) => prioritizeClosestThumb(e.clientX));
+      els.yearMaxSlider.addEventListener('mousedown', (e) => prioritizeClosestThumb(e.clientX));
+      els.yearMinSlider.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) prioritizeClosestThumb(e.touches[0].clientX);
+      }, { passive: true });
+      els.yearMaxSlider.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) prioritizeClosestThumb(e.touches[0].clientX);
+      }, { passive: true });
+
+      els.yearMinSlider.addEventListener('input', () => handleRangeInput('min', true));
+      els.yearMaxSlider.addEventListener('input', () => handleRangeInput('max', true));
+      els.yearMinSlider.addEventListener('change', () => handleRangeInput('min', false));
+      els.yearMaxSlider.addEventListener('change', () => handleRangeInput('max', false));
+
+      els.resetFiltersBtn.addEventListener('click', resetAllFilters);
+
+      els.firstPageBtn.addEventListener('click', () => {
         state.page = 1;
         renderResults();
+        renderPagination();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       els.prevPageBtn.addEventListener('click', () => {
         if (state.page > 1) {
           state.page--;
           renderResults();
+          renderPagination();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
 
       els.nextPageBtn.addEventListener('click', () => {
-        const totalPages = Math.max(1, Math.ceil(state.filteredEntries.length / state.perPage));
+        const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
         if (state.page < totalPages) {
           state.page++;
           renderResults();
+          renderPagination();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
 
-      els.activeFiltersBar.addEventListener('click', (ev) => {
-        const btn = ev.target.closest('[data-clear-pill]');
-        if (!btn) return;
-        const type = btn.dataset.clearPill;
-        if (type === 'query') {
-          state.query = '';
-          els.searchInput.value = '';
-          els.clearSearchBtn.classList.remove('visible');
-        } else if (type === 'person') {
-          state.person = '';
-        } else if (type === 'place') {
-          state.place = '';
-          els.placeSelect.value = '';
-        } else if (type === 'book') {
-          state.book = '';
-          els.bookSelect.value = '';
-        } else if (type === 'year') {
-          state.yearMin = state.minBoundYear;
-          state.yearMax = state.maxBoundYear;
-          els.yearMinSlider.value = String(state.yearMin);
-          els.yearMaxSlider.value = String(state.yearMax);
-          updateTimelineVisuals();
-        } else if (type === 'undated') {
-          state.includeUndated = true;
-          els.includeUndatedToggle.checked = true;
-        } else if (type === 'scans') {
-          state.onlyScans = false;
-          els.onlyScansToggle.checked = false;
-        } else if (type === 'transcripts') {
-          state.onlyTranscripts = false;
-          els.onlyTranscriptsToggle.checked = false;
-        }
-        applyFiltersAndRender(true);
+      els.lastPageBtn.addEventListener('click', () => {
+        state.page = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+        renderResults();
+        renderPagination();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      els.resultsContainer.addEventListener('click', (ev) => {
-        const personEl = ev.target.closest('[data-filter-person]');
-        if (personEl) {
-          state.person = personEl.dataset.filterPerson;
-          applyFiltersAndRender(true);
-          return;
-        }
-
-        const placeEl = ev.target.closest('[data-filter-place]');
-        if (placeEl) {
-          state.place = placeEl.dataset.filterPlace;
-          els.placeSelect.value = state.place;
-          applyFiltersAndRender(true);
-          return;
-        }
-
-        const bookEl = ev.target.closest('[data-filter-book]');
-        if (bookEl) {
-          state.book = bookEl.dataset.filterBook;
-          els.bookSelect.value = state.book;
-          applyFiltersAndRender(true);
-          return;
-        }
-
-        const scanBtn = ev.target.closest('[data-open-scan]');
+      els.resultsContainer.addEventListener('click', (e) => {
+        const scanBtn = e.target.closest('[data-scan-entry]');
         if (scanBtn) {
-          const entry = state.entriesById.get(scanBtn.dataset.openScan);
-          if (entry) openScanModal(entry, Number(scanBtn.dataset.scanIdx) || 0);
+          openScanModal(scanBtn.dataset.scanEntry, parseInt(scanBtn.dataset.scanIdx, 10) || 0);
           return;
         }
 
-        const trBtn = ev.target.closest('[data-open-transcript]');
+        const trBtn = e.target.closest('[data-tr-entry]');
         if (trBtn) {
-          const entry = state.entriesById.get(trBtn.dataset.openTranscript);
-          if (entry) openTranscriptModal(entry, Number(trBtn.dataset.trIdx) || 0);
+          openTranscriptModal(trBtn.dataset.trEntry, parseInt(trBtn.dataset.trIdx, 10) || 0);
           return;
         }
 
-        const copyBtn = ev.target.closest('[data-copy-ref]');
-        if (copyBtn) {
-          const entry = state.entriesById.get(copyBtn.dataset.copyRef);
+        const citeBtn = e.target.closest('[data-cite-entry]');
+        if (citeBtn) {
+          const entry = state.entriesById.get(citeBtn.dataset.citeEntry);
           if (entry) {
-            const footnote = buildFootnoteText(entry);
-            navigator.clipboard.writeText(footnote).then(() => {
-              showToast(I18N[state.lang].copiedToast);
-            }).catch(() => {
-              showToast(footnote);
-            });
+            const dict = I18N[state.lang] || I18N.pl;
+            copyTextToClipboard(buildFootnoteText(entry), dict.copiedCitation);
           }
           return;
         }
 
-        const jumpBtn = ev.target.closest('[data-jump-entry]');
+        const jumpBtn = e.target.closest('[data-jump-id]');
         if (jumpBtn) {
-          jumpToEntry(jumpBtn.dataset.jumpEntry);
+          jumpToEntry(jumpBtn.dataset.jumpId);
         }
       });
 
-      els.closeModalBtn.addEventListener('click', closeModal);
-      els.previewModal.addEventListener('mousedown', (ev) => {
-        modalMouseDownOnBackdrop = ev.target === els.previewModal;
+      els.zoomInBtn.addEventListener('click', () => {
+        state.scanZoom = Math.min(4, +(state.scanZoom + 0.25).toFixed(2));
+        applyScanTransform();
       });
-      els.previewModal.addEventListener('click', (ev) => {
-        if (suppressBackdropClose || isDraggingScan) {
-          suppressBackdropClose = false;
-          modalMouseDownOnBackdrop = false;
-          return;
-        }
-        if (ev.target === els.previewModal && modalMouseDownOnBackdrop) {
-          closeModal();
-        }
-        modalMouseDownOnBackdrop = false;
+
+      els.zoomOutBtn.addEventListener('click', () => {
+        state.scanZoom = Math.max(0.5, +(state.scanZoom - 0.25).toFixed(2));
+        applyScanTransform();
       });
-      window.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Escape' && els.previewModal.classList.contains('open')) {
-          closeModal();
+
+      els.zoomResetBtn.addEventListener('click', () => {
+        state.scanZoom = 1;
+        state.scanRotation = 0;
+        applyScanTransform();
+      });
+
+      els.rotateScanBtn.addEventListener('click', () => {
+        state.scanRotation = (state.scanRotation + 90) % 360;
+        applyScanTransform();
+      });
+
+      let isDraggingScan = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let scrollStartLeft = 0;
+      let scrollStartTop = 0;
+      let dragMoved = false;
+
+      els.scanStage.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || els.scanImage.style.display === 'none') return;
+        isDraggingScan = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        scrollStartLeft = els.scanStage.scrollLeft;
+        scrollStartTop = els.scanStage.scrollTop;
+        els.scanStage.classList.add('dragging');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDraggingScan) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+          dragMoved = true;
+        }
+        els.scanStage.scrollLeft = scrollStartLeft - dx;
+        els.scanStage.scrollTop = scrollStartTop - dy;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDraggingScan) return;
+        isDraggingScan = false;
+        els.scanStage.classList.remove('dragging');
+        setTimeout(() => {
+          dragMoved = false;
+        }, 0);
+      });
+
+      els.closeScanModalBtn.addEventListener('click', closeScanModal);
+      els.scanModal.addEventListener('click', (e) => {
+        if (e.target === els.scanModal && !dragMoved) closeScanModal();
+      });
+
+      els.closeTranscriptModalBtn.addEventListener('click', closeTranscriptModal);
+      els.transcriptModal.addEventListener('click', (e) => {
+        if (e.target === els.transcriptModal) closeTranscriptModal();
+      });
+
+      els.copyTranscriptBtn.addEventListener('click', () => {
+        const dict = I18N[state.lang] || I18N.pl;
+        const textToCopy = state.activeTranscriptText || els.transcriptBody.innerText.trim();
+        if (textToCopy) {
+          copyTextToClipboard(textToCopy, dict.copiedTranscript);
         }
       });
 
-      // Start aplikacji
-      loadIndexData();
-    })();
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (els.scanModal.classList.contains('open')) closeScanModal();
+          if (els.transcriptModal.classList.contains('open')) closeTranscriptModal();
+        }
+      });
+    }
+
+    bindEvents();
+    applyLanguage();
+    loadIndexData();
   </script>
 </body>
 </html>
