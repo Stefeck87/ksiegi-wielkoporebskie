@@ -705,7 +705,7 @@
       cursor: pointer;
       border-bottom: 1px dashed var(--border-strong);
       border-radius: 4px;
-      padding: 1px 3px;
+      padding: 1px 4px;
       margin: 0 -2px;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
@@ -714,6 +714,13 @@
       background: var(--accent-soft);
       color: var(--accent);
       border-bottom-color: var(--accent);
+    }
+
+    .person-link.is-active-person {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(107, 62, 38, 0.35);
+      box-shadow: 0 1px 2px rgba(107, 62, 38, 0.08);
     }
 
     .entry-content {
@@ -1021,7 +1028,7 @@
         <div>
           <h1 id="heroTitle">Księgi gruntowe Państwa Wielkoporębskiego</h1>
           <p class="hero-subtitle" id="heroSubtitle">
-            Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w ANK, uzupełniony o zrekonstruowane partie zapisów).
+            Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie, uzupełniony o zrekonstruowane partie zapisów). Zbiór obejmuje sprawy majątkowe i spadkowe, umowy cywilne, wyroki oraz zarządzenia dotyczące mieszkańców dawnego Klucza Porębskiego.
           </p>
         </div>
         <div class="hero-actions">
@@ -1195,7 +1202,7 @@
       const I18N = {
         pl: {
           heroTitle: 'Księgi gruntowe Państwa Wielkoporębskiego',
-          heroSubtitle: 'Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w ANK, uzupełniony o zrekonstruowane partie zapisów).',
+          heroSubtitle: 'Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie, uzupełniony o zrekonstruowane partie zapisów). Zbiór obejmuje sprawy majątkowe i spadkowe, umowy cywilne, wyroki oraz zarządzenia dotyczące mieszkańców dawnego Klucza Porębskiego.',
           guideBannerTitle: 'Co warto wiedzieć?',
           guide1Title: '1. Jak czytać nazwiska i przydomki?',
           guide1Text: 'W opisie osób <em>kursywa</em> oznacza nazwisko kobiety po mężu. Zamiast nazwiska często występują przydomki, niekiedy pochodzące od nazwy roli lub zarębku.',
@@ -1233,6 +1240,7 @@
           stageFetch: 'Wczytywanie wpisów, miejscowości i powiązań z ksiąg…',
           stageParse: 'Przetwarzanie i indeksowanie danych…',
           stageReady: 'Gotowe!',
+          filterByPersonTitle: 'Filtruj po osobie',
           personPillPrefix: 'Osoba',
           placePillPrefix: 'Miejscowość',
           bookPillPrefix: 'Księga',
@@ -1240,11 +1248,13 @@
           relatedLabel: 'Powiązane wpisy:',
           referencedByLabel: 'Wzmiankowany w:',
           pageShort: 's.',
-          entryShort: 'nr'
+          entryShort: 'nr',
+          reconstructedBadge: 'Rekonstrukcja',
+          closeModalBtn: '✕ Zamknij'
         },
         en: {
           heroTitle: 'Land Registers of the Wielka Poręba Estate',
-          heroSubtitle: 'Index of entries from the land and engrossment registers of the Wielka Poręba Estate (originals preserved at the National Archives in Kraków, supplemented with reconstructed sections).',
+          heroSubtitle: 'Index of entries from the land and engrossment registers of the Wielka Poręba Estate (originals preserved at the National Archives in Kraków, supplemented with reconstructed sections). The collection encompasses property and inheritance matters, civil contracts, court rulings, and ordinances concerning the inhabitants of the former Poręba Estate.',
           guideBannerTitle: 'Good to know',
           guide1Title: '1. How to read surnames and bynames?',
           guide1Text: 'In person descriptions, <em>italics</em> mark a woman’s married surname. Bynames (often derived from the name of a farmstead / <em>rola</em> or clearing) frequently appear instead of surnames.',
@@ -1282,14 +1292,17 @@
           stageFetch: 'Loading entries, localities, and cross-references…',
           stageParse: 'Indexing and preparing filters…',
           stageReady: 'Ready!',
+          filterByPersonTitle: 'Filter by person',
           personPillPrefix: 'Person',
           placePillPrefix: 'Locality',
-          bookPillPrefix: 'Book',
+          bookPillPrefix: 'Register',
           queryPillPrefix: 'Query',
           relatedLabel: 'Related entries:',
           referencedByLabel: 'Referenced in:',
           pageShort: 'p.',
-          entryShort: 'no.'
+          entryShort: 'no.',
+          reconstructedBadge: 'Reconstructed',
+          closeModalBtn: '✕ Close'
         }
       };
 
@@ -1369,6 +1382,14 @@
           .trim();
       }
 
+      function formatBookName(sheetName) {
+        const raw = String(sheetName || '');
+        if (state.lang === 'en') {
+          return raw.replace(/^Księga\b/i, 'Register');
+        }
+        return raw;
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         els.toastMsg.textContent = msg;
@@ -1414,6 +1435,7 @@
         $('prevPageLabel').textContent = d.prevPage;
         $('nextPageLabel').textContent = d.nextPage;
         $('siteFooter').textContent = d.footerText;
+        els.closeModalBtn.textContent = d.closeModalBtn;
 
         if (els.placeSelect.options.length > 0) {
           els.placeSelect.options[0].textContent = d.allPlaces;
@@ -1423,6 +1445,7 @@
         }
 
         if (state.allEntries.length > 0) {
+          populateSelects();
           renderActiveFilters();
           renderResults();
         }
@@ -1655,7 +1678,7 @@
         state.books.forEach((b) => {
           const opt = document.createElement('option');
           opt.value = b.sheetName;
-          opt.textContent = `${b.sheetName} (${b.count})`;
+          opt.textContent = `${formatBookName(b.sheetName)} (${b.count})`;
           els.bookSelect.appendChild(opt);
         });
         els.bookSelect.value = prevBook;
@@ -1896,7 +1919,7 @@
           pills.push({ type: 'place', label: `${d.placePillPrefix}: ${state.place}` });
         }
         if (state.book) {
-          pills.push({ type: 'book', label: `${d.bookPillPrefix}: ${state.book}` });
+          pills.push({ type: 'book', label: `${d.bookPillPrefix}: ${formatBookName(state.book)}` });
         }
         if (state.yearMin > state.minBoundYear || state.yearMax < state.maxBoundYear) {
           pills.push({ type: 'year', label: `${state.yearMin}–${state.yearMax}` });
@@ -1937,9 +1960,12 @@
       }
 
       function renderParticipantsHtml(entry) {
+        const d = I18N[state.lang];
         if (!Array.isArray(entry._peopleTokens) || entry._peopleTokens.length === 0) {
           return highlightMatches(entry.participants || '', state.query);
         }
+
+        const activeNormPerson = normalizeStr(state.person);
 
         return entry._peopleTokens
           .map((tok) => {
@@ -1950,7 +1976,11 @@
               })
               .join('');
 
-            return `<span class="person-link" data-filter-person="${escapeHtml(tok.text)}" title="Filtruj po osobie: ${escapeHtml(tok.text)}">${inner}</span>`;
+            const isSelected = activeNormPerson && normalizeStr(tok.text) === activeNormPerson;
+            const activeClass = isSelected ? ' is-active-person' : '';
+            const tooltip = `${d.filterByPersonTitle}: ${tok.text}`;
+
+            return `<span class="person-link${activeClass}" data-filter-person="${escapeHtml(tok.text)}" title="${escapeHtml(tooltip)}">${inner}</span>`;
           })
           .join(', ');
       }
@@ -2003,13 +2033,13 @@
           const relatedHtml = [];
           if (Array.isArray(entry.relatedEntries) && entry.relatedEntries.length > 0) {
             const btns = entry.relatedEntries
-              .map((rel) => `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(rel.id)}">${escapeHtml(rel.sheetName)}${rel.nr ? ` (${d.entryShort} ${escapeHtml(rel.nr)})` : ''}</button>`)
+              .map((rel) => `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(rel.id)}">${escapeHtml(formatBookName(rel.sheetName))}${rel.nr ? ` (${d.entryShort} ${escapeHtml(rel.nr)})` : ''}</button>`)
               .join(' ');
             relatedHtml.push(`<span>${escapeHtml(d.relatedLabel)}</span> ${btns}`);
           }
           if (Array.isArray(entry.referencedByEntries) && entry.referencedByEntries.length > 0) {
             const btns = entry.referencedByEntries
-              .map((rel) => `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(rel.id)}">${escapeHtml(rel.sheetName)}${rel.nr ? ` (${d.entryShort} ${escapeHtml(rel.nr)})` : ''}</button>`)
+              .map((rel) => `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(rel.id)}">${escapeHtml(formatBookName(rel.sheetName))}${rel.nr ? ` (${d.entryShort} ${escapeHtml(rel.nr)})` : ''}</button>`)
               .join(' ');
             relatedHtml.push(`<span>${escapeHtml(d.referencedByLabel)}</span> ${btns}`);
           }
@@ -2018,12 +2048,12 @@
             <article class="entry-card" id="card-${escapeHtml(entry.id)}">
               <div class="entry-header">
                 <div class="entry-meta-left">
-                  <span class="badge badge-book" data-filter-book="${escapeHtml(entry.sheetName)}">📘 ${escapeHtml(entry.sheetName)}</span>
+                  <span class="badge badge-book" data-filter-book="${escapeHtml(entry.sheetName)}">📘 ${escapeHtml(formatBookName(entry.sheetName))}</span>
                   ${entry.nr ? `<span class="badge">${escapeHtml(d.entryShort)} ${escapeHtml(entry.nr)}</span>` : ''}
                   ${entry.page ? `<span class="badge">${escapeHtml(d.pageShort)} ${escapeHtml(entry.page)}</span>` : ''}
                   ${entry.date ? `<span class="badge badge-date">📅 ${escapeHtml(entry.date)}</span>` : ''}
                   ${placesBadges}
-                  ${entry.isReconstructedBook ? `<span class="badge badge-recon" title="${escapeHtml(entry.reconstructionNote || '')}">⚠ Rekonstrukcja</span>` : ''}
+                  ${entry.isReconstructedBook ? `<span class="badge badge-recon" title="${escapeHtml(entry.reconstructionNote || '')}">⚠ ${escapeHtml(d.reconstructedBadge)}</span>` : ''}
                 </div>
                 <div class="entry-actions">
                   ${transcriptButtons}
@@ -2058,11 +2088,12 @@
       let currentZoom = 1;
 
       function openScanModal(entry, scanIdx) {
+        const d = I18N[state.lang];
         const scan = entry.scans[scanIdx] || entry.scans[0];
         if (!scan) return;
 
         currentZoom = 1;
-        els.modalTitle.textContent = `${entry.sheetName}${entry.page ? ` — s. ${entry.page}` : ''} (${scan.name || scan.label})`;
+        els.modalTitle.textContent = `${formatBookName(entry.sheetName)}${entry.page ? ` — ${d.pageShort} ${entry.page}` : ''} (${scan.name || scan.label})`;
 
         if (scan.imageUrl) {
           els.modalBody.innerHTML = `
