@@ -913,6 +913,7 @@
       transition: transform 0.15s ease;
       cursor: zoom-in;
       user-select: none;
+      -webkit-user-drag: none;
     }
 
     .scan-viewer-img.zoomed {
@@ -1210,6 +1211,7 @@
           allBooks: 'Wszystkie księgi',
           timelineTitle: 'Zakres chronologiczny wpisów',
           includeUndated: 'Uwzględnij także wpisy bez podanej daty',
+          undatedPill: 'Tylko z datą',
           onlyScans: 'Tylko ze skanami',
           onlyTranscripts: 'Tylko z transkrypcją',
           resetFilters: 'Wyczyść filtry',
@@ -1258,6 +1260,7 @@
           allBooks: 'All register books',
           timelineTitle: 'Chronological range of entries',
           includeUndated: 'Also include entries without a specified date',
+          undatedPill: 'Only with date',
           onlyScans: 'Only with scans',
           onlyTranscripts: 'Only with transcript',
           resetFilters: 'Clear filters',
@@ -1899,7 +1902,7 @@
           pills.push({ type: 'year', label: `${state.yearMin}–${state.yearMax}` });
         }
         if (!state.includeUndated) {
-          pills.push({ type: 'undated', label: d.includeUndated + ': NIE' });
+          pills.push({ type: 'undated', label: d.undatedPill });
         }
         if (state.onlyScans) {
           pills.push({ type: 'scans', label: d.onlyScans });
@@ -2064,7 +2067,7 @@
         if (scan.imageUrl) {
           els.modalBody.innerHTML = `
             <div class="scan-stage" id="scanStage">
-              <img src="${escapeHtml(scan.imageUrl)}" alt="${escapeHtml(scan.name || scan.label)}" class="scan-viewer-img" id="scanViewerImg" />
+              <img src="${escapeHtml(scan.imageUrl)}" alt="${escapeHtml(scan.name || scan.label)}" class="scan-viewer-img" id="scanViewerImg" draggable="false" />
             </div>
             <iframe src="${escapeHtml(scan.previewUrl)}" class="scan-viewer-iframe" id="scanFallbackIframe" title="Podgląd skanu"></iframe>
           `;
@@ -2128,6 +2131,7 @@
 
           stage.addEventListener('mousedown', (ev) => {
             if (currentZoom <= 1) return;
+            ev.preventDefault();
             isDragging = true;
             startX = ev.pageX - stage.offsetLeft;
             startY = ev.pageY - stage.offsetTop;
