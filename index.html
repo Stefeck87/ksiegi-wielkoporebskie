@@ -126,14 +126,29 @@
       margin-top: 16px;
       background: var(--surface-alt);
       border-radius: 10px;
-      padding: 14px 16px;
       border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .guide-banner {
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .guide-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px 18px;
+      padding: 14px 16px;
       font-size: 0.9rem;
       align-items: start;
     }
@@ -320,12 +335,29 @@
 
     .dual-slider-wrap input[type="range"] {
       position: absolute;
+      left: 0;
       width: 100%;
+      height: 26px;
       pointer-events: none;
       -webkit-appearance: none;
       appearance: none;
       background: transparent;
       margin: 0;
+      z-index: 2;
+    }
+
+    .dual-slider-wrap input[type="range"].is-top {
+      z-index: 4;
+    }
+
+    .dual-slider-wrap input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      background: transparent;
+    }
+
+    .dual-slider-wrap input[type="range"]::-moz-range-track {
+      height: 5px;
+      background: transparent;
     }
 
     .dual-slider-wrap input[type="range"]::-webkit-slider-thumb {
@@ -334,6 +366,7 @@
       appearance: none;
       width: 18px;
       height: 18px;
+      margin-top: -6.5px;
       border-radius: 50%;
       background: var(--accent);
       border: 2px solid #fff;
@@ -637,6 +670,12 @@
       transition: all 0.15s ease;
     }
 
+    .action-btn.icon-only {
+      padding: 5px 9px;
+      font-size: 0.92rem;
+      line-height: 1.2;
+    }
+
     .action-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
@@ -659,6 +698,22 @@
       font-size: 0.98rem;
       color: var(--ink);
       margin-bottom: 6px;
+      line-height: 1.65;
+    }
+
+    .person-link {
+      cursor: pointer;
+      border-bottom: 1px dashed var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 3px;
+      margin: 0 -2px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .person-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     .entry-content {
@@ -734,6 +789,42 @@
       padding: 36px 20px;
       text-align: center;
       color: var(--ink-muted);
+    }
+
+    .progress-wrap {
+      max-width: 420px;
+      margin: 14px auto 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease-out;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+    }
+
+    .progress-percent {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
     }
 
     .spinner {
@@ -826,6 +917,7 @@
 
     .scan-viewer-img.zoomed {
       max-width: none;
+      margin: 0;
       cursor: grab;
     }
 
@@ -835,11 +927,9 @@
 
     .scan-stage {
       width: 100%;
-      min-height: 55vh;
+      height: 66vh;
       overflow: auto;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      display: block;
       background: #efede8;
       border-radius: 8px;
       padding: 8px;
@@ -940,6 +1030,10 @@
 
       <!-- Przewodnik po zapisach -->
       <div class="guide-box">
+        <div class="guide-banner">
+          <span aria-hidden="true">ℹ</span>
+          <span id="guideBannerTitle">Co warto wiedzieć?</span>
+        </div>
         <div class="guide-grid">
           <div class="guide-item">
             <strong class="guide-heading" id="guide1Title">1. Jak czytać nazwiska i przydomki?</strong>
@@ -961,7 +1055,7 @@
     <section class="filters-panel" aria-label="Filtry wyszukiwania">
       <div class="filters-main-grid">
         <div class="field-group">
-          <label for="searchInput" id="searchLabel">Szukaj (imię, nazwisko, miejscowość itp.)</label>
+          <label for="searchInput" id="searchLabel">Szukaj</label>
           <div class="search-wrap">
             <input type="text" id="searchInput" class="input-control" placeholder="Np. imię, nazwisko, przydomek, miejscowość..." autocomplete="off" />
             <button type="button" id="clearSearchBtn" class="clear-input-btn" aria-label="Wyczyść frazę">×</button>
@@ -990,7 +1084,7 @@
           <span class="timeline-range-badge" id="yearRangeLabel">1750 – 1875</span>
         </div>
         <div class="histogram-bars" id="histogramBars" aria-hidden="true"></div>
-        <div class="dual-slider-wrap">
+        <div class="dual-slider-wrap" id="dualSliderWrap">
           <div class="slider-track"></div>
           <div class="slider-track-active" id="sliderTrackActive"></div>
           <input type="range" id="yearMinSlider" min="1750" max="1875" value="1750" aria-label="Rok początkowy" />
@@ -1026,7 +1120,6 @@
     <div class="results-toolbar">
       <div class="results-summary" id="resultsSummary">Wczytywanie indeksu…</div>
       <div class="toolbar-controls">
-        <label for="sortSelect" class="sr-only" style="display:none;">Sortowanie</label>
         <select id="sortSelect" class="select-compact" aria-label="Sortowanie wyników">
           <option value="default" id="sortDefaultOpt">Kolejność z ksiąg</option>
           <option value="year-asc" id="sortYearAscOpt">Data: od najstarszych</option>
@@ -1047,6 +1140,15 @@
       <div class="state-box">
         <div class="spinner"></div>
         <div id="loadingText">Pobieranie danych z indeksu ksiąg gruntowych…</div>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="loadingProgressFill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="loadingStageText">Inicjalizacja połączenia…</span>
+            <span class="progress-percent" id="loadingPercentText">0%</span>
+          </div>
+        </div>
       </div>
     </main>
 
@@ -1063,7 +1165,7 @@
     </footer>
   </div>
 
-  <!-- Okno podglądu skanu / transkrypcji -->
+  <!-- Okno podglądu skanów / transkrypcji -->
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -1084,7 +1186,7 @@
 
       // Adres wdrożenia Google Apps Script Web App
       const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynW5LsBKgNMaacilsc5-dUDtTrEu8A0rgL8wjGgVTtpIg-8bUUTdMFZ9I1tQmdnc6YPw/exec';
-      const STORAGE_KEY = 'ksiegi_wielkoporebskie_v4';
+      const STORAGE_KEY = 'ksiegi_wielkoporebskie_v5';
       const STORAGE_TTL_MS = 1000 * 60 * 30; // 30 minut
 
       const $ = (id) => document.getElementById(id);
@@ -1093,15 +1195,15 @@
         pl: {
           heroTitle: 'Księgi gruntowe Państwa Wielkoporębskiego',
           heroSubtitle: 'Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w ANK, uzupełniony o zrekonstruowane partie zapisów).',
+          guideBannerTitle: 'Co warto wiedzieć?',
           guide1Title: '1. Jak czytać nazwiska i przydomki?',
           guide1Text: 'W opisie osób <em>kursywa</em> oznacza nazwisko kobiety po mężu. Zamiast nazwiska często występują przydomki, niekiedy pochodzące od nazwy roli lub zarębku.',
           guide2Title: '2. Podziały gruntów (role i czwarcizny)',
           guide2Text: 'Dawne gospodarstwa chłopskie (<strong>role</strong>) dzielono dziedzicznie na mniejsze części — najczęściej na <strong>czwarcizny</strong> (ćwierci roli) i ich dalsze ułamki.',
           guide3Title: '3. Dawne waluty w rozliczeniach',
           guide3Text: 'W zapisach występują <strong>złote górskie</strong> i <strong>złote reńskie</strong> oraz skróty <strong class="nowrap-term">W. W.</strong> (Waluta Wiedeńska) i <strong class="nowrap-term">Mon. Konw.</strong> (Moneta Konwencyjna; <span class="nowrap-term">1 Mon. Konw. = 2,5 W. W.</span>).',
-          examplesLabel: 'Przykłady na start:',
           searchLabel: 'Szukaj',
-          searchPlaceholder: 'Wpisz frazę, np. Kowalczyk, rola, zapis...',
+          searchPlaceholder: 'Np. imię, nazwisko, przydomek, miejscowość...',
           placeLabel: 'Miejscowość',
           allPlaces: 'Wszystkie miejscowości',
           bookLabel: 'Księga',
@@ -1122,21 +1224,34 @@
           noResults: 'Brak wpisów spełniających wybrane kryteria filtrowania.',
           scanBtn: 'Skan',
           transcriptBtn: 'Transkrypcja',
-          copyRefBtn: 'Kopiuj sygnaturę',
-          copiedToast: 'Skopiowano odnośnik do wpisu.'
+          copyRefBtn: 'Kopiuj przypis',
+          copiedToast: 'Skopiowano przypis do schowka.',
+          loadingMain: 'Pobieranie danych z indeksu ksiąg gruntowych…',
+          stageConnect: 'Łączenie z repozytorium arkusza…',
+          stageFetch: 'Wczytywanie wpisów, miejscowości i powiązań z ksiąg…',
+          stageParse: 'Przetwarzanie i indeksowanie danych…',
+          stageReady: 'Gotowe!',
+          personPillPrefix: 'Osoba',
+          placePillPrefix: 'Miejscowość',
+          bookPillPrefix: 'Księga',
+          queryPillPrefix: 'Fraza',
+          relatedLabel: 'Powiązane wpisy:',
+          referencedByLabel: 'Wzmiankowany w:',
+          pageShort: 's.',
+          entryShort: 'nr'
         },
         en: {
           heroTitle: 'Land Registers of the Wielka Poręba Estate',
           heroSubtitle: 'Index of entries from the land and engrossment registers of the Wielka Poręba Estate (originals preserved at the National Archives in Kraków, supplemented with reconstructed sections).',
+          guideBannerTitle: 'Good to know',
           guide1Title: '1. How to read surnames and bynames?',
           guide1Text: 'In person descriptions, <em>italics</em> mark a woman’s married surname. Bynames (often derived from the name of a farmstead / <em>rola</em> or clearing) frequently appear instead of surnames.',
           guide2Title: '2. Land divisions (role & czwarcizny)',
           guide2Text: 'Hereditary peasant farmsteads (<strong>role</strong>) were subdivided among heirs — most commonly into quarters called <strong>czwarcizny</strong> and smaller fractions.',
           guide3Title: '3. Historical currencies in settlements',
           guide3Text: 'Amounts are given in <strong>Polish/mountain florins</strong> (<em>złote górskie</em>) and <strong>Rhenish florins</strong> (<em>złote reńskie</em>), with <strong class="nowrap-term">W. W.</strong> (Viennese Currency) and <strong class="nowrap-term">Mon. Konw.</strong> (Convention Coin; <span class="nowrap-term">1 Mon. Konw. = 2.5 W. W.</span>).',
-          examplesLabel: 'Quick examples:',
           searchLabel: 'Search',
-          searchPlaceholder: 'Enter a term, e.g. Kowalczyk, rola, testament...',
+          searchPlaceholder: 'E.g. first name, surname, byname, locality...',
           placeLabel: 'Locality',
           allPlaces: 'All localities',
           bookLabel: 'Register book',
@@ -1157,8 +1272,21 @@
           noResults: 'No entries match the selected filter criteria.',
           scanBtn: 'Scan',
           transcriptBtn: 'Transcript',
-          copyRefBtn: 'Copy citation',
-          copiedToast: 'Citation copied to clipboard.'
+          copyRefBtn: 'Copy footnote',
+          copiedToast: 'Footnote copied to clipboard.',
+          loadingMain: 'Fetching data from the land registers index…',
+          stageConnect: 'Connecting to Google Sheets repository…',
+          stageFetch: 'Loading entries, localities, and cross-references…',
+          stageParse: 'Indexing and preparing filters…',
+          stageReady: 'Ready!',
+          personPillPrefix: 'Person',
+          placePillPrefix: 'Locality',
+          bookPillPrefix: 'Book',
+          queryPillPrefix: 'Query',
+          relatedLabel: 'Related entries:',
+          referencedByLabel: 'Referenced in:',
+          pageShort: 'p.',
+          entryShort: 'no.'
         }
       };
 
@@ -1166,27 +1294,24 @@
         lang: 'pl',
         allEntries: [],
         filteredEntries: [],
-        books: [],
         places: [],
+        books: [],
         globalMinYear: 1750,
         globalMaxYear: 1875,
-        activeMinBound: 1750,
-        activeMaxBound: 1875,
-        yearFrom: 1750,
-        yearTo: 1875,
-        search: '',
+        minBoundYear: 1750,
+        maxBoundYear: 1875,
+        yearMin: 1750,
+        yearMax: 1875,
+        query: '',
+        person: '',
         place: '',
         book: '',
         includeUndated: true,
         onlyScans: false,
         onlyTranscripts: false,
-        sortBy: 'default',
+        sort: 'default',
         page: 1,
-        perPage: 50,
-        modalMode: null,
-        modalScans: [],
-        modalScanIdx: 0,
-        scanZoom: 1
+        perPage: 50
       };
 
       const els = {
@@ -1194,6 +1319,7 @@
         clearSearchBtn: $('clearSearchBtn'),
         placeSelect: $('placeSelect'),
         bookSelect: $('bookSelect'),
+        dualSliderWrap: $('dualSliderWrap'),
         yearMinSlider: $('yearMinSlider'),
         yearMaxSlider: $('yearMaxSlider'),
         yearRangeLabel: $('yearRangeLabel'),
@@ -1204,6 +1330,7 @@
         onlyScansToggle: $('onlyScansToggle'),
         onlyTranscriptsToggle: $('onlyTranscriptsToggle'),
         resetFiltersBtn: $('resetFiltersBtn'),
+        refreshDataBtn: $('refreshDataBtn'),
         activeFiltersBar: $('activeFiltersBar'),
         resultsSummary: $('resultsSummary'),
         sortSelect: $('sortSelect'),
@@ -1221,752 +1348,151 @@
         toastMsg: $('toastMsg')
       };
 
-      function showToast(msg) {
-        els.toastMsg.textContent = msg;
-        els.toastMsg.classList.add('show');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
-          els.toastMsg.classList.remove('show');
-        }, 2400);
-      }
-
-      function normalizePl(str) {
-        return String(str || '')
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/ł/g, 'l');
-      }
-
       function escapeHtml(str) {
-        return String(str || '')
+        return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/'/g, '&#039;');
       }
 
-      function highlightText(rawText, query) {
-        const safe = escapeHtml(rawText);
-        const q = String(query || '').trim();
-        if (!q || q.length < 2) return safe;
-        const tokens = q.split(/\s+/).filter((t) => t.length >= 2).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-        if (tokens.length === 0) return safe;
-        const re = new RegExp(`(${tokens.join('|')})`, 'gi');
-        return safe.replace(re, '<mark class="hl">$1</mark>');
+      function normalizeStr(str) {
+        return String(str == null ? '' : str)
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/ł/g, 'l')
+          .trim();
       }
 
-      // Rozbija pole miejscowości na podstawie tablicy z czipów lub przecinków/średników (bez sztywnego słownika)
-      function getEntryPlaces(entry) {
-        if (Array.isArray(entry.placesList) && entry.placesList.length > 0) {
-          return entry.placesList.map((p) => String(p || '').trim()).filter(Boolean);
-        }
-        return String(entry.place || '')
-          .split(/[,;]+/)
-          .map((p) => p.trim())
-          .filter(Boolean);
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toastMsg.textContent = msg;
+        els.toastMsg.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastMsg.classList.remove('show');
+        }, 2600);
       }
 
-      function computeBookYearRange(bookName) {
-        const subset = bookName
-          ? state.allEntries.filter((e) => e.sheetName === bookName)
-          : state.allEntries;
+      function applyLanguage(lang) {
+        state.lang = I18N[lang] ? lang : 'pl';
+        const d = I18N[state.lang];
+        document.documentElement.lang = state.lang;
 
-        let minY = null;
-        let maxY = null;
-        subset.forEach((e) => {
-          if (e.hasDate && typeof e.year === 'number' && !e.isAnomalousDate && e.year <= state.globalMaxYear) {
-            if (minY === null || e.year < minY) minY = e.year;
-            if (maxY === null || e.year > maxY) maxY = e.year;
-          }
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === state.lang);
         });
 
-        if (minY === null || maxY === null) {
-          return { min: state.globalMinYear, max: state.globalMaxYear };
-        }
-        return { min: minY, max: maxY };
-      }
-
-      function syncTimelineBoundsForBook(bookName) {
-        const span = computeBookYearRange(bookName);
-        state.activeMinBound = span.min;
-        state.activeMaxBound = span.max;
-        state.yearFrom = span.min;
-        state.yearTo = span.max;
-
-        els.yearMinSlider.min = String(span.min);
-        els.yearMinSlider.max = String(span.max);
-        els.yearMinSlider.value = String(span.min);
-
-        els.yearMaxSlider.min = String(span.min);
-        els.yearMaxSlider.max = String(span.max);
-        els.yearMaxSlider.value = String(span.max);
-
-        renderHistogram();
-        renderYearAxis();
-        updateSliderUI();
-      }
-
-      function applyInterfaceLanguage() {
-        const t = I18N[state.lang] || I18N.pl;
-        $('heroTitle').textContent = t.heroTitle;
-        $('heroSubtitle').textContent = t.heroSubtitle;
-        $('guide1Title').textContent = t.guide1Title;
-        $('guide1Text').innerHTML = t.guide1Text;
-        $('guide2Title').textContent = t.guide2Title;
-        $('guide2Text').innerHTML = t.guide2Text;
-        $('guide3Title').textContent = t.guide3Title;
-        $('guide3Text').innerHTML = t.guide3Text;
-        $('searchLabel').textContent = t.searchLabel;
-        els.searchInput.placeholder = t.searchPlaceholder;
-        $('placeLabel').textContent = t.placeLabel;
-        $('bookLabel').textContent = t.bookLabel;
-        $('timelineTitle').textContent = t.timelineTitle;
-        $('includeUndatedLabel').textContent = t.includeUndated;
-        $('onlyScansLabel').textContent = t.onlyScans;
-        $('onlyTranscriptsLabel').textContent = t.onlyTranscripts;
-        $('resetFiltersLabel').textContent = t.resetFilters;
-        $('refreshBtnLabel').textContent = t.refreshBtn;
-        $('sortDefaultOpt').textContent = t.sortDefault;
-        $('sortYearAscOpt').textContent = t.sortYearAsc;
-        $('sortYearDescOpt').textContent = t.sortYearDesc;
-        $('sortBookPageOpt').textContent = t.sortBookPage;
-        $('prevPageLabel').textContent = t.prevPage;
-        $('nextPageLabel').textContent = t.nextPage;
-        $('siteFooter').textContent = t.footerText;
+        $('heroTitle').textContent = d.heroTitle;
+        $('heroSubtitle').textContent = d.heroSubtitle;
+        $('guideBannerTitle').textContent = d.guideBannerTitle;
+        $('guide1Title').textContent = d.guide1Title;
+        $('guide1Text').innerHTML = d.guide1Text;
+        $('guide2Title').textContent = d.guide2Title;
+        $('guide2Text').innerHTML = d.guide2Text;
+        $('guide3Title').textContent = d.guide3Title;
+        $('guide3Text').innerHTML = d.guide3Text;
+        $('searchLabel').textContent = d.searchLabel;
+        els.searchInput.placeholder = d.searchPlaceholder;
+        $('placeLabel').textContent = d.placeLabel;
+        $('bookLabel').textContent = d.bookLabel;
+        $('timelineTitle').textContent = d.timelineTitle;
+        $('includeUndatedLabel').textContent = d.includeUndated;
+        $('onlyScansLabel').textContent = d.onlyScans;
+        $('onlyTranscriptsLabel').textContent = d.onlyTranscripts;
+        $('resetFiltersLabel').textContent = d.resetFilters;
+        $('refreshBtnLabel').textContent = d.refreshBtn;
+        $('sortDefaultOpt').textContent = d.sortDefault;
+        $('sortYearAscOpt').textContent = d.sortYearAsc;
+        $('sortYearDescOpt').textContent = d.sortYearDesc;
+        $('sortBookPageOpt').textContent = d.sortBookPage;
+        $('prevPageLabel').textContent = d.prevPage;
+        $('nextPageLabel').textContent = d.nextPage;
+        $('siteFooter').textContent = d.footerText;
 
         if (els.placeSelect.options.length > 0) {
-          els.placeSelect.options[0].textContent = t.allPlaces;
+          els.placeSelect.options[0].textContent = d.allPlaces;
         }
         if (els.bookSelect.options.length > 0) {
-          els.bookSelect.options[0].textContent = t.allBooks;
+          els.bookSelect.options[0].textContent = d.allBooks;
+        }
+
+        if (state.allEntries.length > 0) {
+          renderActiveFilters();
+          renderResults();
         }
       }
 
-      function applyDataset(data) {
-        state.allEntries = Array.isArray(data.entries) ? data.entries : [];
-        state.books = Array.isArray(data.books) ? data.books : [];
+      // Sterowanie paskiem postępu podczas ładowania indeksu
+      let progressTimer = null;
+      let currentProgress = 0;
 
-        const minY = (data.yearRange && typeof data.yearRange.min === 'number') ? data.yearRange.min : 1750;
-        const maxY = (data.yearRange && typeof data.yearRange.max === 'number') ? data.yearRange.max : 1875;
-        state.globalMinYear = minY;
-        state.globalMaxYear = maxY;
-
-        // Zbieranie unikalnych miejscowości z czipów/wpisów
-        const placeSet = new Set();
-        if (Array.isArray(data.places) && data.places.length > 0) {
-          data.places.forEach((p) => {
-            String(p || '').split(/[,;]+/).forEach((part) => {
-              const clean = part.trim();
-              if (clean) placeSet.add(clean);
-            });
-          });
-        } else {
-          state.allEntries.forEach((e) => {
-            getEntryPlaces(e).forEach((p) => placeSet.add(p));
-          });
-        }
-        state.places = Array.from(placeSet).sort((a, b) => a.localeCompare(b, 'pl'));
-
-        populateSelects();
-        syncTimelineBoundsForBook('');
-        applyFiltersAndRender();
+      function updateLoadingProgress(percent, stageText) {
+        currentProgress = Math.max(0, Math.min(100, Math.round(percent)));
+        const fill = $('loadingProgressFill');
+        const pctEl = $('loadingPercentText');
+        const stageEl = $('loadingStageText');
+        if (fill) fill.style.width = `${currentProgress}%`;
+        if (pctEl) pctEl.textContent = `${currentProgress}%`;
+        if (stageEl && stageText) stageEl.textContent = stageText;
       }
 
-      function populateSelects() {
-        const t = I18N[state.lang] || I18N.pl;
-
-        els.placeSelect.innerHTML = `<option value="">${escapeHtml(t.allPlaces)}</option>`;
-        state.places.forEach((place) => {
-          const opt = document.createElement('option');
-          opt.value = place;
-          opt.textContent = place;
-          els.placeSelect.appendChild(opt);
-        });
-
-        els.bookSelect.innerHTML = `<option value="">${escapeHtml(t.allBooks)}</option>`;
-        state.books.forEach((b) => {
-          const opt = document.createElement('option');
-          opt.value = b.sheetName;
-          opt.textContent = `${b.sheetName} (${b.count})`;
-          els.bookSelect.appendChild(opt);
-        });
-      }
-
-      function renderHistogram() {
-        const minB = state.activeMinBound;
-        const maxB = state.activeMaxBound;
-        const span = Math.max(1, maxB - minB + 1);
-        const bucketCount = Math.min(span, 60);
-        const bucketSize = span / bucketCount;
-        const counts = new Array(bucketCount).fill(0);
-
-        const source = state.book
-          ? state.allEntries.filter((e) => e.sheetName === state.book)
-          : state.allEntries;
-
-        source.forEach((e) => {
-          if (e.hasDate && typeof e.year === 'number' && !e.isAnomalousDate && e.year >= minB && e.year <= maxB) {
-            const idx = Math.min(bucketCount - 1, Math.floor((e.year - minB) / bucketSize));
-            counts[idx]++;
-          }
-        });
-
-        const maxCount = Math.max(1, ...counts);
-        els.histogramBars.innerHTML = '';
-
-        for (let i = 0; i < bucketCount; i++) {
-          const bStart = minB + i * bucketSize;
-          const bEnd = minB + (i + 1) * bucketSize;
-          const bar = document.createElement('div');
-          bar.className = 'hist-bar';
-          if (bEnd >= state.yearFrom && bStart <= state.yearTo) {
-            bar.classList.add('in-range');
-          }
-          const pct = counts[i] === 0 ? 8 : Math.max(16, Math.round((counts[i] / maxCount) * 100));
-          bar.style.height = `${pct}%`;
-          if (bucketCount === 1) {
-            bar.style.maxWidth = '42px';
-            bar.style.margin = '0 auto';
-          }
-          els.histogramBars.appendChild(bar);
-        }
-      }
-
-      function renderYearAxis() {
-        const minB = state.activeMinBound;
-        const maxB = state.activeMaxBound;
-        const span = maxB - minB;
-        els.yearAxis.innerHTML = '';
-
-        if (span <= 0) {
-          const tick = document.createElement('span');
-          tick.className = 'year-tick';
-          tick.style.left = '50%';
-          tick.textContent = String(minB);
-          els.yearAxis.appendChild(tick);
-          return;
-        }
-
-        // Proporcjonalny krok lat zależny od szerokości przedziału
-        let step = 25;
-        if (span <= 8) step = 1;
-        else if (span <= 16) step = 2;
-        else if (span <= 35) step = 5;
-        else if (span <= 70) step = 10;
-        else if (span <= 140) step = 20;
-
-        const ticks = [minB];
-        const firstStep = Math.ceil((minB + 1) / step) * step;
-        for (let y = firstStep; y < maxB; y += step) {
-          if ((y - minB) / span > 0.08 && (maxB - y) / span > 0.08) {
-            ticks.push(y);
-          }
-        }
-        ticks.push(maxB);
-
-        ticks.forEach((y, idx) => {
-          const pct = ((y - minB) / span) * 100;
-          const el = document.createElement('span');
-          el.className = 'year-tick';
-          if (idx === 0) el.classList.add('edge-left');
-          if (idx === ticks.length - 1) el.classList.add('edge-right');
-          el.style.left = `${pct}%`;
-          el.textContent = String(y);
-          els.yearAxis.appendChild(el);
-        });
-      }
-
-      function updateSliderUI() {
-        const minB = state.activeMinBound;
-        const maxB = state.activeMaxBound;
-        const span = Math.max(1, maxB - minB);
-
-        els.yearRangeLabel.textContent = state.yearFrom === state.yearTo
-          ? `${state.yearFrom}`
-          : `${state.yearFrom} – ${state.yearTo}`;
-
-        const leftPct = minB === maxB ? 0 : ((state.yearFrom - minB) / span) * 100;
-        const rightPct = minB === maxB ? 100 : ((state.yearTo - minB) / span) * 100;
-
-        els.sliderTrackActive.style.left = `${leftPct}%`;
-        els.sliderTrackActive.style.width = `${Math.max(0, rightPct - leftPct)}%`;
-
-        // Aktualizacja kolorów słupków histogramu
-        const bars = els.histogramBars.children;
-        const bucketCount = bars.length;
-        if (bucketCount > 0) {
-          const totalYears = Math.max(1, maxB - minB + 1);
-          const bucketSize = totalYears / bucketCount;
-          for (let i = 0; i < bucketCount; i++) {
-            const bStart = minB + i * bucketSize;
-            const bEnd = minB + (i + 1) * bucketSize;
-            bars[i].classList.toggle('in-range', bEnd >= state.yearFrom && bStart <= state.yearTo);
-          }
-        }
-      }
-
-      function renderActiveFiltersBar() {
-        const bar = els.activeFiltersBar;
-        const pills = [];
-
-        if (state.search.trim()) {
-          pills.push({
-            key: 'search',
-            label: `Fraza: „${state.search.trim()}”`
-          });
-        }
-        if (state.place) {
-          pills.push({
-            key: 'place',
-            label: `Miejscowość: ${state.place}`
-          });
-        }
-        if (state.book) {
-          pills.push({
-            key: 'book',
-            label: `Księga: ${state.book}`
-          });
-        }
-        if (state.yearFrom > state.activeMinBound || state.yearTo < state.activeMaxBound) {
-          pills.push({
-            key: 'years',
-            label: `Lata: ${state.yearFrom}–${state.yearTo}`
-          });
-        }
-        if (!state.includeUndated) {
-          pills.push({
-            key: 'undated',
-            label: 'Tylko z datą'
-          });
-        }
-        if (state.onlyScans) {
-          pills.push({
-            key: 'scans',
-            label: 'Tylko ze skanami'
-          });
-        }
-        if (state.onlyTranscripts) {
-          pills.push({
-            key: 'transcripts',
-            label: 'Tylko z transkrypcją'
-          });
-        }
-
-        if (pills.length === 0) {
-          bar.classList.remove('visible');
-          bar.innerHTML = '';
-          return;
-        }
-
-        bar.classList.add('visible');
-        bar.innerHTML = pills.map((p) => `
-          <span class="filter-pill">
-            <span>${escapeHtml(p.label)}</span>
-            <button type="button" data-remove-filter="${p.key}" aria-label="Usuń filtr">×</button>
-          </span>
-        `).join('');
-      }
-
-      function applyFiltersAndRender(resetPage = true) {
-        if (resetPage) state.page = 1;
-
-        const normQuery = normalizePl(state.search.trim());
-        const queryTokens = normQuery ? normQuery.split(/\s+/).filter(Boolean) : [];
-        const targetPlaceNorm = state.place ? normalizePl(state.place) : '';
-
-        const filtered = state.allEntries.filter((entry) => {
-          if (state.book && entry.sheetName !== state.book) {
-            return false;
-          }
-
-          if (targetPlaceNorm) {
-            const entryPlaces = getEntryPlaces(entry).map(normalizePl);
-            if (!entryPlaces.includes(targetPlaceNorm)) {
-              return false;
-            }
-          }
-
-          if (state.onlyScans && (!Array.isArray(entry.scans) || entry.scans.length === 0)) {
-            return false;
-          }
-
-          if (state.onlyTranscripts && (!Array.isArray(entry.transcripts) || entry.transcripts.length === 0)) {
-            return false;
-          }
-
-          const hasValidYear = entry.hasDate && typeof entry.year === 'number' && !entry.isAnomalousDate;
-          if (hasValidYear) {
-            if (entry.year < state.yearFrom || entry.year > state.yearTo) {
-              return false;
-            }
-          } else if (!state.includeUndated) {
-            return false;
-          }
-
-          if (queryTokens.length > 0) {
-            const haystack = normalizePl([
-              entry.nr,
-              entry.place,
-              entry.date,
-              entry.participants,
-              entry.contentText,
-              entry.notesText,
-              entry.sheetName,
-              entry.page
-            ].join(' '));
-
-            for (let i = 0; i < queryTokens.length; i++) {
-              if (!haystack.includes(queryTokens[i])) {
-                return false;
-              }
-            }
-          }
-
-          return true;
-        });
-
-        // Sortowanie
-        const sorted = filtered.slice();
-        if (state.sortBy === 'year-asc') {
-          sorted.sort((a, b) => {
-            const ay = a.hasDate && typeof a.year === 'number' ? a.year : 999999;
-            const by = b.hasDate && typeof b.year === 'number' ? b.year : 999999;
-            return ay - by;
-          });
-        } else if (state.sortBy === 'year-desc') {
-          sorted.sort((a, b) => {
-            const ay = a.hasDate && typeof a.year === 'number' ? a.year : -999999;
-            const by = b.hasDate && typeof b.year === 'number' ? b.year : -999999;
-            return by - ay;
-          });
-        } else if (state.sortBy === 'book-page') {
-          sorted.sort((a, b) => {
-            const cmp = String(a.sheetName || '').localeCompare(String(b.sheetName || ''), 'pl');
-            if (cmp !== 0) return cmp;
-            const ap = parseInt(String(a.page || '').replace(/\D+/g, ''), 10) || 0;
-            const bp = parseInt(String(b.page || '').replace(/\D+/g, ''), 10) || 0;
-            return ap - bp;
-          });
-        }
-
-        state.filteredEntries = sorted;
-        renderActiveFiltersBar();
-        renderResultsPage();
-      }
-
-      function renderParticipantsHtml(entry, query) {
-        if (Array.isArray(entry.participantsRuns) && entry.participantsRuns.length > 0) {
-          return entry.participantsRuns.map((run) => {
-            const txt = highlightText(run.text, query);
-            return run.italic ? `<em>${txt}</em>` : txt;
-          }).join('');
-        }
-        return highlightText(entry.participants, query);
-      }
-
-      function renderResultsPage() {
-        const t = I18N[state.lang] || I18N.pl;
-        const total = state.filteredEntries.length;
-        const withTranscriptsCount = state.filteredEntries.filter((e) => Array.isArray(e.transcripts) && e.transcripts.length > 0).length;
-
-        if (state.lang === 'en') {
-          els.resultsSummary.innerHTML = `Found <strong>${total}</strong> entries (including <strong>${withTranscriptsCount}</strong> with transcripts)`;
-        } else {
-          els.resultsSummary.innerHTML = `Znaleziono <strong>${total}</strong> wpisów (w tym <strong>${withTranscriptsCount}</strong> z transkrypcją)`;
-        }
-
-        if (total === 0) {
-          els.resultsContainer.innerHTML = `<div class="state-box">${escapeHtml(t.noResults)}</div>`;
-          els.paginationBar.style.display = 'none';
-          return;
-        }
-
-        const totalPages = Math.max(1, Math.ceil(total / state.perPage));
-        if (state.page > totalPages) state.page = totalPages;
-        const startIdx = (state.page - 1) * state.perPage;
-        const pageItems = state.filteredEntries.slice(startIdx, startIdx + state.perPage);
-        const query = state.search.trim();
-
-        els.resultsContainer.innerHTML = `<div class="entries-list">${pageItems.map((entry) => {
-          const places = getEntryPlaces(entry);
-          const placesHtml = places.map((p) =>
-            `<span class="badge badge-place" data-filter-place="${escapeHtml(p)}" title="Filtruj według miejscowości">${escapeHtml(p)}</span>`
-          ).join('');
-
-          const scans = Array.isArray(entry.scans) ? entry.scans : [];
-          const transcripts = Array.isArray(entry.transcripts) ? entry.transcripts : [];
-
-          const scanBtnsHtml = scans.length > 0
-            ? `<button type="button" class="action-btn" data-open-scans="${escapeHtml(entry.id)}">📄 ${escapeHtml(t.scanBtn)}${scans.length > 1 ? ` (${scans.length})` : ''}</button>`
-            : '';
-
-          const transcriptBtnsHtml = transcripts.map((tr, idx) =>
-            `<button type="button" class="action-btn transcript-btn" data-open-transcript="${escapeHtml(entry.id)}" data-tr-idx="${idx}">📜 ${escapeHtml(t.transcriptBtn)}</button>`
-          ).join('');
-
-          const relatedHtml = (Array.isArray(entry.relatedEntries) && entry.relatedEntries.length > 0)
-            ? `<div class="entry-relations"><span>Powiązane wpisy:</span>${entry.relatedEntries.map((r) =>
-                `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(r.id)}">${escapeHtml(r.sheetName)}${r.nr ? ` #${escapeHtml(r.nr)}` : ''}</button>`
-              ).join('')}</div>`
-            : '';
-
-          const refByHtml = (Array.isArray(entry.referencedByEntries) && entry.referencedByEntries.length > 0)
-            ? `<div class="entry-relations"><span>Wzmiankowany w:</span>${entry.referencedByEntries.map((r) =>
-                `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(r.id)}">${escapeHtml(r.sheetName)}${r.nr ? ` #${escapeHtml(r.nr)}` : ''}</button>`
-              ).join('')}</div>`
-            : '';
-
-          return `
-            <article class="entry-card" id="entry-${escapeHtml(entry.id)}">
-              <div class="entry-header">
-                <div class="entry-meta-left">
-                  <span class="badge badge-book" data-filter-book="${escapeHtml(entry.sheetName)}" title="Zawęź do tej księgi">${escapeHtml(entry.sheetName)}</span>
-                  ${entry.nr ? `<span class="badge">#${escapeHtml(entry.nr)}</span>` : ''}
-                  ${placesHtml}
-                  ${entry.date ? `<span class="badge badge-date">${escapeHtml(entry.date)}</span>` : ''}
-                  ${entry.page ? `<span class="badge">s. ${escapeHtml(entry.page)}</span>` : ''}
-                  ${entry.isReconstructedBook ? `<span class="badge badge-recon" title="${escapeHtml(entry.reconstructionNote || '')}">Rekonstrukcja</span>` : ''}
-                </div>
-                <div class="entry-actions">
-                  ${transcriptBtnsHtml}
-                  ${scanBtnsHtml}
-                  <button type="button" class="action-btn" data-copy-entry="${escapeHtml(entry.id)}" title="${escapeHtml(t.copyRefBtn)}">⎘</button>
-                </div>
+      function renderLoadingState() {
+        const dict = I18N[state.lang] || I18N.pl;
+        els.resultsContainer.innerHTML = `
+          <div class="state-box">
+            <div class="spinner"></div>
+            <div id="loadingText">${escapeHtml(dict.loadingMain)}</div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="loadingProgressFill" style="width: 6%;"></div>
               </div>
-              ${entry.participants ? `<div class="entry-participants">${renderParticipantsHtml(entry, query)}</div>` : ''}
-              ${entry.contentText ? `<div class="entry-content">${highlightText(entry.contentText, query)}</div>` : ''}
-              ${entry.notesText ? `<div class="entry-notes">${highlightText(entry.notesText, query)}</div>` : ''}
-              ${relatedHtml}
-              ${refByHtml}
-            </article>
-          `;
-        }).join('')}</div>`;
-
-        if (totalPages > 1) {
-          els.paginationBar.style.display = 'flex';
-          els.pageInfoText.textContent = state.lang === 'en'
-            ? `Page ${state.page} of ${totalPages}`
-            : `Strona ${state.page} z ${totalPages}`;
-          els.prevPageBtn.disabled = state.page <= 1;
-          els.nextPageBtn.disabled = state.page >= totalPages;
-        } else {
-          els.paginationBar.style.display = 'none';
-        }
-      }
-
-      // Modal skanów i transkrypcji
-      function openScansModal(entry, startIdx = 0) {
-        const scans = Array.isArray(entry.scans) ? entry.scans : [];
-        if (scans.length === 0) return;
-
-        state.modalMode = 'scans';
-        state.modalScans = scans;
-        state.modalScanIdx = Math.max(0, Math.min(startIdx, scans.length - 1));
-        state.scanZoom = 1;
-        renderScanSlide(entry);
-        els.previewModal.classList.add('open');
-      }
-
-      function applyScanZoom() {
-        const img = $('scanViewerImg');
-        const label = $('scanZoomLabel');
-        if (label) {
-          label.textContent = `${Math.round(state.scanZoom * 100)}%`;
-        }
-        if (!img) return;
-        if (state.scanZoom > 1) {
-          img.classList.add('zoomed');
-          img.style.width = `${Math.round(state.scanZoom * 100)}%`;
-        } else {
-          img.classList.remove('zoomed');
-          img.style.width = '';
-        }
-      }
-
-      function renderScanSlide(entry) {
-        const scans = state.modalScans;
-        const idx = state.modalScanIdx;
-        const scan = scans[idx];
-        state.scanZoom = 1;
-        els.modalTitle.textContent = `${entry ? entry.sheetName + ' — ' : ''}${scan.name || scan.label} (${idx + 1}/${scans.length})`;
-
-        if (scan.imageUrl) {
-          els.modalBody.innerHTML = `
-            <div class="scan-stage" id="scanStage">
-              <img
-                id="scanViewerImg"
-                src="${escapeHtml(scan.imageUrl)}"
-                alt="${escapeHtml(scan.name || scan.label)}"
-                class="scan-viewer-img"
-                loading="lazy"
-                draggable="false"
-                onerror="this.style.display='none'; var s=document.getElementById('scanStage'); if(s){s.style.display='none';} var f=document.getElementById('scanFallbackFrame'); if(f){f.style.display='block';}"
-              />
+              <div class="progress-meta">
+                <span id="loadingStageText">${escapeHtml(dict.stageConnect)}</span>
+                <span class="progress-percent" id="loadingPercentText">6%</span>
+              </div>
             </div>
-            ${scan.previewUrl ? `<iframe id="scanFallbackFrame" src="${escapeHtml(scan.previewUrl)}" class="scan-viewer-iframe" title="Podgląd skanu"></iframe>` : ''}
-          `;
-        } else if (scan.previewUrl) {
-          els.modalBody.innerHTML = `<iframe src="${escapeHtml(scan.previewUrl)}" class="scan-viewer-iframe" style="display:block;" title="Podgląd skanu"></iframe>`;
-        } else {
-          els.modalBody.innerHTML = `<div class="state-box">Sygnatura pliku: <strong>${escapeHtml(scan.name)}</strong></div>`;
-        }
-
-        els.modalFooter.style.display = 'flex';
-        els.modalFooter.innerHTML = `
-          <div>
-            ${scans.length > 1 ? `
-              <button type="button" class="btn" id="modalPrevScanBtn" ${idx === 0 ? 'disabled' : ''}>← Poprzedni skan</button>
-              <button type="button" class="btn" id="modalNextScanBtn" ${idx >= scans.length - 1 ? 'disabled' : ''}>Następny skan →</button>
-            ` : ''}
           </div>
-          ${scan.imageUrl ? `
-            <div class="zoom-controls">
-              <button type="button" class="btn" id="zoomOutBtn" title="Pomniejsz (−)">−</button>
-              <span class="zoom-badge" id="scanZoomLabel">100%</span>
-              <button type="button" class="btn" id="zoomInBtn" title="Powiększ (+)">+</button>
-              <button type="button" class="btn" id="zoomResetBtn" title="Dopasuj do okna (0)">100%</button>
-            </div>
-          ` : ''}
         `;
-
-        const prevB = $('modalPrevScanBtn');
-        const nextB = $('modalNextScanBtn');
-        if (prevB) {
-          prevB.addEventListener('click', () => {
-            if (state.modalScanIdx > 0) {
-              state.modalScanIdx--;
-              renderScanSlide(entry);
-            }
-          });
-        }
-        if (nextB) {
-          nextB.addEventListener('click', () => {
-            if (state.modalScanIdx < state.modalScans.length - 1) {
-              state.modalScanIdx++;
-              renderScanSlide(entry);
-            }
-          });
-        }
-
-        const zoomInBtn = $('zoomInBtn');
-        const zoomOutBtn = $('zoomOutBtn');
-        const zoomResetBtn = $('zoomResetBtn');
-        const img = $('scanViewerImg');
-        const stage = $('scanStage');
-
-        if (zoomInBtn) {
-          zoomInBtn.addEventListener('click', () => {
-            state.scanZoom = Math.min(4, +(state.scanZoom + 0.35).toFixed(2));
-            applyScanZoom();
-          });
-        }
-        if (zoomOutBtn) {
-          zoomOutBtn.addEventListener('click', () => {
-            state.scanZoom = Math.max(1, +(state.scanZoom - 0.35).toFixed(2));
-            applyScanZoom();
-          });
-        }
-        if (zoomResetBtn) {
-          zoomResetBtn.addEventListener('click', () => {
-            state.scanZoom = 1;
-            applyScanZoom();
-          });
-        }
-
-        if (img && stage) {
-          let isDragging = false;
-          let moved = false;
-          let startX = 0;
-          let startY = 0;
-          let scrollLeft = 0;
-          let scrollTop = 0;
-
-          img.addEventListener('mousedown', (ev) => {
-            if (state.scanZoom <= 1) return;
-            isDragging = true;
-            moved = false;
-            startX = ev.pageX - stage.offsetLeft;
-            startY = ev.pageY - stage.offsetTop;
-            scrollLeft = stage.scrollLeft;
-            scrollTop = stage.scrollTop;
-          });
-
-          window.addEventListener('mousemove', (ev) => {
-            if (!isDragging) return;
-            ev.preventDefault();
-            moved = true;
-            const x = ev.pageX - stage.offsetLeft;
-            const y = ev.pageY - stage.offsetTop;
-            stage.scrollLeft = scrollLeft - (x - startX);
-            stage.scrollTop = scrollTop - (y - startY);
-          });
-
-          window.addEventListener('mouseup', () => {
-            isDragging = false;
-          });
-
-          img.addEventListener('click', () => {
-            if (moved) {
-              moved = false;
-              return;
-            }
-            state.scanZoom = state.scanZoom > 1 ? 1 : 2;
-            applyScanZoom();
-          });
-
-          stage.addEventListener('wheel', (ev) => {
-            if (!ev.ctrlKey && !ev.metaKey && state.scanZoom === 1 && ev.deltaY > 0) return;
-            ev.preventDefault();
-            const delta = ev.deltaY < 0 ? 0.25 : -0.25;
-            state.scanZoom = Math.min(4, Math.max(1, +(state.scanZoom + delta).toFixed(2)));
-            applyScanZoom();
-          }, { passive: false });
-        }
       }
 
-      async function openTranscriptModal(entry, trIdx = 0) {
-        const tr = entry.transcripts && entry.transcripts[trIdx];
-        if (!tr) return;
+      function startSimulatedProgress() {
+        stopSimulatedProgress();
+        const dict = I18N[state.lang] || I18N.pl;
+        updateLoadingProgress(8, dict.stageConnect);
 
-        state.modalMode = 'transcript';
-        state.modalScans = [];
-        els.modalTitle.textContent = tr.title || 'Transkrypcja aktu';
-        els.modalBody.innerHTML = `<div class="state-box"><div class="spinner"></div><div>Wczytywanie transkrypcji…</div></div>`;
-        els.modalFooter.style.display = 'none';
-        els.modalFooter.innerHTML = '';
-        els.previewModal.classList.add('open');
-
-        try {
-          const url = `${APPS_SCRIPT_URL}?action=transcript&docId=${encodeURIComponent(tr.docId || '')}&url=${encodeURIComponent(tr.url || '')}`;
-          const resp = await fetch(url);
-          const payload = await resp.json();
-          if (payload && payload.ok && Array.isArray(payload.paragraphs)) {
-            els.modalTitle.textContent = payload.title || tr.title || 'Transkrypcja aktu';
-            els.modalBody.innerHTML = `<div class="transcript-paper">${payload.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>`;
-          } else {
-            els.modalBody.innerHTML = `<div class="state-box">${escapeHtml((payload && payload.error) || 'Nie udało się pobrać treści transkrypcji.')}</div>`;
+        progressTimer = setInterval(() => {
+          if (currentProgress < 25) {
+            updateLoadingProgress(currentProgress + 4, dict.stageConnect);
+          } else if (currentProgress < 78) {
+            const step = Math.max(1, Math.round((80 - currentProgress) * 0.14));
+            updateLoadingProgress(currentProgress + step, dict.stageFetch);
           }
-        } catch (err) {
-          els.modalBody.innerHTML = `<div class="state-box">Błąd połączenia podczas pobierania transkrypcji.</div>`;
+        }, 280);
+      }
+
+      function stopSimulatedProgress() {
+        if (progressTimer) {
+          clearInterval(progressTimer);
+          progressTimer = null;
         }
       }
 
-      function closeModal() {
-        els.previewModal.classList.remove('open');
-        state.modalMode = null;
-        state.modalScans = [];
-      }
+      async function loadIndexData(forceRefresh = false) {
+        const dict = I18N[state.lang] || I18N.pl;
+        renderLoadingState();
 
-      async function loadData(forceRefresh = false) {
         if (!forceRefresh) {
           try {
-            const rawCache = localStorage.getItem(STORAGE_KEY);
-            if (rawCache) {
-              const parsed = JSON.parse(rawCache);
-              if (parsed && parsed.savedAt && (Date.now() - parsed.savedAt < STORAGE_TTL_MS) && parsed.data) {
-                applyDataset(parsed.data);
+            const rawCached = localStorage.getItem(STORAGE_KEY);
+            if (rawCached) {
+              const parsedCache = JSON.parse(rawCached);
+              if (parsedCache && parsedCache.savedAt && (Date.now() - parsedCache.savedAt < STORAGE_TTL_MS) && parsedCache.payload) {
+                updateLoadingProgress(85, dict.stageParse);
+                hydrateIndexData(parsedCache.payload);
+                updateLoadingProgress(100, dict.stageReady);
                 return;
               }
             }
@@ -1975,40 +1501,776 @@
           }
         }
 
-        els.resultsContainer.innerHTML = `<div class="state-box"><div class="spinner"></div><div>Pobieranie danych z indeksu ksiąg gruntowych…</div></div>`;
+        startSimulatedProgress();
 
         try {
-          const fetchUrl = forceRefresh ? `${APPS_SCRIPT_URL}?refresh=1` : APPS_SCRIPT_URL;
-          const resp = await fetch(fetchUrl);
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const data = await resp.json();
+          const url = forceRefresh ? `${APPS_SCRIPT_URL}?refresh=1` : APPS_SCRIPT_URL;
+          const response = await fetch(url, { method: 'GET' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          stopSimulatedProgress();
+          updateLoadingProgress(82, dict.stageParse);
+
+          const data = await response.json();
+          if (data && data.ok === false) {
+            throw new Error(data.error || 'Błąd skryptu Google Apps Script');
+          }
+
+          updateLoadingProgress(94, dict.stageParse);
 
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
               savedAt: Date.now(),
-              data: data
+              payload: data
             }));
           } catch (err) {
-            // Ignoruj przy przekroczeniu limitu miejsca
+            // Ignoruj przekroczenie limitu localStorage
           }
 
-          applyDataset(data);
+          hydrateIndexData(data);
+          updateLoadingProgress(100, dict.stageReady);
         } catch (err) {
-          els.resultsContainer.innerHTML = `<div class="state-box">Nie udało się pobrać danych z arkusza. Sprawdź połączenie lub adres wdrożenia Google Apps Script.</div>`;
+          stopSimulatedProgress();
+          const detail = err && err.message ? escapeHtml(err.message) : '';
+          els.resultsContainer.innerHTML = `
+            <div class="state-box">
+              <strong>Nie udało się pobrać danych z indeksu.</strong>
+              <p style="margin:8px 0 6px;">Sprawdź połączenie z internetem lub spróbuj odświeżyć dane.</p>
+              ${detail ? `<p style="margin:0 0 14px;font-size:0.82rem;color:#8a3b2b;">Szczegóły: ${detail}</p>` : ''}
+              <button type="button" class="btn btn-primary" onclick="location.reload()">Spróbuj ponownie</button>
+            </div>
+          `;
         }
       }
 
-      // Obsługa zdarzeń
-      els.searchInput.addEventListener('input', () => {
-        state.search = els.searchInput.value;
-        els.clearSearchBtn.classList.toggle('visible', state.search.length > 0);
+      function hydrateIndexData(data) {
+        const rawEntries = Array.isArray(data.entries) ? data.entries : [];
+
+        state.allEntries = rawEntries.map((entry, idx) => {
+          const peopleTokens = splitParticipantsTokens(entry.participants || '', entry.participantsRuns || []);
+          const searchBlob = normalizeStr([
+            entry.sheetName,
+            entry.nr,
+            entry.place,
+            (entry.placesList || []).join(' '),
+            entry.date,
+            entry.participants,
+            entry.contentText,
+            entry.notesText,
+            entry.page
+          ].join(' '));
+
+          return {
+            ...entry,
+            _orderIndex: idx,
+            _peopleTokens: peopleTokens,
+            _normPeople: peopleTokens.map((t) => normalizeStr(t.text)).filter(Boolean),
+            _searchBlob: searchBlob
+          };
+        });
+
+        state.places = Array.isArray(data.places) ? data.places : [];
+        state.books = Array.isArray(data.books) ? data.books : [];
+
+        const minY = data.yearRange && Number.isFinite(data.yearRange.min) ? data.yearRange.min : 1750;
+        const maxY = data.yearRange && Number.isFinite(data.yearRange.max) ? data.yearRange.max : 1875;
+
+        state.globalMinYear = minY;
+        state.globalMaxYear = maxY;
+        state.minBoundYear = minY;
+        state.maxBoundYear = maxY;
+        state.yearMin = minY;
+        state.yearMax = maxY;
+
+        populateSelects();
+        setupTimeline();
         applyFiltersAndRender(true);
+      }
+
+      // Dzieli uczestników po przecinku z zachowaniem kursywy (nazwiska mężatek)
+      function splitParticipantsTokens(plainText, runs) {
+        if (!plainText && (!Array.isArray(runs) || runs.length === 0)) return [];
+
+        const effectiveRuns = Array.isArray(runs) && runs.length > 0
+          ? runs
+          : [{ text: plainText, italic: false }];
+
+        const tokens = [];
+        let currentParts = [];
+
+        const flushToken = () => {
+          const full = currentParts.map((p) => p.text).join('').trim();
+          if (full) {
+            tokens.push({
+              text: full,
+              parts: currentParts
+            });
+          }
+          currentParts = [];
+        };
+
+        effectiveRuns.forEach((run) => {
+          const pieces = String(run.text || '').split(',');
+          pieces.forEach((piece, i) => {
+            if (i > 0) {
+              flushToken();
+            }
+            if (piece) {
+              if (currentParts.length === 0) {
+                const trimmedStart = piece.replace(/^\s+/, '');
+                if (trimmedStart) {
+                  currentParts.push({ text: trimmedStart, italic: Boolean(run.italic) });
+                }
+              } else {
+                currentParts.push({ text: piece, italic: Boolean(run.italic) });
+              }
+            }
+          });
+        });
+
+        flushToken();
+        return tokens;
+      }
+
+      function populateSelects() {
+        const d = I18N[state.lang];
+
+        const prevPlace = state.place;
+        els.placeSelect.innerHTML = `<option value="">${escapeHtml(d.allPlaces)}</option>`;
+        state.places.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p;
+          opt.textContent = p;
+          els.placeSelect.appendChild(opt);
+        });
+        els.placeSelect.value = prevPlace;
+
+        const prevBook = state.book;
+        els.bookSelect.innerHTML = `<option value="">${escapeHtml(d.allBooks)}</option>`;
+        state.books.forEach((b) => {
+          const opt = document.createElement('option');
+          opt.value = b.sheetName;
+          opt.textContent = `${b.sheetName} (${b.count})`;
+          els.bookSelect.appendChild(opt);
+        });
+        els.bookSelect.value = prevBook;
+      }
+
+      function setupTimeline() {
+        els.yearMinSlider.min = String(state.minBoundYear);
+        els.yearMinSlider.max = String(state.maxBoundYear);
+        els.yearMinSlider.value = String(state.yearMin);
+
+        els.yearMaxSlider.min = String(state.minBoundYear);
+        els.yearMaxSlider.max = String(state.maxBoundYear);
+        els.yearMaxSlider.value = String(state.yearMax);
+
+        buildHistogram();
+        buildYearAxis();
+        updateTimelineVisuals();
+      }
+
+      function rescaleTimelineBounds(entriesSubset) {
+        const wasAtMin = state.yearMin <= state.minBoundYear;
+        const wasAtMax = state.yearMax >= state.maxBoundYear;
+
+        let subMin = null;
+        let subMax = null;
+
+        entriesSubset.forEach((e) => {
+          if (e.hasDate && typeof e.year === 'number' && !e.isAnomalousDate && e.year <= state.globalMaxYear) {
+            if (subMin === null || e.year < subMin) subMin = e.year;
+            if (subMax === null || e.year > subMax) subMax = e.year;
+          }
+        });
+
+        const nextMin = subMin !== null ? subMin : state.globalMinYear;
+        const nextMax = subMax !== null ? Math.max(nextMin, subMax) : state.globalMaxYear;
+
+        state.minBoundYear = nextMin;
+        state.maxBoundYear = nextMax;
+
+        if (wasAtMin || state.yearMin < nextMin || state.yearMin > nextMax) {
+          state.yearMin = nextMin;
+        }
+        if (wasAtMax || state.yearMax > nextMax || state.yearMax < nextMin) {
+          state.yearMax = nextMax;
+        }
+        if (state.yearMin > state.yearMax) {
+          state.yearMin = nextMin;
+          state.yearMax = nextMax;
+        }
+
+        els.yearMinSlider.min = String(nextMin);
+        els.yearMinSlider.max = String(nextMax);
+        els.yearMinSlider.value = String(state.yearMin);
+
+        els.yearMaxSlider.min = String(nextMin);
+        els.yearMaxSlider.max = String(nextMax);
+        els.yearMaxSlider.value = String(state.yearMax);
+
+        buildYearAxis();
+      }
+
+      function buildHistogram(sourceEntries = state.allEntries) {
+        const minY = state.minBoundYear;
+        const maxY = state.maxBoundYear;
+        const span = Math.max(1, maxY - minY + 1);
+        const counts = new Array(span).fill(0);
+
+        sourceEntries.forEach((e) => {
+          if (e.hasDate && typeof e.year === 'number' && !e.isAnomalousDate && e.year >= minY && e.year <= maxY) {
+            counts[e.year - minY]++;
+          }
+        });
+
+        const peak = Math.max(1, ...counts);
+        els.histogramBars.innerHTML = '';
+
+        for (let i = 0; i < span; i++) {
+          const year = minY + i;
+          const bar = document.createElement('div');
+          bar.className = 'hist-bar';
+          if (year >= state.yearMin && year <= state.yearMax) {
+            bar.classList.add('in-range');
+          }
+          bar.dataset.year = String(year);
+          const pct = counts[i] === 0 ? 4 : Math.max(12, Math.round((counts[i] / peak) * 100));
+          bar.style.height = `${pct}%`;
+          bar.title = `${year}: ${counts[i]}`;
+          els.histogramBars.appendChild(bar);
+        }
+      }
+
+      function buildYearAxis() {
+        const minY = state.minBoundYear;
+        const maxY = state.maxBoundYear;
+        const span = Math.max(1, maxY - minY);
+        els.yearAxis.innerHTML = '';
+
+        const step = span > 100 ? 25 : span > 50 ? 10 : 5;
+        const ticks = [minY];
+        const firstRounded = Math.ceil((minY + 1) / step) * step;
+        for (let y = firstRounded; y < maxY - Math.floor(step * 0.4); y += step) {
+          ticks.push(y);
+        }
+        if (maxY !== minY) ticks.push(maxY);
+
+        ticks.forEach((y, idx) => {
+          const el = document.createElement('span');
+          el.className = 'year-tick';
+          if (idx === 0) el.classList.add('edge-left');
+          if (idx === ticks.length - 1) el.classList.add('edge-right');
+          const leftPct = ((y - minY) / span) * 100;
+          el.style.left = `${leftPct}%`;
+          el.textContent = String(y);
+          els.yearAxis.appendChild(el);
+        });
+      }
+
+      function updateTimelineVisuals() {
+        const minY = state.minBoundYear;
+        const maxY = state.maxBoundYear;
+        const span = Math.max(1, maxY - minY);
+
+        els.yearRangeLabel.textContent = `${state.yearMin} – ${state.yearMax}`;
+
+        const leftPct = ((state.yearMin - minY) / span) * 100;
+        const rightPct = ((state.yearMax - minY) / span) * 100;
+        els.sliderTrackActive.style.left = `${leftPct}%`;
+        els.sliderTrackActive.style.width = `${Math.max(0, rightPct - leftPct)}%`;
+
+        els.histogramBars.querySelectorAll('.hist-bar').forEach((bar) => {
+          const y = Number(bar.dataset.year);
+          bar.classList.toggle('in-range', y >= state.yearMin && y <= state.yearMax);
+        });
+      }
+
+      function applyFiltersAndRender(resetPage = true, keepBounds = false) {
+        if (resetPage) state.page = 1;
+
+        const queryTerms = normalizeStr(state.query)
+          .split(/\s+/)
+          .filter(Boolean);
+        const normPerson = normalizeStr(state.person);
+
+        const filteredWithoutYear = state.allEntries.filter((e) => {
+          if (state.book && e.sheetName !== state.book) return false;
+
+          if (state.place) {
+            const matchesPlace = Array.isArray(e.placesList) && e.placesList.length > 0
+              ? e.placesList.includes(state.place)
+              : e.place === state.place;
+            if (!matchesPlace) return false;
+          }
+
+          if (normPerson) {
+            const hasExactPerson = e._normPeople.includes(normPerson);
+            if (!hasExactPerson) return false;
+          }
+
+          if (state.onlyScans && (!e.scans || e.scans.length === 0)) return false;
+          if (state.onlyTranscripts && (!e.transcripts || e.transcripts.length === 0)) return false;
+
+          if (queryTerms.length > 0) {
+            for (let i = 0; i < queryTerms.length; i++) {
+              if (!e._searchBlob.includes(queryTerms[i])) return false;
+            }
+          }
+
+          return true;
+        });
+
+        if (!keepBounds) {
+          rescaleTimelineBounds(filteredWithoutYear);
+        }
+        buildHistogram(filteredWithoutYear);
+        updateTimelineVisuals();
+
+        const isYearFiltered = state.yearMin > state.minBoundYear || state.yearMax < state.maxBoundYear;
+
+        const filtered = filteredWithoutYear.filter((e) => {
+          if (!e.hasDate) {
+            if (!state.includeUndated) return false;
+          } else if (isYearFiltered && !e.isAnomalousDate && typeof e.year === 'number') {
+            if (e.year < state.yearMin || e.year > state.yearMax) return false;
+          }
+
+          return true;
+        });
+
+        sortEntries(filtered);
+        state.filteredEntries = filtered;
+        renderActiveFilters();
+        renderResults();
+      }
+
+      function sortEntries(list) {
+        const mode = state.sort;
+        if (mode === 'default') {
+          list.sort((a, b) => a._orderIndex - b._orderIndex);
+          return;
+        }
+        if (mode === 'year-asc') {
+          list.sort((a, b) => {
+            const ya = a.hasDate && typeof a.year === 'number' ? a.year : 99999;
+            const yb = b.hasDate && typeof b.year === 'number' ? b.year : 99999;
+            return ya !== yb ? ya - yb : a._orderIndex - b._orderIndex;
+          });
+          return;
+        }
+        if (mode === 'year-desc') {
+          list.sort((a, b) => {
+            const ya = a.hasDate && typeof a.year === 'number' ? a.year : -1;
+            const yb = b.hasDate && typeof b.year === 'number' ? b.year : -1;
+            return ya !== yb ? yb - ya : a._orderIndex - b._orderIndex;
+          });
+          return;
+        }
+        if (mode === 'book-page') {
+          list.sort((a, b) => {
+            if (a.sheetName !== b.sheetName) return a.sheetName.localeCompare(b.sheetName, 'pl');
+            const pa = parseInt(String(a.page || '').replace(/\D+/g, ''), 10) || 99999;
+            const pb = parseInt(String(b.page || '').replace(/\D+/g, ''), 10) || 99999;
+            return pa !== pb ? pa - pb : a._orderIndex - b._orderIndex;
+          });
+        }
+      }
+
+      function renderActiveFilters() {
+        const d = I18N[state.lang];
+        const pills = [];
+
+        if (state.query) {
+          pills.push({ type: 'query', label: `${d.queryPillPrefix}: „${state.query}”` });
+        }
+        if (state.person) {
+          pills.push({ type: 'person', label: `${d.personPillPrefix}: ${state.person}` });
+        }
+        if (state.place) {
+          pills.push({ type: 'place', label: `${d.placePillPrefix}: ${state.place}` });
+        }
+        if (state.book) {
+          pills.push({ type: 'book', label: `${d.bookPillPrefix}: ${state.book}` });
+        }
+        if (state.yearMin > state.minBoundYear || state.yearMax < state.maxBoundYear) {
+          pills.push({ type: 'year', label: `${state.yearMin}–${state.yearMax}` });
+        }
+        if (!state.includeUndated) {
+          pills.push({ type: 'undated', label: d.includeUndated + ': NIE' });
+        }
+        if (state.onlyScans) {
+          pills.push({ type: 'scans', label: d.onlyScans });
+        }
+        if (state.onlyTranscripts) {
+          pills.push({ type: 'transcripts', label: d.onlyTranscripts });
+        }
+
+        els.activeFiltersBar.innerHTML = '';
+        if (pills.length === 0) {
+          els.activeFiltersBar.classList.remove('visible');
+          return;
+        }
+
+        els.activeFiltersBar.classList.add('visible');
+        pills.forEach((p) => {
+          const span = document.createElement('span');
+          span.className = 'filter-pill';
+          span.innerHTML = `${escapeHtml(p.label)} <button type="button" data-clear-pill="${escapeHtml(p.type)}" aria-label="Usuń filtr">×</button>`;
+          els.activeFiltersBar.appendChild(span);
+        });
+      }
+
+      function highlightMatches(text, rawQuery) {
+        const safe = escapeHtml(text);
+        const terms = String(rawQuery || '').trim().split(/\s+/).filter((t) => t.length >= 2);
+        if (terms.length === 0) return safe;
+
+        const escapedTerms = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        const re = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
+        return safe.replace(re, '<mark class="hl">$1</mark>');
+      }
+
+      function renderParticipantsHtml(entry) {
+        if (!Array.isArray(entry._peopleTokens) || entry._peopleTokens.length === 0) {
+          return highlightMatches(entry.participants || '', state.query);
+        }
+
+        return entry._peopleTokens
+          .map((tok) => {
+            const inner = tok.parts
+              .map((part) => {
+                const chunk = highlightMatches(part.text, state.query);
+                return part.italic ? `<em>${chunk}</em>` : chunk;
+              })
+              .join('');
+
+            return `<span class="person-link" data-filter-person="${escapeHtml(tok.text)}" title="Filtruj po osobie: ${escapeHtml(tok.text)}">${inner}</span>`;
+          })
+          .join(', ');
+      }
+
+      function buildFootnoteText(entry) {
+        const parts = ['Księgi gruntowe Państwa Wielkoporębskiego'];
+        if (entry.sheetName) parts.push(entry.sheetName);
+        if (entry.nr) parts.push(`nr ${entry.nr}`);
+        if (entry.page) parts.push(`s. ${entry.page}`);
+        if (entry.date) parts.push(entry.date);
+        return parts.join(', ');
+      }
+
+      function renderResults() {
+        const d = I18N[state.lang];
+        const total = state.filteredEntries.length;
+        const totalAll = state.allEntries.length;
+        const perPage = state.perPage;
+        const totalPages = Math.max(1, Math.ceil(total / perPage));
+        if (state.page > totalPages) state.page = totalPages;
+
+        els.resultsSummary.innerHTML = state.lang === 'en'
+          ? `Showing <strong>${total}</strong> of <strong>${totalAll}</strong> entries`
+          : `Wyświetlono <strong>${total}</strong> z <strong>${totalAll}</strong> wpisów`;
+
+        if (total === 0) {
+          els.resultsContainer.innerHTML = `<div class="state-box">${escapeHtml(d.noResults)}</div>`;
+          els.paginationBar.style.display = 'none';
+          return;
+        }
+
+        const startIdx = (state.page - 1) * perPage;
+        const pageSlice = state.filteredEntries.slice(startIdx, startIdx + perPage);
+
+        const cardsHtml = pageSlice.map((entry) => {
+          const placesBadges = (Array.isArray(entry.placesList) && entry.placesList.length > 0
+            ? entry.placesList
+            : (entry.place ? [entry.place] : []))
+            .map((pl) => `<span class="badge badge-place" data-filter-place="${escapeHtml(pl)}">📍 ${escapeHtml(pl)}</span>`)
+            .join('');
+
+          const scanButtons = (entry.scans || [])
+            .map((sc, idx) => `<button type="button" class="action-btn" data-open-scan="${escapeHtml(entry.id)}" data-scan-idx="${idx}">🖼 ${escapeHtml(sc.label || d.scanBtn)}</button>`)
+            .join('');
+
+          const transcriptButtons = (entry.transcripts || [])
+            .map((tr, idx) => `<button type="button" class="action-btn transcript-btn" data-open-transcript="${escapeHtml(entry.id)}" data-tr-idx="${idx}">📜 ${escapeHtml(d.transcriptBtn)}</button>`)
+            .join('');
+
+          const relatedHtml = [];
+          if (Array.isArray(entry.relatedEntries) && entry.relatedEntries.length > 0) {
+            const btns = entry.relatedEntries
+              .map((rel) => `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(rel.id)}">${escapeHtml(rel.sheetName)}${rel.nr ? ` (${d.entryShort} ${escapeHtml(rel.nr)})` : ''}</button>`)
+              .join(' ');
+            relatedHtml.push(`<span>${escapeHtml(d.relatedLabel)}</span> ${btns}`);
+          }
+          if (Array.isArray(entry.referencedByEntries) && entry.referencedByEntries.length > 0) {
+            const btns = entry.referencedByEntries
+              .map((rel) => `<button type="button" class="rel-link" data-jump-entry="${escapeHtml(rel.id)}">${escapeHtml(rel.sheetName)}${rel.nr ? ` (${d.entryShort} ${escapeHtml(rel.nr)})` : ''}</button>`)
+              .join(' ');
+            relatedHtml.push(`<span>${escapeHtml(d.referencedByLabel)}</span> ${btns}`);
+          }
+
+          return `
+            <article class="entry-card" id="card-${escapeHtml(entry.id)}">
+              <div class="entry-header">
+                <div class="entry-meta-left">
+                  <span class="badge badge-book" data-filter-book="${escapeHtml(entry.sheetName)}">📘 ${escapeHtml(entry.sheetName)}</span>
+                  ${entry.nr ? `<span class="badge">${escapeHtml(d.entryShort)} ${escapeHtml(entry.nr)}</span>` : ''}
+                  ${entry.page ? `<span class="badge">${escapeHtml(d.pageShort)} ${escapeHtml(entry.page)}</span>` : ''}
+                  ${entry.date ? `<span class="badge badge-date">📅 ${escapeHtml(entry.date)}</span>` : ''}
+                  ${placesBadges}
+                  ${entry.isReconstructedBook ? `<span class="badge badge-recon" title="${escapeHtml(entry.reconstructionNote || '')}">⚠ Rekonstrukcja</span>` : ''}
+                </div>
+                <div class="entry-actions">
+                  ${transcriptButtons}
+                  ${scanButtons}
+                  <button type="button" class="action-btn icon-only" data-copy-ref="${escapeHtml(entry.id)}" title="${escapeHtml(d.copyRefBtn)}" aria-label="${escapeHtml(d.copyRefBtn)}">⎘</button>
+                </div>
+              </div>
+
+              ${entry.participants ? `<div class="entry-participants">${renderParticipantsHtml(entry)}</div>` : ''}
+              ${entry.contentText ? `<div class="entry-content">${highlightMatches(entry.contentText, state.query)}</div>` : ''}
+              ${entry.notesText ? `<div class="entry-notes">${highlightMatches(entry.notesText, state.query)}</div>` : ''}
+              ${relatedHtml.length > 0 ? `<div class="entry-relations">${relatedHtml.join(' &nbsp;•&nbsp; ')}</div>` : ''}
+            </article>
+          `;
+        }).join('');
+
+        els.resultsContainer.innerHTML = `<div class="entries-list">${cardsHtml}</div>`;
+
+        if (totalPages > 1) {
+          els.paginationBar.style.display = 'flex';
+          els.prevPageBtn.disabled = state.page <= 1;
+          els.nextPageBtn.disabled = state.page >= totalPages;
+          els.pageInfoText.textContent = state.lang === 'en'
+            ? `Page ${state.page} of ${totalPages}`
+            : `Strona ${state.page} z ${totalPages}`;
+        } else {
+          els.paginationBar.style.display = 'none';
+        }
+      }
+
+      // Podgląd skanu z przybliżaniem i przeciąganiem we wszystkich kierunkach
+      let currentZoom = 1;
+
+      function openScanModal(entry, scanIdx) {
+        const scan = entry.scans[scanIdx] || entry.scans[0];
+        if (!scan) return;
+
+        currentZoom = 1;
+        els.modalTitle.textContent = `${entry.sheetName}${entry.page ? ` — s. ${entry.page}` : ''} (${scan.name || scan.label})`;
+
+        if (scan.imageUrl) {
+          els.modalBody.innerHTML = `
+            <div class="scan-stage" id="scanStage">
+              <img src="${escapeHtml(scan.imageUrl)}" alt="${escapeHtml(scan.name || scan.label)}" class="scan-viewer-img" id="scanViewerImg" />
+            </div>
+            <iframe src="${escapeHtml(scan.previewUrl)}" class="scan-viewer-iframe" id="scanFallbackIframe" title="Podgląd skanu"></iframe>
+          `;
+
+          els.modalFooter.innerHTML = `
+            <div class="zoom-controls">
+              <button type="button" class="btn" id="zoomOutBtn" title="Oddal">−</button>
+              <span class="zoom-badge" id="zoomBadge">100%</span>
+              <button type="button" class="btn" id="zoomInBtn" title="Przybliż">+</button>
+              <button type="button" class="btn" id="zoomResetBtn">100%</button>
+            </div>
+            <div></div>
+          `;
+
+          const img = $('scanViewerImg');
+          const stage = $('scanStage');
+          const iframe = $('scanFallbackIframe');
+
+          img.addEventListener('error', () => {
+            if (scan.previewUrl) {
+              stage.style.display = 'none';
+              iframe.style.display = 'block';
+            }
+          });
+
+          const applyZoom = (nextZoom) => {
+            currentZoom = Math.max(1, Math.min(4, Number(nextZoom.toFixed(2))));
+            const badge = $('zoomBadge');
+            if (badge) badge.textContent = `${Math.round(currentZoom * 100)}%`;
+
+            if (currentZoom <= 1) {
+              img.classList.remove('zoomed');
+              img.style.width = '';
+            } else {
+              img.classList.add('zoomed');
+              const baseW = stage.clientWidth - 16;
+              img.style.width = `${Math.round(baseW * currentZoom)}px`;
+            }
+          };
+
+          $('zoomInBtn').addEventListener('click', () => applyZoom(currentZoom + 0.35));
+          $('zoomOutBtn').addEventListener('click', () => applyZoom(currentZoom - 0.35));
+          $('zoomResetBtn').addEventListener('click', () => applyZoom(1));
+
+          img.addEventListener('click', () => {
+            if (currentZoom <= 1) applyZoom(1.8);
+          });
+
+          stage.addEventListener('wheel', (ev) => {
+            ev.preventDefault();
+            const delta = ev.deltaY < 0 ? 0.25 : -0.25;
+            applyZoom(currentZoom + delta);
+          }, { passive: false });
+
+          // Przeciąganie myszą w poziomie i w pionie
+          let isDragging = false;
+          let startX = 0;
+          let startY = 0;
+          let scrollLeftStart = 0;
+          let scrollTopStart = 0;
+
+          stage.addEventListener('mousedown', (ev) => {
+            if (currentZoom <= 1) return;
+            isDragging = true;
+            startX = ev.pageX - stage.offsetLeft;
+            startY = ev.pageY - stage.offsetTop;
+            scrollLeftStart = stage.scrollLeft;
+            scrollTopStart = stage.scrollTop;
+          });
+
+          window.addEventListener('mouseup', () => {
+            isDragging = false;
+          });
+
+          stage.addEventListener('mousemove', (ev) => {
+            if (!isDragging) return;
+            ev.preventDefault();
+            const x = ev.pageX - stage.offsetLeft;
+            const y = ev.pageY - stage.offsetTop;
+            stage.scrollLeft = scrollLeftStart - (x - startX);
+            stage.scrollTop = scrollTopStart - (y - startY);
+          });
+        } else if (scan.previewUrl) {
+          els.modalBody.innerHTML = `<iframe src="${escapeHtml(scan.previewUrl)}" class="scan-viewer-iframe" style="display:block;" title="Podgląd skanu"></iframe>`;
+          els.modalFooter.innerHTML = '';
+        } else {
+          els.modalBody.innerHTML = `<div class="state-box">Brak bezpośredniego podglądu pliku (${escapeHtml(scan.name || '')}).</div>`;
+          els.modalFooter.innerHTML = '';
+        }
+
+        els.previewModal.classList.add('open');
+      }
+
+      async function openTranscriptModal(entry, trIdx) {
+        const tr = entry.transcripts[trIdx] || entry.transcripts[0];
+        if (!tr) return;
+
+        els.modalTitle.textContent = tr.title || 'Transkrypcja aktu';
+        els.modalBody.innerHTML = `<div class="state-box"><div class="spinner"></div><div>Wczytywanie transkrypcji…</div></div>`;
+        els.modalFooter.innerHTML = '';
+        els.previewModal.classList.add('open');
+
+        try {
+          const url = `${APPS_SCRIPT_URL}?action=transcript&docId=${encodeURIComponent(tr.docId || tr.url)}`;
+          const resp = await fetch(url);
+          const data = await resp.json();
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || 'Nie udało się pobrać transkrypcji.');
+          }
+          const paragraphsHtml = (data.paragraphs || [])
+            .map((p) => `<p>${escapeHtml(p)}</p>`)
+            .join('');
+          els.modalBody.innerHTML = `<div class="transcript-paper">${paragraphsHtml || '<p>Dokument jest pusty.</p>'}</div>`;
+        } catch (err) {
+          els.modalBody.innerHTML = `
+            <div class="state-box">
+              <strong>Nie udało się wczytać transkrypcji w oknie podglądu.</strong>
+              <p style="margin:8px 0 0;">Sprawdź uprawnienia udostępniania dokumentu transkrypcji.</p>
+            </div>
+          `;
+        }
+      }
+
+      function closeModal() {
+        els.previewModal.classList.remove('open');
+        els.modalBody.innerHTML = '';
+        els.modalFooter.innerHTML = '';
+      }
+
+      function jumpToEntry(targetId) {
+        const targetIndex = state.allEntries.findIndex((e) => e.id === targetId);
+        if (targetIndex < 0) return;
+
+        const visibleIdx = state.filteredEntries.findIndex((e) => e.id === targetId);
+        if (visibleIdx < 0) {
+          resetAllFilters(false);
+        }
+
+        const idxAfter = state.filteredEntries.findIndex((e) => e.id === targetId);
+        if (idxAfter < 0) return;
+
+        state.page = Math.floor(idxAfter / state.perPage) + 1;
+        renderResults();
+
+        requestAnimationFrame(() => {
+          const card = document.getElementById(`card-${targetId}`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('highlighted-target');
+            setTimeout(() => card.classList.remove('highlighted-target'), 2400);
+          }
+        });
+      }
+
+      function resetAllFilters(rerender = true) {
+        state.query = '';
+        state.person = '';
+        state.place = '';
+        state.book = '';
+        state.minBoundYear = state.globalMinYear;
+        state.maxBoundYear = state.globalMaxYear;
+        state.yearMin = state.globalMinYear;
+        state.yearMax = state.globalMaxYear;
+        state.includeUndated = true;
+        state.onlyScans = false;
+        state.onlyTranscripts = false;
+
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.remove('visible');
+        els.placeSelect.value = '';
+        els.bookSelect.value = '';
+        els.yearMinSlider.min = String(state.minBoundYear);
+        els.yearMinSlider.max = String(state.maxBoundYear);
+        els.yearMinSlider.value = String(state.yearMin);
+        els.yearMaxSlider.min = String(state.minBoundYear);
+        els.yearMaxSlider.max = String(state.maxBoundYear);
+        els.yearMaxSlider.value = String(state.yearMax);
+        els.includeUndatedToggle.checked = true;
+        els.onlyScansToggle.checked = false;
+        els.onlyTranscriptsToggle.checked = false;
+
+        buildYearAxis();
+        updateTimelineVisuals();
+        if (rerender) applyFiltersAndRender(true);
+      }
+
+      // Zdarzenia interfejsu
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      let searchDebounce = null;
+      els.searchInput.addEventListener('input', () => {
+        const val = els.searchInput.value;
+        els.clearSearchBtn.classList.toggle('visible', val.length > 0);
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => {
+          state.query = val.trim();
+          applyFiltersAndRender(true);
+        }, 180);
       });
 
       els.clearSearchBtn.addEventListener('click', () => {
-        state.search = '';
         els.searchInput.value = '';
         els.clearSearchBtn.classList.remove('visible');
+        state.query = '';
         applyFiltersAndRender(true);
       });
 
@@ -2019,30 +2281,71 @@
 
       els.bookSelect.addEventListener('change', () => {
         state.book = els.bookSelect.value;
-        syncTimelineBoundsForBook(state.book);
         applyFiltersAndRender(true);
+      });
+
+      function prioritizeClosestThumb(clientX) {
+        const rect = els.dualSliderWrap.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const span = Math.max(1, state.maxBoundYear - state.minBoundYear);
+        const hoverYear = state.minBoundYear + ratio * span;
+        const distMin = Math.abs(hoverYear - state.yearMin);
+        const distMax = Math.abs(hoverYear - state.yearMax);
+
+        if (distMin <= distMax && state.yearMin < state.maxBoundYear) {
+          els.yearMinSlider.classList.add('is-top');
+          els.yearMaxSlider.classList.remove('is-top');
+        } else {
+          els.yearMaxSlider.classList.add('is-top');
+          els.yearMinSlider.classList.remove('is-top');
+        }
+      }
+
+      els.dualSliderWrap.addEventListener('mousemove', (ev) => {
+        prioritizeClosestThumb(ev.clientX);
+      });
+
+      els.dualSliderWrap.addEventListener('touchstart', (ev) => {
+        if (ev.touches && ev.touches[0]) {
+          prioritizeClosestThumb(ev.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      els.yearMinSlider.addEventListener('pointerdown', () => {
+        els.yearMinSlider.classList.add('is-top');
+        els.yearMaxSlider.classList.remove('is-top');
+      });
+
+      els.yearMaxSlider.addEventListener('pointerdown', () => {
+        els.yearMaxSlider.classList.add('is-top');
+        els.yearMinSlider.classList.remove('is-top');
       });
 
       els.yearMinSlider.addEventListener('input', () => {
-        let val = parseInt(els.yearMinSlider.value, 10);
-        if (val > state.yearTo) {
-          val = state.yearTo;
-          els.yearMinSlider.value = String(val);
+        els.yearMinSlider.classList.add('is-top');
+        els.yearMaxSlider.classList.remove('is-top');
+        let v = Number(els.yearMinSlider.value);
+        if (v > state.yearMax) {
+          v = state.yearMax;
+          els.yearMinSlider.value = String(v);
         }
-        state.yearFrom = val;
-        updateSliderUI();
-        applyFiltersAndRender(true);
+        state.yearMin = v;
+        updateTimelineVisuals();
+        applyFiltersAndRender(true, true);
       });
 
       els.yearMaxSlider.addEventListener('input', () => {
-        let val = parseInt(els.yearMaxSlider.value, 10);
-        if (val < state.yearFrom) {
-          val = state.yearFrom;
-          els.yearMaxSlider.value = String(val);
+        els.yearMaxSlider.classList.add('is-top');
+        els.yearMinSlider.classList.remove('is-top');
+        let v = Number(els.yearMaxSlider.value);
+        if (v < state.yearMin) {
+          v = state.yearMin;
+          els.yearMaxSlider.value = String(v);
         }
-        state.yearTo = val;
-        updateSliderUI();
-        applyFiltersAndRender(true);
+        state.yearMax = v;
+        updateTimelineVisuals();
+        applyFiltersAndRender(true, true);
       });
 
       els.includeUndatedToggle.addEventListener('change', () => {
@@ -2060,198 +2363,145 @@
         applyFiltersAndRender(true);
       });
 
-      els.resetFiltersBtn.addEventListener('click', () => {
-        state.search = '';
-        els.searchInput.value = '';
-        els.clearSearchBtn.classList.remove('visible');
-        state.place = '';
-        els.placeSelect.value = '';
-        state.book = '';
-        els.bookSelect.value = '';
-        state.includeUndated = true;
-        els.includeUndatedToggle.checked = true;
-        state.onlyScans = false;
-        els.onlyScansToggle.checked = false;
-        state.onlyTranscripts = false;
-        els.onlyTranscriptsToggle.checked = false;
-        syncTimelineBoundsForBook('');
-        applyFiltersAndRender(true);
-      });
+      els.resetFiltersBtn.addEventListener('click', () => resetAllFilters(true));
 
-      els.activeFiltersBar.addEventListener('click', (ev) => {
-        const btn = ev.target.closest('[data-remove-filter]');
-        if (!btn) return;
-        const key = btn.getAttribute('data-remove-filter');
-        if (key === 'search') {
-          state.search = '';
-          els.searchInput.value = '';
-          els.clearSearchBtn.classList.remove('visible');
-        } else if (key === 'place') {
-          state.place = '';
-          els.placeSelect.value = '';
-        } else if (key === 'book') {
-          state.book = '';
-          els.bookSelect.value = '';
-          syncTimelineBoundsForBook('');
-        } else if (key === 'years') {
-          state.yearFrom = state.activeMinBound;
-          state.yearTo = state.activeMaxBound;
-          els.yearMinSlider.value = String(state.activeMinBound);
-          els.yearMaxSlider.value = String(state.activeMaxBound);
-          updateSliderUI();
-        } else if (key === 'undated') {
-          state.includeUndated = true;
-          els.includeUndatedToggle.checked = true;
-        } else if (key === 'scans') {
-          state.onlyScans = false;
-          els.onlyScansToggle.checked = false;
-        } else if (key === 'transcripts') {
-          state.onlyTranscripts = false;
-          els.onlyTranscriptsToggle.checked = false;
-        }
-        applyFiltersAndRender(true);
+      els.refreshDataBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        loadIndexData(true);
       });
 
       els.sortSelect.addEventListener('change', () => {
-        state.sortBy = els.sortSelect.value;
+        state.sort = els.sortSelect.value;
         applyFiltersAndRender(true);
       });
 
       els.perPageSelect.addEventListener('change', () => {
-        state.perPage = parseInt(els.perPageSelect.value, 10) || 50;
+        state.perPage = Number(els.perPageSelect.value) || 50;
         applyFiltersAndRender(true);
       });
 
       els.prevPageBtn.addEventListener('click', () => {
         if (state.page > 1) {
           state.page--;
-          renderResultsPage();
-          els.resultsSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          renderResults();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
 
       els.nextPageBtn.addEventListener('click', () => {
-        const totalPages = Math.ceil(state.filteredEntries.length / state.perPage);
+        const totalPages = Math.max(1, Math.ceil(state.filteredEntries.length / state.perPage));
         if (state.page < totalPages) {
           state.page++;
-          renderResultsPage();
-          els.resultsSummary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          renderResults();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
 
-      // Delegacja kliknięć w karty wpisów
+      els.activeFiltersBar.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('[data-clear-pill]');
+        if (!btn) return;
+        const type = btn.dataset.clearPill;
+        if (type === 'query') {
+          state.query = '';
+          els.searchInput.value = '';
+          els.clearSearchBtn.classList.remove('visible');
+        } else if (type === 'person') {
+          state.person = '';
+        } else if (type === 'place') {
+          state.place = '';
+          els.placeSelect.value = '';
+        } else if (type === 'book') {
+          state.book = '';
+          els.bookSelect.value = '';
+        } else if (type === 'year') {
+          state.yearMin = state.minBoundYear;
+          state.yearMax = state.maxBoundYear;
+          els.yearMinSlider.value = String(state.yearMin);
+          els.yearMaxSlider.value = String(state.yearMax);
+          updateTimelineVisuals();
+        } else if (type === 'undated') {
+          state.includeUndated = true;
+          els.includeUndatedToggle.checked = true;
+        } else if (type === 'scans') {
+          state.onlyScans = false;
+          els.onlyScansToggle.checked = false;
+        } else if (type === 'transcripts') {
+          state.onlyTranscripts = false;
+          els.onlyTranscriptsToggle.checked = false;
+        }
+        applyFiltersAndRender(true);
+      });
+
       els.resultsContainer.addEventListener('click', (ev) => {
-        const placeBadge = ev.target.closest('[data-filter-place]');
-        if (placeBadge) {
-          const p = placeBadge.getAttribute('data-filter-place');
-          state.place = p;
-          els.placeSelect.value = p;
+        const personEl = ev.target.closest('[data-filter-person]');
+        if (personEl) {
+          state.person = personEl.dataset.filterPerson;
           applyFiltersAndRender(true);
           return;
         }
 
-        const bookBadge = ev.target.closest('[data-filter-book]');
-        if (bookBadge) {
-          const b = bookBadge.getAttribute('data-filter-book');
-          state.book = b;
-          els.bookSelect.value = b;
-          syncTimelineBoundsForBook(b);
+        const placeEl = ev.target.closest('[data-filter-place]');
+        if (placeEl) {
+          state.place = placeEl.dataset.filterPlace;
+          els.placeSelect.value = state.place;
           applyFiltersAndRender(true);
           return;
         }
 
-        const scanBtn = ev.target.closest('[data-open-scans]');
+        const bookEl = ev.target.closest('[data-filter-book]');
+        if (bookEl) {
+          state.book = bookEl.dataset.filterBook;
+          els.bookSelect.value = state.book;
+          applyFiltersAndRender(true);
+          return;
+        }
+
+        const scanBtn = ev.target.closest('[data-open-scan]');
         if (scanBtn) {
-          const id = scanBtn.getAttribute('data-open-scans');
-          const entry = state.allEntries.find((e) => e.id === id);
-          if (entry) openScansModal(entry, 0);
+          const entry = state.allEntries.find((e) => e.id === scanBtn.dataset.openScan);
+          if (entry) openScanModal(entry, Number(scanBtn.dataset.scanIdx) || 0);
           return;
         }
 
         const trBtn = ev.target.closest('[data-open-transcript]');
         if (trBtn) {
-          const id = trBtn.getAttribute('data-open-transcript');
-          const trIdx = parseInt(trBtn.getAttribute('data-tr-idx'), 10) || 0;
-          const entry = state.allEntries.find((e) => e.id === id);
-          if (entry) openTranscriptModal(entry, trIdx);
+          const entry = state.allEntries.find((e) => e.id === trBtn.dataset.openTranscript);
+          if (entry) openTranscriptModal(entry, Number(trBtn.dataset.trIdx) || 0);
           return;
         }
 
-        const copyBtn = ev.target.closest('[data-copy-entry]');
+        const copyBtn = ev.target.closest('[data-copy-ref]');
         if (copyBtn) {
-          const id = copyBtn.getAttribute('data-copy-entry');
-          const entry = state.allEntries.find((e) => e.id === id);
+          const entry = state.allEntries.find((e) => e.id === copyBtn.dataset.copyRef);
           if (entry) {
-            const citation = `${entry.sheetName}${entry.nr ? ', nr ' + entry.nr : ''}${entry.page ? ', s. ' + entry.page : ''}${entry.date ? ' (' + entry.date + ')' : ''}`;
-            const ta = document.createElement('textarea');
-            ta.value = citation;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            const t = I18N[state.lang] || I18N.pl;
-            showToast(t.copiedToast);
+            const footnote = buildFootnoteText(entry);
+            navigator.clipboard.writeText(footnote).then(() => {
+              showToast(I18N[state.lang].copiedToast);
+            }).catch(() => {
+              showToast(footnote);
+            });
           }
           return;
         }
 
         const jumpBtn = ev.target.closest('[data-jump-entry]');
         if (jumpBtn) {
-          const targetId = jumpBtn.getAttribute('data-jump-entry');
-          const idx = state.filteredEntries.findIndex((e) => e.id === targetId);
-          if (idx >= 0) {
-            state.page = Math.floor(idx / state.perPage) + 1;
-            renderResultsPage();
-            const card = $(`entry-${targetId}`);
-            if (card) {
-              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              card.classList.add('highlighted-target');
-              setTimeout(() => card.classList.remove('highlighted-target'), 2000);
-            }
-          }
+          jumpToEntry(jumpBtn.dataset.jumpEntry);
         }
       });
 
-      // Przełącznik języka PL/EN
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          state.lang = btn.getAttribute('data-lang') || 'pl';
-          applyInterfaceLanguage();
-          renderResultsPage();
-        });
-      });
-
-      // Przycisk wymuszonego odświeżenia danych
-      $('refreshDataBtn').addEventListener('click', () => {
-        loadData(true);
-      });
-
-      // Zamknięcie modala i obsługa klawiatury
       els.closeModalBtn.addEventListener('click', closeModal);
       els.previewModal.addEventListener('click', (ev) => {
         if (ev.target === els.previewModal) closeModal();
       });
-
-      document.addEventListener('keydown', (ev) => {
-        if (!els.previewModal.classList.contains('open')) return;
-        if (ev.key === 'Escape') {
+      window.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && els.previewModal.classList.contains('open')) {
           closeModal();
-        } else if (state.modalMode === 'scans' && state.modalScans.length > 1) {
-          if (ev.key === 'ArrowLeft') {
-            const prevB = $('modalPrevScanBtn');
-            if (prevB && !prevB.disabled) prevB.click();
-          } else if (ev.key === 'ArrowRight') {
-            const nextB = $('modalNextScanBtn');
-            if (nextB && !nextB.disabled) nextB.click();
-          }
         }
       });
 
       // Start aplikacji
-      applyInterfaceLanguage();
-      loadData(false);
+      loadIndexData(false);
     })();
   </script>
 </body>
