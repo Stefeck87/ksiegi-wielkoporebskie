@@ -3,2279 +3,2206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Księgi gruntowe Państwa Wielkoporębskiego — Indeks i źródła</title>
+  <title>Indeks ksiąg — Państwo Wielkoporębskie (ANK)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <style>
-    :root {
-      --bg: #f6f3ec;
-      --surface: #fffdf9;
-      --surface-alt: #efeae0;
-      --ink: #231f1a;
-      --muted: #665e53;
-      --border: #ddd4c3;
-      --accent: #6e3b1e;
-      --accent-hover: #532b14;
-      --accent-soft: #f4e8df;
-      --tag-bg: #e7efe8;
-      --tag-ink: #244b32;
-      --warn-bg: #fbf2de;
-      --warn-ink: #6d4c13;
-      --highlight: #ffe49e;
-      --radius: 12px;
-      --shadow: 0 4px 18px rgba(35, 31, 26, 0.06);
-      --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-serif: 'EB Garamond', Georgia, serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-ui);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
-
-    header.hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .hero-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-family: var(--font-serif);
-      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
-      font-weight: 600;
-      color: var(--accent);
-      line-height: 1.15;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 72ch;
-    }
-
-    .stats-pill {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #e2cbb9;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface-alt);
-      padding: 2px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .guide-box {
-      margin-top: 16px;
-      background: var(--surface-alt);
-      border-radius: 10px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      font-size: 0.9rem;
-    }
-
-    .guide-item strong {
-      display: block;
-      margin-bottom: 2px;
-      color: var(--ink);
-    }
-
-    .examples-bar {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-    }
-
-    .examples-bar span.label {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .chip-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn:hover,
-    .chip-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .controls-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .search-row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 13px 42px 13px 16px;
-      font-size: 1.02rem;
-      font-family: var(--font-ui);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .search-input::-webkit-search-cancel-button {
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    .search-input::-ms-clear {
-      display: none;
-      width: 0;
-      height: 0;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(110, 59, 30, 0.12);
-    }
-
-    .clear-btn {
-      position: absolute;
-      right: 10px;
-      display: none;
-      background: transparent;
-      border: none;
-      font-size: 1.25rem;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 4px 8px;
-      line-height: 1;
-    }
-
-    .clear-btn:hover {
-      color: var(--ink);
-    }
-
-    .filters-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      align-items: center;
-    }
-
-    select.filter-select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      font-size: 0.92rem;
-      font-family: var(--font-ui);
-    }
-
-    .toggles-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.88rem;
-    }
-
-    .toggle-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .more-filters-toggle {
-      margin-top: 12px;
-      background: transparent;
-      border: none;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      padding: 0;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .more-filters-drawer {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .more-filters-drawer.open {
-      display: block;
-    }
-
-    .timeline-box {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .timeline-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .timeline-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .range-readout {
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-    }
-
-    .histogram {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 58px;
-      padding: 6px 4px 2px;
-      background: var(--surface-alt);
-      border-radius: 8px 8px 0 0;
-      overflow: hidden;
-    }
-
-    .hist-bar {
-      flex: 1;
-      min-width: 2px;
-      background: #c7b8a3;
-      border-radius: 2px 2px 0 0;
-      transition: background 0.15s ease;
-    }
-
-    .hist-bar.in-range {
-      background: var(--accent);
-    }
-
-    .timeline-axis {
-      position: relative;
-      height: 22px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-alt);
-      border-radius: 0 0 8px 8px;
-      margin-bottom: 12px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .axis-tick {
-      position: absolute;
-      top: 0;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      white-space: nowrap;
-    }
-
-    .axis-tick::before {
-      content: '';
-      width: 1px;
-      height: 5px;
-      background: var(--muted);
-      margin-bottom: 1px;
-    }
-
-    .axis-tick:first-child {
-      transform: translateX(0);
-      align-items: flex-start;
-    }
-
-    .axis-tick:last-child {
-      transform: translateX(-100%);
-      align-items: flex-end;
-    }
-
-    .dual-sliders {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .dual-sliders {
-        grid-template-columns: 1fr;
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'Cambria', 'serif'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f5f0e6',
+              200: '#e8dfc9',
+              300: '#d7c8a6',
+            },
+            archive: {
+              800: '#1f2933',
+              900: '#141b22',
+            },
+            accent: {
+              600: '#8a4b1f',
+              700: '#6e3914',
+              100: '#f7ece2',
+            }
+          }
+        }
       }
+    };
+  </script>
+  <style>
+    /* Custom subtle styling for glossary tooltips, highlights, and smooth modal/drawer transitions */
+    body {
+      background-color: #fbf9f5;
+      color: #1f2933;
+      overflow-x: hidden;
     }
 
-    .slider-wrap label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    input[type='range'] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .timeline-footer {
-      margin-top: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
-    }
-
-    .results-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .bg-sync-note {
-      font-size: 0.82rem;
-      color: var(--accent);
+    .glossary-term {
+      position: relative;
+      display: inline;
+      border-bottom: 1.5px dotted #8a4b1f;
+      background-color: rgba(138, 75, 31, 0.08);
+      border-radius: 3px;
+      padding: 0 2px;
+      cursor: help;
       font-weight: 500;
+      color: #5c2e0e;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .cards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .glossary-term:hover,
+    .glossary-term:focus {
+      background-color: rgba(138, 75, 31, 0.18);
+      color: #3d1d07;
+      outline: none;
     }
 
-    .loading-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .loading-progress {
-      margin-top: 10px;
-      height: 5px;
-      width: 100%;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .loading-progress-bar {
-      height: 100%;
-      width: 45%;
-      background: var(--accent);
-      border-radius: 999px;
-      animation: progressSlide 1.35s ease-in-out infinite;
-    }
-
-    @keyframes progressSlide {
-      0% { transform: translateX(-70%); width: 45%; }
-      50% { transform: translateX(110%); width: 55%; }
-      100% { transform: translateX(-70%); width: 45%; }
-    }
-
-    .skeleton-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .skeleton-line {
-      height: 13px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, var(--surface-alt) 25%, #e5ded0 50%, var(--surface-alt) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-      margin-bottom: 10px;
-    }
-
-    .skeleton-line.short { width: 32%; }
-    .skeleton-line.medium { width: 68%; }
-    .skeleton-line.long { width: 92%; margin-bottom: 0; }
-
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .entry-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .entry-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-    }
-
-    .entry-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
+    .glossary-term::after {
+      content: attr(data-tooltip);
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(6px);
+      width: min(92vw, 440px);
+      background-color: #141b22;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
       font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .badge-book {
-      background: var(--surface-alt);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .badge-book:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .badge-place {
-      background: var(--tag-bg);
-      color: var(--tag-ink);
-    }
-
-    .badge-recon {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-    }
-
-    .entry-date-page {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .participants-line {
-      font-size: 1.04rem;
-      margin: 6px 0 10px;
-      line-height: 1.5;
-    }
-
-    .participants-line .married-surname {
-      font-style: italic;
-      font-weight: 500;
-    }
-
-    .entry-content {
-      margin: 6px 0 10px;
-      font-size: 0.96rem;
-    }
-
-    .entry-notes {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-      padding: 8px 12px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.9rem;
-      margin: 8px 0 12px;
-    }
-
-    .glossary-hint {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 0.8rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-
-    .recon-note {
-      font-size: 0.84rem;
-      color: var(--warn-ink);
-      background: var(--warn-bg);
-      padding: 6px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .relations-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.86rem;
-    }
-
-    .rel-label {
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .rel-link-btn {
-      display: inline-block;
-      margin: 2px 6px 4px 0;
-      padding: 4px 10px;
-      border-radius: 7px;
-      border: 1px solid #d5c5b2;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.83rem;
-      font-weight: 500;
-      cursor: pointer;
+      font-weight: 400;
+      line-height: 1.45;
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      transition: opacity 0.16s ease, transform 0.16s ease;
       text-align: left;
     }
 
-    .rel-link-btn:hover {
-      background: var(--accent);
-      color: #fff;
+    @media (min-width: 768px) {
+      .glossary-term::after {
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 8px);
+        transform: translateX(-50%) translateY(4px);
+        width: max-content;
+        max-width: 340px;
+      }
     }
 
-    .entry-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+    .glossary-term:hover::after,
+    .glossary-term:focus::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .btn {
-      padding: 7px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      color: #fff;
-    }
-
-    mark {
-      background: var(--highlight);
-      color: inherit;
+    mark.search-hit {
+      background-color: #fde68a;
+      color: #1f2933;
       padding: 0 2px;
-      border-radius: 2px;
+      border-radius: 3px;
     }
 
-    .load-more-wrap {
-      margin-top: 20px;
-      text-align: center;
+    .timeline-bar {
+      transition: fill 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 20, 15, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
-      width: 100%;
-      max-width: 920px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      color: var(--accent);
-    }
-
-    .modal-meta {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .transcript-paper {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 22px;
-      font-family: var(--font-ui);
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: var(--ink);
-    }
-
-    .transcript-paper p {
-      margin: 0 0 14px;
-    }
-
-    .transcript-paper p:last-child {
-      margin-bottom: 0;
-    }
-
-    .scan-viewer-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .zoom-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .zoom-readout {
-      min-width: 54px;
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    .scan-stage {
-      position: relative;
-      overflow: hidden;
-      height: 64vh;
-      min-height: 320px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #231f1a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      user-select: none;
-    }
-
-    .scan-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      transform-origin: center center;
-      transition: transform 0.12s ease-out;
-      cursor: zoom-in;
-      will-change: transform;
-    }
-
-    .scan-stage img.zoomed {
-      cursor: grab;
-      transition: none;
-    }
-
-    .scan-stage img.dragging {
-      cursor: grabbing;
-    }
-
-    .scan-stage iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: #fff;
-    }
-
-    .scan-hint {
-      margin-top: 6px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
+    .timeline-bar:hover {
+      opacity: 0.9;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="hero">
-      <div class="hero-top">
-        <div>
-          <h1 id="heroTitle">Księgi gruntowe Państwa Wielkoporębskiego</h1>
-          <p class="subtitle" id="heroSubtitle">
-            Przeglądarka dawnych wpisów majątkowych, rodzinnych i sądowych dla mieszkańców, badaczy oraz osób rozpoczynających poszukiwania genealogiczne.
+<body class="min-h-screen flex flex-col font-sans antialiased text-archive-800">
+
+  <!-- Top Utility & Language Bar -->
+  <div class="bg-archive-900 text-parchment-100 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-parchment-200">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+        <span data-i18n="topStripBadge">Archiwum Narodowe w Krakowie (ANK) • Zasób dawnych ksiąg</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-parchment-300 text-xs hidden sm:inline" data-i18n="langLabel">Język:</span>
+        <div class="inline-flex rounded-lg bg-white/10 p-0.5 border border-white/15" role="group" aria-label="Language switcher">
+          <button
+            id="btnLangPl"
+            type="button"
+            onclick="setLanguage('pl')"
+            class="px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer bg-amber-500 text-archive-900"
+          >
+            PL
+          </button>
+          <button
+            id="btnLangEn"
+            type="button"
+            onclick="setLanguage('en')"
+            class="px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer text-parchment-200 hover:text-white"
+          >
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Archival Header (Wariant 2) -->
+  <header class="bg-parchment-100 border-b border-parchment-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+        <div class="max-w-4xl">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-accent-700 mb-2" data-i18n="eyebrowText">
+            Kwerenda źródeł historycznych • Księgi gruntowe i ingrossacyjne
+          </p>
+          <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-archive-900 leading-snug">
+            <span data-i18n="heroTitle">Państwo Wielkoporębskie — Indeks Wpisów</span>
+          </h1>
+          <!-- Wariant 2 Header Origin Text -->
+          <p id="headerOriginText" class="mt-3 text-sm sm:text-base text-archive-800/90 leading-relaxed max-w-3xl">
+            Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w ANK, uzupełniony o zrekonstruowane partie zapisów).
           </p>
         </div>
-        <div class="hero-right">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" class="lang-btn active" data-lang="pl">PL</button>
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
+
+        <!-- Quick Dataset Utility Actions -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="openDataLoaderModal()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-parchment-50 text-archive-800 border border-parchment-300 text-xs sm:text-sm font-medium shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span data-i18n="btnImportData">Wczytaj / edytuj dane JSON</span>
+          </button>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-accent-700 hover:bg-accent-600 text-white text-xs sm:text-sm font-medium shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span data-i18n="btnResetTop">Resetuj widok</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Educational "How to read entries" Guide Block -->
+      <section aria-labelledby="guideHeading" class="mt-7 bg-white rounded-2xl border border-parchment-300 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-100 text-accent-700 font-serif font-semibold text-base">
+              i
+            </span>
+            <h2 id="guideHeading" class="font-serif text-lg sm:text-xl font-semibold text-archive-900" data-i18n="guideTitle">
+              Jak czytać wpisy i nazwiska?
+            </h2>
           </div>
-          <div class="stats-pill" id="totalStatsPill">Pobieranie bazy danych ksiąg gruntowych…</div>
+          <button
+            type="button"
+            id="btnToggleGuide"
+            onclick="toggleGuideBody()"
+            class="text-xs sm:text-sm font-medium text-accent-700 hover:text-accent-600 cursor-pointer"
+            data-i18n="btnHideGuide"
+          >
+            Zwiń wskazówki
+          </button>
         </div>
-      </div>
 
-      <div class="guide-box">
-        <div class="guide-grid">
-          <div class="guide-item">
-            <strong id="guide1Title">1. Jak czytać nazwiska?</strong>
-            <span id="guide1Text">W polu uczestników <em>kursywa</em> oznacza nazwisko kobiety po mężu.</span>
+        <div id="guideBody" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-archive-800/95 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200">
+            <h3 class="font-semibold text-archive-900 mb-1" data-i18n="guideItalicTitle">
+              Nazwiska po mężu (kursywa)
+            </h3>
+            <p data-i18n="guideItalicDesc">
+              W wykazach uczestników <em class="italic font-serif text-base">kursywa</em> oznacza nazwisko kobiety po mężu, natomiast zapis prosty (bez kursywy) wskazuje zazwyczaj na nazwisko rodowe lub panieńskie.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200">
+            <h3 class="font-semibold text-archive-900 mb-1" data-i18n="guideBynamesTitle">
+              Przydomki i nazwy gruntowe
+            </h3>
+            <p data-i18n="guideBynamesDesc">
+              W dawnych wpisach obok lub zamiast właściwego nazwiska często występują przydomki — nierzadko wywodzące się bezpośrednio od nazwy <em>roli</em> albo <em>zarębku</em>, na którym dana osoba siedziała lub gospodarowała.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200">
+            <h3 class="font-semibold text-archive-900 mb-1" data-i18n="guideLandTitle">
+              Podziały gruntów: role i czwarcizny
+            </h3>
+            <p data-i18n="guideLandDesc">
+              Pierwotne nadziały (<em>role</em>, <em>zarębki</em>) z biegiem pokoleń dzielono między spadkobierców na mniejsze części — często na <strong>czwarcizny</strong> (ćwierci roli) i dalsze ułamki, co rodziło liczne zapisy o działach rodzinnych, granicach i spłatach.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200">
+            <h3 class="font-semibold text-archive-900 mb-1" data-i18n="guideCurrencyTitle">
+              Waluty: złote górskie, reńskie oraz W. W. / Mon. Konw.
+            </h3>
+            <p data-i18n="guideCurrencyDesc">
+              W rozliczeniach występują <strong>złote górskie</strong> i <strong>złote reńskie</strong> oraz dopiski <strong>W. W.</strong> (<em>Waluta Wiedeńska</em> — papierowa, o niższej wartości) i <strong>Mon. Konw.</strong> (<em>Moneta Konwencyjna</em> — pełnowartościowa moneta kruszcowa). Stały przelicznik po ujednoliceniu to <strong>1 Mon. Konw. = 2,5 W. W.</strong> (czyli <strong>100 W. W. = 40 Mon. Konw.</strong>).
+            </p>
           </div>
         </div>
+      </section>
+    </div>
+  </header>
 
-        <div class="examples-bar">
-          <span class="label" id="examplesLabel">Przykłady na start:</span>
-          <button type="button" class="chip-btn" data-example-q="Krzan" id="exKrzan">Nazwisko: Krzan</button>
-          <button type="button" class="chip-btn" data-example-place="Konina" id="exKonina">Miejscowość: Konina</button>
-          <button type="button" class="chip-btn" data-example-q="wianowy" id="exWiano">Zapis wianowy</button>
-          <button type="button" class="chip-btn" data-example-q="spłat" id="exSplata">Spłat majątku</button>
-          <button type="button" class="chip-btn" id="resetAllBtn">Wyczyść wszystko</button>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Search, Transcript Toggle & Advanced Filters Card -->
+    <section aria-label="Wyszukiwanie i filtrowanie wpisów" class="bg-white rounded-2xl border border-parchment-300 p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row gap-3.5 items-stretch lg:items-center">
+        <!-- Main Search Box -->
+        <div class="relative flex-1">
+          <label for="searchInput" class="sr-only" data-i18n="searchPlaceholder">Szukaj w indeksie...</label>
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="search"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Szukaj po osobie, przydomku, roli, czwarciznie, walucie lub treści..."
+            data-i18n-placeholder="searchPlaceholder"
+            class="w-full pl-11 pr-10 py-2.5 rounded-xl border border-parchment-300 bg-parchment-50/60 focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-600/20 outline-none text-sm sm:text-base transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearchInput()"
+            title="Wyczyść wyszukiwanie"
+            class="hidden absolute inset-y-0 right-2.5 px-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Transcript Toggle & Advanced Filters Toggle -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+          <button
+            id="btnToggleTranscriptMode"
+            type="button"
+            onclick="toggleTranscriptMode()"
+            aria-pressed="false"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-parchment-300 bg-parchment-50 hover:bg-parchment-100 text-archive-900 text-sm font-medium transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span data-i18n="btnShowTranscript">Pokaż transkrypcję</span>
+          </button>
+
+          <button
+            id="btnAdvancedFilters"
+            type="button"
+            onclick="toggleAdvancedFilters()"
+            aria-expanded="false"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-50 text-archive-900 text-sm font-medium transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+            <span data-i18n="btnMoreFilters">Więcej filtrów</span>
+          </button>
         </div>
       </div>
-    </header>
 
-    <section class="controls-panel" aria-label="Search and filters">
-      <div class="search-row">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Wpisz nazwisko, imię, miejscowość, treść lub hasło z przedmiotu sprawy (np. Krzan, Poręba Wielka, testament)…"
-          autocomplete="off"
-        />
-        <button type="button" class="clear-btn" id="clearSearchBtn" title="Wyczyść wyszukiwanie">×</button>
-      </div>
-
-      <div class="filters-row">
+      <!-- Collapsible Advanced Filters Panel -->
+      <div id="advancedFiltersPanel" class="hidden pt-4 border-t border-parchment-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         <div>
-          <select id="placeFilter" class="filter-select" aria-label="Locality filter">
-            <option value="">Wszystkie miejscowości</option>
+          <label for="filterRegister" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1" data-i18n="filterRegisterLabel">
+            Księga / zespół
+          </label>
+          <select id="filterRegister" onchange="applyFilters()" class="w-full rounded-xl border border-parchment-300 bg-parchment-50/70 px-3 py-2 text-sm focus:bg-white focus:border-accent-600 outline-none">
+            <option value="" data-i18n="allOption">Wszystkie</option>
           </select>
         </div>
 
-        <div class="toggles-group">
-          <label class="toggle-label">
-            <input type="checkbox" id="onlyTranscriptsToggle" />
-            <span id="lblOnlyTranscripts">Tylko z transkrypcją</span>
+        <div>
+          <label for="filterCategory" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1" data-i18n="filterCategoryLabel">
+            Typ czynności
           </label>
-          <label class="toggle-label">
-            <input type="checkbox" id="onlyRelationsToggle" />
-            <span id="lblOnlyRelations">Tylko z powiązanymi wpisami</span>
-          </label>
-          <label class="toggle-label">
-            <input type="checkbox" id="onlyScansToggle" />
-            <span id="lblOnlyScans">Tylko ze skanami</span>
-          </label>
-        </div>
-      </div>
-
-      <button type="button" class="more-filters-toggle" id="moreFiltersBtn">
-        Więcej filtrów (księga)
-      </button>
-      <div class="more-filters-drawer" id="moreFiltersDrawer">
-        <label for="bookFilter" id="lblBookFilter" style="display:block;font-size:0.84rem;color:var(--muted);margin-bottom:4px;">
-          Zawęź do konkretnej księgi:
-        </label>
-        <select id="bookFilter" class="filter-select" style="max-width:360px;">
-          <option value="">Wszystkie księgi</option>
-        </select>
-      </div>
-
-      <div class="timeline-box">
-        <div class="timeline-header">
-          <span class="timeline-title" id="timelineTitle">Oś czasu wpisów</span>
-          <span class="range-readout" id="yearRangeLabel">Zakres: —</span>
+          <select id="filterCategory" onchange="applyFilters()" class="w-full rounded-xl border border-parchment-300 bg-parchment-50/70 px-3 py-2 text-sm focus:bg-white focus:border-accent-600 outline-none">
+            <option value="" data-i18n="allOption">Wszystkie</option>
+          </select>
         </div>
 
-        <div class="histogram" id="yearHistogram" aria-hidden="true"></div>
-        <div class="timeline-axis" id="yearAxis" aria-hidden="true"></div>
+        <div>
+          <label for="filterLandUnit" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1" data-i18n="filterLandLabel">
+            Grunt / rola / czwarcizna
+          </label>
+          <select id="filterLandUnit" onchange="applyFilters()" class="w-full rounded-xl border border-parchment-300 bg-parchment-50/70 px-3 py-2 text-sm focus:bg-white focus:border-accent-600 outline-none">
+            <option value="" data-i18n="allOption">Wszystkie</option>
+          </select>
+        </div>
 
-        <div class="dual-sliders">
-          <div class="slider-wrap">
-            <label for="yearFromSlider"><span id="lblYearFrom">Rok początkowy:</span> <strong id="yearFromVal">—</strong></label>
-            <input type="range" id="yearFromSlider" min="1750" max="1875" value="1750" />
-          </div>
-          <div class="slider-wrap">
-            <label for="yearToSlider"><span id="lblYearTo">Rok końcowy:</span> <strong id="yearToVal">—</strong></label>
-            <input type="range" id="yearToSlider" min="1750" max="1875" value="1875" />
+        <div>
+          <label for="filterYearFrom" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1" data-i18n="filterYearRangeLabel">
+            Zakres lat (od – do)
+          </label>
+          <div class="flex items-center gap-1.5">
+            <input
+              id="filterYearFrom"
+              type="number"
+              min="1650"
+              max="1950"
+              placeholder="od"
+              onchange="applyFilters()"
+              class="w-1/2 rounded-xl border border-parchment-300 bg-parchment-50/70 px-2.5 py-2 text-sm focus:bg-white focus:border-accent-600 outline-none"
+            />
+            <input
+              id="filterYearTo"
+              type="number"
+              min="1650"
+              max="1950"
+              placeholder="do"
+              onchange="applyFilters()"
+              class="w-1/2 rounded-xl border border-parchment-300 bg-parchment-50/70 px-2.5 py-2 text-sm focus:bg-white focus:border-accent-600 outline-none"
+            />
           </div>
         </div>
 
-        <div class="timeline-footer">
-          <label class="toggle-label">
-            <input type="checkbox" id="includeUndatedToggle" checked />
-            <span id="lblIncludeUndated">Uwzględniaj także wpisy bez daty w wpisie</span>
+        <div>
+          <label for="filterTranscriptOnly" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1" data-i18n="filterSourceStatusLabel">
+            Transkrypcja / status
           </label>
-          <button type="button" class="chip-btn" id="resetYearBtn">Cały zakres lat</button>
+          <select id="filterTranscriptOnly" onchange="applyFilters()" class="w-full rounded-xl border border-parchment-300 bg-parchment-50/70 px-3 py-2 text-sm focus:bg-white focus:border-accent-600 outline-none">
+            <option value="" data-i18n="allOption">Wszystkie</option>
+            <option value="has_transcript" data-i18n="onlyWithTranscript">Tylko z transkrypcją</option>
+            <option value="reconstructed" data-i18n="onlyReconstructed">Tylko rekonstrukcje</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filters Bar -->
+      <div id="activeFiltersBar" class="hidden flex-wrap items-center justify-between gap-2 pt-3 border-t border-parchment-200 text-xs sm:text-sm">
+        <div id="activeFilterChips" class="flex flex-wrap items-center gap-2"></div>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="text-accent-700 hover:text-accent-600 font-semibold underline cursor-pointer shrink-0"
+          data-i18n="clearAllFilters"
+        >
+          Wyczyść wszystko
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Timeline Section -->
+    <section aria-labelledby="timelineHeading" class="bg-white rounded-2xl border border-parchment-300 p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div>
+          <h2 id="timelineHeading" class="font-serif text-lg font-semibold text-archive-900" data-i18n="timelineTitle">
+            Oś czasu wpisów (kliknij słupek, aby filtrować po roku lub okresie)
+          </h2>
+          <p class="text-xs text-slate-600" data-i18n="timelineHint">
+            Najedź na słupek, aby zobaczyć dokładny rok/okres i liczbę wpisów; ponowne kliknięcie zdejmuje filtr roku.
+          </p>
+        </div>
+        <div id="timelineTooltipReadout" class="text-xs font-medium text-accent-700 bg-accent-100/70 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+          <span data-i18n="timelineDefaultReadout">Wskaż słupek na osi czasu</span>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <div id="timelineContainer" class="min-w-[540px] w-full relative"></div>
+      </div>
+    </section>
+
+    <!-- Results Summary, Sort & Page Size Controls -->
+    <section aria-label="Podsumowanie wyników i sortowanie" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-parchment-100/80 border border-parchment-300 rounded-2xl px-4 py-3">
+      <div id="resultsSummary" class="text-sm font-medium text-archive-900">
+        Znaleziono 0 wpisów
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+        <div class="flex items-center gap-1.5">
+          <label for="sortSelect" class="text-slate-600 font-medium" data-i18n="sortLabel">Sortuj:</label>
+          <select id="sortSelect" onchange="handleSortChange(this.value)" class="rounded-lg border border-parchment-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm focus:border-accent-600 outline-none">
+            <option value="year_asc" data-i18n="sortYearAsc">Chronologicznie (najstarsze)</option>
+            <option value="year_desc" data-i18n="sortYearDesc">Chronologicznie (najnowsze)</option>
+            <option value="register_asc" data-i18n="sortRegisterAsc">Księga i karta / strona</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="pageSizeSelect" class="text-slate-600 font-medium" data-i18n="pageSizeLabel">Na stronę:</label>
+          <select id="pageSizeSelect" onchange="handlePageSizeChange(this.value)" class="rounded-lg border border-parchment-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm focus:border-accent-600 outline-none">
+            <option value="6">6</option>
+            <option value="12" selected>12</option>
+            <option value="24">24</option>
+          </select>
         </div>
       </div>
     </section>
 
-    <div class="results-meta">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-        <span id="resultsCount">Pobieranie bazy danych ksiąg gruntowych…</span>
-        <span class="bg-sync-note" id="bgSyncNote"></span>
-      </div>
-      <div id="activeFiltersSummary"></div>
+    <!-- Entries Cards Grid -->
+    <section id="entriesList" aria-label="Lista wpisów archiwalnych" class="grid grid-cols-1 gap-4"></section>
+
+    <!-- Pagination Controls -->
+    <nav id="paginationNav" aria-label="Paginacja wyników" class="flex flex-wrap items-center justify-between gap-3 pt-2"></nav>
+  </main>
+
+  <!-- Archival Footer -->
+  <footer class="bg-archive-900 text-parchment-200 border-t border-white/10 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 text-xs sm:text-sm space-y-2">
+      <p class="font-semibold text-white" data-i18n="footerHeading">
+        Państwo Wielkoporębskie — Indeks ksiąg gruntowych i ingrossacyjnych
+      </p>
+      <p id="footerOriginText" class="text-parchment-300 leading-relaxed">
+        Źródła: księgi gruntowe i ingrossacyjne Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie — ANK), w tym zrekonstruowane partie zapisów oraz transkrypcje robocze i badawcze.
+      </p>
+      <p class="text-parchment-300/80 text-xs pt-1" data-i18n="footerNote">
+        Wskazówka: najedź na podkreślone terminy historyczne w „Przedmiocie sprawy”, aby zobaczyć objaśnienia (m.in. czwarcizna, złote górskie/reńskie, W. W., Mon. Konw.).
+      </p>
     </div>
+  </footer>
 
-    <main class="cards-list" id="cardsContainer"></main>
-
-    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
-      <button type="button" class="btn btn-primary" id="loadMoreBtn">Pokaż więcej wpisów</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <div class="modal-head">
+  <!-- Entry Inspection Modal (Scan + Full Transcript + Keyboard Nav: Esc, ArrowLeft, ArrowRight) -->
+  <div
+    id="entryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalEntryTitle"
+    class="hidden fixed inset-0 z-50 bg-archive-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+    onclick="handleModalBackdropClick(event)"
+  >
+    <div class="bg-white rounded-2xl border border-parchment-300 max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-parchment-100 border-b border-parchment-300 flex items-start justify-between gap-4">
         <div>
-          <h2 class="modal-title" id="modalTitle">Podgląd</h2>
-          <div class="modal-meta" id="modalMeta"></div>
+          <div id="modalEntryMeta" class="text-xs font-semibold uppercase tracking-wider text-accent-700"></div>
+          <h2 id="modalEntryTitle" class="font-serif text-lg sm:text-xl font-semibold text-archive-900 mt-0.5"></h2>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="btn" id="modalBackBtn" style="display:none;">← Wróć</button>
-          <button type="button" class="btn" id="modalCloseBtn">Zamknij</button>
+        <button
+          type="button"
+          onclick="closeEntryModal()"
+          aria-label="Zamknij okno (Esc)"
+          class="p-2 rounded-lg text-slate-600 hover:text-archive-900 hover:bg-parchment-200/70 transition cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modalEntryBody" class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1"></div>
+
+      <!-- Modal Footer with Prev / Next / Copy Citation / Esc Hint -->
+      <div class="px-5 py-3.5 bg-parchment-50 border-t border-parchment-300 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <button
+            id="btnModalPrev"
+            type="button"
+            onclick="navigateModalEntry(-1)"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <span>←</span>
+            <span data-i18n="btnPrevEntry">Poprzedni</span>
+          </button>
+          <button
+            id="btnModalNext"
+            type="button"
+            onclick="navigateModalEntry(1)"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <span data-i18n="btnNextEntry">Następny</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="hidden md:inline text-xs text-slate-500" data-i18n="modalKeyboardHint">
+            Skróty: ← / → wpis, Esc zamknij
+          </span>
+          <button
+            id="btnModalCopyCitation"
+            type="button"
+            onclick="copyModalCitation()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-accent-700 hover:bg-accent-600 text-white font-medium cursor-pointer"
+          >
+            <span data-i18n="btnCopyCitation">Kopiuj cytat</span>
+          </button>
         </div>
       </div>
-      <div id="modalBody"></div>
     </div>
   </div>
+
+  <!-- Data Loader / JSON Editor Modal -->
+  <div
+    id="dataLoaderModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dataLoaderTitle"
+    class="hidden fixed inset-0 z-50 bg-archive-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+    onclick="handleDataModalBackdropClick(event)"
+  >
+    <div class="bg-white rounded-2xl border border-parchment-300 max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-parchment-100 border-b border-parchment-300 flex items-center justify-between">
+        <h2 id="dataLoaderTitle" class="font-serif text-lg sm:text-xl font-semibold text-archive-900" data-i18n="dataModalTitle">
+          Podmiana lub rozszerzenie danych wpisów (JSON)
+        </h2>
+        <button
+          type="button"
+          onclick="closeDataLoaderModal()"
+          class="p-2 rounded-lg text-slate-600 hover:text-archive-900 hover:bg-parchment-200/70 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3 flex-1">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="dataModalDesc">
+          Możesz wkleić własną tablicę obiektów JSON (lub wyeksportować bieżące wpisy) i odświeżyć indeks na żywo. Każdy wpis może zawierać pola: <code>id</code>, <code>year</code>, <code>dateDisplay</code>, <code>register</code>, <code>folio</code>, <code>entryNo</code>, <code>category</code>, <code>landUnit</code>, <code>reconstructed</code>, <code>participants</code> (<code>{ name, marriedItalic, role }</code>), <code>subject</code>, <code>transcript</code>, <code>citation</code>.
+        </p>
+        <div id="dataLoaderError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+        <textarea
+          id="jsonDataTextarea"
+          rows="14"
+          class="w-full rounded-xl border border-parchment-300 bg-parchment-50 p-3 font-mono text-xs text-archive-900 focus:bg-white focus:border-accent-600 outline-none"
+        ></textarea>
+      </div>
+      <div class="px-5 py-3.5 bg-parchment-50 border-t border-parchment-300 flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onclick="restoreDefaultSampleData()"
+          class="px-3.5 py-2 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-xs sm:text-sm font-medium cursor-pointer"
+          data-i18n="btnRestoreSample"
+        >
+          Przywróć przykładowe wpisy
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="closeDataLoaderModal()"
+            class="px-3.5 py-2 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-xs sm:text-sm font-medium cursor-pointer"
+            data-i18n="btnCancel"
+          >
+            Anuluj
+          </button>
+          <button
+            type="button"
+            onclick="saveCustomJsonData()"
+            class="px-4 py-2 rounded-xl bg-accent-700 hover:bg-accent-600 text-white text-xs sm:text-sm font-medium cursor-pointer"
+            data-i18n="btnApplyJson"
+          >
+            Zastosuj dane
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Status Notification -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-5 right-5 z-50 bg-archive-900 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl border border-white/15"
+  ></div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynW5LsBKgNMaacilsc5-dUDtTrEu8A0rgL8wjGgVTtpIg-8bUUTdMFZ9I1tQmdnc6YPw/exec';
-    const STORAGE_KEY = 'ksiegi_wielkoporebskie_v4';
-    const DEFAULT_MAX_YEAR = 1875;
+    /**
+     * =========================================================================
+     * 1. HISTORICAL GLOSSARY DEFINITIONS (PL & EN)
+     * Highlighted inside "Przedmiot sprawy" (Subject of the Case) and previews.
+     * =========================================================================
+     */
+    const GLOSSARY_TERMS = [
+      {
+        id: 'czwarcizna',
+        // Matches czwarcizna, czwarcizny, czwarciznę, czwarcizną, czwarciznach, etc.
+        pattern: /\bczwarcizn[aąeęiouy]?(?:ch|mi|om)?\b/gi,
+        pl: 'Czwarcizna — dawna część gruntu (zwykle ćwierć roli) powstała z dziedzicznego podziału większego nadziału.',
+        en: 'Czwarcizna — historical land fraction (typically a quarter of a role) resulting from hereditary partition of a larger holding.'
+      },
+      {
+        id: 'mon_konw',
+        // Matches Mon. Konw., Mon.Konw., M.K.
+        pattern: /\bMon\.?\s*Konw\.?\b/gi,
+        pl: 'Moneta Konwencyjna (Mon. Konw.) — pełnowartościowa waluta kruszcowa; stały przelicznik: 1 złr. Mon. Konw. = 2,5 złr. W. W. (100 W. W. = 40 Mon. Konw.).',
+        en: 'Convention Coinage (Mon. Konw.) — standard bullion currency; fixed rate: 1 fl. Mon. Konw. = 2.5 fl. W. W. (100 W. W. = 40 Mon. Konw.).'
+      },
+      {
+        id: 'ww',
+        // Matches W. W. or W.W.
+        pattern: /\bW\.?\s*W\.?\b/g,
+        pl: 'Waluta Wiedeńska (W. W.) — dawna waluta papierowa o niższej wartości niż Moneta Konwencyjna (relacja 2,5 : 1 względem Mon. Konw., czyli 100 W. W. = 40 Mon. Konw.).',
+        en: 'Vienna Currency (W. W.) — former paper currency of lower value than Convention Coinage (2.5 : 1 ratio to Mon. Konw., i.e., 100 W. W. = 40 Mon. Konw.).'
+      },
+      {
+        id: 'zlote_gorskie',
+        pattern: /\bzłot(?:ych|e|ym|ymi|ego|emu|ej)\s+górsk(?:ich|ie|im|imi|iego|iemu|iej)\b/gi,
+        pl: 'Złote górskie — dawne określenie jednostki pieniężnej/obrachunkowej występujące w wpisach spłat, wycen i aktów majątkowych.',
+        en: 'Złote górskie ("mountain guilders") — historical accounting/currency designation used in buyouts, valuations, and property records.'
+      },
+      {
+        id: 'zlote_renskie',
+        pattern: /\bzłot(?:ych|e|ym|ymi|ego|emu|ej)\s+reńsk(?:ich|ie|im|imi|iego|iemu|iej)\b/gi,
+        pl: 'Złote reńskie — dawne określenie jednostki pieniężnej/obrachunkowej (floren reński) w rozliczeniach i aktach majątkowych.',
+        en: 'Złote reńskie (Rhenish guilders/florins) — historical accounting/currency designation used in property settlements and valuations.'
+      },
+      {
+        id: 'zarebek',
+        pattern: /\bzaręb(?:ek|ku|ki|ków|kiem|kach)\b/gi,
+        pl: 'Zarębek — dawny nadział lub polana/parcela wykarczowana i zagospodarowana na grunt rolny, często dająca początek przydomkowi.',
+        en: 'Zarębek — historical cleared plot or smallholding carved out for cultivation, often giving rise to a family byname.'
+      },
+      {
+        id: 'rola',
+        pattern: /\brol(?:a|i|ę|ą|e|i|ach|ami)\b/gi,
+        pl: 'Rola — podstawowy dawny nadział gruntu chłopskiego/góralskiego wraz z zabudowaniami, dzielony z czasem na mniejsze części.',
+        en: 'Rola — traditional peasant/highland landholding unit with farmstead, later subdivided into smaller fractions.'
+      },
+      {
+        id: 'ingrosacja',
+        pattern: /\bingrosac(?:ja|ji|ję|ją|ji)\b/gi,
+        pl: 'Ingrosacja — urzędowe wpisanie (przepisanie) dokumentu lub umowy do księgi publicznej/dworskiej dla nadania mocy prawnej i trwałości.',
+        en: 'Ingrossation — official copying/entering of a deed or contract into a public or estate register for legal validity and permanence.'
+      }
+    ];
 
+    /**
+     * =========================================================================
+     * 2. SAMPLE DATASET (ENTRIES_DATA) — PAŃSTWO WIELKOPORĘBSKIE (ANK)
+     * Replace or expand this array via the "Wczytaj / edytuj dane JSON" button
+     * or directly in the source code.
+     * =========================================================================
+     */
+    const DEFAULT_ENTRIES_DATA = [
+      {
+        id: 'wp-1748-01',
+        year: 1748,
+        dateDisplay: '1748-05-14',
+        register: 'Księga gruntowa Państwa Wielkoporębskiego I',
+        folio: 'k. 12v–13r',
+        entryNo: 'nr 4',
+        category: 'Dział i spłata gruntowa',
+        landUnit: 'Rola i czwarcizna',
+        reconstructed: false,
+        participants: [
+          { name: 'Maciej Kowalczyk', marriedItalic: false, role: 'sprzedający / działający' },
+          { name: 'Zofia z Kowalczyków', marriedItalic: false, role: 'siostra / współdziedziczka' },
+          { name: 'Zofia Budzowa', marriedItalic: true, role: 'żona kupującego' },
+          { name: 'Jędrzej Budz (przyd. Na Roli)', marriedItalic: false, role: 'nabywca' }
+        ],
+        subject: 'Ingrosacja układu o podziale roli na dwie równe części oraz odstąpieniu jednej czwarcizny za kwotę 180 złotych górskich spłacanych ratami.',
+        transcript: 'Roku Pańskiego 1748 dnia 14 miesiąca maja przed urzędem Państwa Wielkoporębskiego stanęli osobiście Maciej Kowalczyk oraz Jędrzej Budz zwany Na Roli wraz z małżonką swoją Zofią Budzową, zeznając dobrowolnie, iż czwarciznę gruntu z dawnej roli odstępują i na tę spłatę 180 złotych górskich ustanawiają.',
+        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. grunt. I, k. 12v–13r, wpis nr 4 (1748-05-14).'
+      },
+      {
+        id: 'wp-1763-02',
+        year: 1763,
+        dateDisplay: '1763-11-03',
+        register: 'Księga ingrossacyjna Państwa Wielkoporębskiego II',
+        folio: 'k. 48r',
+        entryNo: 'nr 19',
+        category: 'Zarębek i granice',
+        landUnit: 'Zarębek',
+        reconstructed: false,
+        participants: [
+          { name: 'Tomasz Zaręba (z Zarębka)', marriedItalic: false, role: 'posiadacz zarębku' },
+          { name: 'Agnieszka Zarębina', marriedItalic: true, role: 'małżonka' },
+          { name: 'Bartłomiej Fudala', marriedItalic: false, role: 'sąsiad graniczny' }
+        ],
+        subject: 'Zeznanie graniczne dotyczące zarębku pod lasem oraz wyceny pożytków na 95 złotych reńskich z zaznaczeniem dawnego przydomku od zarębku.',
+        transcript: 'Działo się w kancelarii Państwa Wielkoporębskiego dnia 3 listopada 1763 roku. Tomasz Zaręba, którego przydomek od zarębku pochodzi, wraz z małżonką Agnieszką Zarębiną granice zarębku z Bartłomiejem Fudalą opisali, szacując wartość poprawy na 95 złotych reńskich.',
+        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. ingross. II, k. 48r, wpis nr 19 (1763-11-03).'
+      },
+      {
+        id: 'wp-1784-03',
+        year: 1784,
+        dateDisplay: '1784-02-22',
+        register: 'Księga gruntowa Państwa Wielkoporębskiego III',
+        folio: 'k. 91v',
+        entryNo: 'nr 7',
+        category: 'Zapis wianowy i oprawa',
+        landUnit: 'Czwarcizna',
+        reconstructed: true,
+        participants: [
+          { name: 'Jan Ligęza', marriedItalic: false, role: 'mąż' },
+          { name: 'Marianna Ligęzina', marriedItalic: true, role: 'żona' },
+          { name: 'Katarzyna z Ligęzów', marriedItalic: false, role: 'rodzina' }
+        ],
+        subject: 'Zrekonstruowany wpis o zapisie oprawy i wiana na jednej czwarciznie roli w kwocie 240 złotych reńskich oraz 120 złotych górskich.',
+        transcript: '[Rekonstrukcja na podstawie powiązanych zapisków] Marianna Ligęzina na zabezpieczenie posagu i wiana otrzymuje prawo do części gruntu na czwarciznie, wycenionej łącznie na 240 złotych reńskich oraz 120 złotych górskich.',
+        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. grunt. III, k. 91v, wpis nr 7 [rekonstrukcja] (1784-02-22).'
+      },
+      {
+        id: 'wp-1814-04',
+        year: 1814,
+        dateDisplay: '1814-07-19',
+        register: 'Księga ingrossacyjna Państwa Wielkoporębskiego IV',
+        folio: 'k. 15r–16r',
+        entryNo: 'nr 12',
+        category: 'Spłata rodzinna',
+        landUnit: 'Czwarcizna',
+        reconstructed: false,
+        participants: [
+          { name: 'Wojciech Nowak (przyd. Gąsior)', marriedItalic: false, role: 'spłacający' },
+          { name: 'Regina Nowakowa', marriedItalic: true, role: 'żona' },
+          { name: 'Franciszek Nowak', marriedItalic: false, role: 'brat / współspadkobierca' }
+        ],
+        subject: 'Kwitacja ze spłaty udziału w czwarciznie po ojcu w wysokości 500 złr. W. W. (Waluta Wiedeńska) z odniesieniem do wartości w Mon. Konw.',
+        transcript: 'Roku 1814 dnia 19 lipca. Wojciech Nowak zwany Gąsior i Regina Nowakowa zeznają, że Franciszkowi Nowakowi z tytułu spłaty części czwarcizny wypłacili 500 złr. W. W., co przy przeliczeniu wedle stopy 2,5 : 1 odpowiada 200 złr. Mon. Konw.',
+        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. ingross. IV, k. 15r–16r, wpis nr 12 (1814-07-19).'
+      },
+      {
+        id: 'wp-1826-05',
+        year: 1826,
+        dateDisplay: '1826-09-08',
+        register: 'Księga gruntowa Państwa Wielkoporębskiego V',
+        folio: 'k. 64r',
+        entryNo: 'nr 31',
+        category: 'Kupno-sprzedaż gruntu',
+        landUnit: 'Rola i czwarcizna',
+        reconstructed: false,
+        participants: [
+          { name: 'Józef Talaga', marriedItalic: false, role: 'nabywca' },
+          { name: 'Ewa Talagowa', marriedItalic: true, role: 'żona' },
+          { name: 'Antoni Piętoń', marriedItalic: false, role: 'zbywca' },
+          { name: 'Helena Piętoniowa', marriedItalic: true, role: 'żona zbywcy' }
+        ],
+        subject: 'Kontrakt kupna-sprzedaży półtorej czwarcizny na dawnej roli za cenę 300 złr. Mon. Konw. (odpowiadającą 750 złr. W. W.).',
+        transcript: 'Dnia 8 września 1826 roku spisano kontrakt, mocą którego Antoni Piętoń z małżonką Heleną Piętoniową sprzedają Józefowi Talandze i Ewie Talagowej półtorej czwarcizny z dawnej roli za sumę 300 złr. Mon. Konw.',
+        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. grunt. V, k. 64r, wpis nr 31 (1826-09-08).'
+      },
+      {
+        id: 'wp-1839-06',
+        year: 1839,
+        dateDisplay: '1839-03-27',
+        register: 'Księga ingrossacyjna Państwa Wielkoporębskiego VI',
+        folio: 'k. 102v',
+        entryNo: 'nr 5',
+        category: 'Dział i spłata gruntowa',
+        landUnit: 'Zarębek',
+        reconstructed: true,
+        participants: [
+          { name: 'Szymon Świder', marriedItalic: false, role: 'dziedzic' },
+          { name: 'Magdalena Świderkowa', marriedItalic: true, role: 'żona' },
+          { name: 'Katarzyna Świderówna', marriedItalic: false, role: 'siostra' }
+        ],
+        subject: 'Zrekonstruowany wpis o podziale zarębku na dwie czwarcizny i spłacie siostrzanej w kwocie 250 złr. W. W. (100 złr. Mon. Konw.).',
+        transcript: '[Rekonstrukcja na podstawie indeksów i odpisów] Szymon Świder wraz z żoną Magdaleną Świderkową zobowiązują się spłacić Katarzynę Świderównę z jej udziału na podzielonym zarębku kwotą 250 złr. W. W. (100 złr. Mon. Konw.).',
+        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. ingross. VI, k. 102v, wpis nr 5 [rekonstrukcja] (1839-03-27).'
+      },
+      {
+        id: 'wp-1851-07',
+        year: 1851,
+        dateDisplay: '1851-01-18',
+        register: 'Księga gruntowa Państwa Wielkoporębskiego V',
+        folio: 'k. 119r',
+        entryNo: 'nr 14',
+        category: 'Spłata rodzinna',
+        landUnit: 'Rola i czwarcizna',
+        reconstructed: false,
+        participants: [
+          { name: 'Walenty Kurek (przyd. spod Potoka)', marriedItalic: false, role: 'gospodarz' },
+          { name: 'Anna Kurkowa', marriedItalic: true, role: 'małżonka' },
+          { name: 'Paweł Kurek', marriedItalic: false, role: 'syn' }
+        ],
+        subject: 'Ingrosacja ugody majątkowej na roli oraz spłaty rodzinnej w wysokości 160 złr. Mon. Konw. na rzecz syna.',
+        transcript: 'Dnia 18 stycznia 1851 roku Walenty Kurek zwany spod Potoka i Anna Kurkowa zapisują synowi Pawłowi spłatę w sumie 160 złr. Mon. Konw. z zabezpieczeniem na gruncie roli.',
+        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. grunt. V, k. 119r, wpis nr 14 (1851-01-18).'
+      },
+      {
+        id: 'wp-1796-08',
+        year: 1796,
+        dateDisplay: '1796-10-05',
+        register: 'Księga ingrossacyjna Państwa Wielkoporębskiego III',
+        folio: 'k. 134r–135r',
+        entryNo: 'nr 28',
+        category: 'Kupno-sprzedaż gruntu',
+        landUnit: 'Zarębek',
+        reconstructed: false,
+        participants: [
+          { name: 'Grzegorz Wrona', marriedItalic: false, role: 'sprzedający' },
+          { name: 'Jadwiga Wronowa', marriedItalic: true, role: 'żona sprzedającego' },
+          { name: 'Mikołaj Cieślik', marriedItalic: false, role: 'nabywca' }
+        ],
+        subject: 'Sprzedaż połowy zarębku z sadem i zabudową za kwotę 310 złotych górskich oraz 40 złotych reńskich.',
+        transcript: 'Roku 1796 dnia 5 października Grzegorz Wrona z małżonką Jadwigą Wronową odstępują Mikołajowi Cieślikowi połowę zarębku za łączną kwotę 310 złotych górskich i 40 złotych reńskich.',
+        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. ingross. III, k. 134r–135r, wpis nr 28 (1796-10-05).'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. UI TRANSLATIONS (PL & EN)
+     * =========================================================================
+     */
     const I18N = {
       pl: {
-        pageTitle: 'Księgi gruntowe Państwa Wielkoporębskiego — Indeks i źródła',
-        heroTitle: 'Księgi gruntowe Państwa Wielkoporębskiego',
-        heroSubtitle: 'Przeglądarka dawnych wpisów majątkowych, rodzinnych i sądowych dla mieszkańców, badaczy oraz osób rozpoczynających poszukiwania genealogiczne.',
-        loading: 'Pobieranie bazy danych ksiąg gruntowych…',
-        loadingSlowHint: 'Trwa inicjalizacja bazy danych — przy pierwszym uruchomieniu może to potrwać kilkanaście sekund.',
-        bgSyncing: 'Aktualizowanie bazy danych w tle…',
-        loadErrorPill: 'Błąd bazy danych',
-        loadErrorTitle: 'Nie udało się pobrać bazy danych ksiąg gruntowych',
-        statsFmt: (entries, books) => `${entries} wpisów • ${books} ksiąg`,
-        guide1Title: '1. Jak czytać nazwiska?',
-        guide1Text: 'W polu uczestników <em>kursywa</em> oznacza nazwisko kobiety po mężu.',
-        examplesLabel: 'Przykłady na start:',
-        exKrzan: 'Nazwisko: Krzan',
-        exKonina: 'Miejscowość: Konina',
-        exWiano: 'Zapis wianowy',
-        exSplata: 'Spłat majątku',
-        resetAll: 'Wyczyść wszystko',
-        searchPlaceholder: 'Wpisz nazwisko, imię, miejscowość, treść lub hasło z przedmiotu sprawy (np. Krzan, Poręba Wielka, testament)…',
-        clearSearchTitle: 'Wyczyść wyszukiwanie',
-        allPlaces: 'Wszystkie miejscowości',
-        allBooks: 'Wszystkie księgi',
-        reconstructedSuffix: 'zrekonstruowana',
-        onlyTranscripts: 'Tylko z transkrypcją',
-        onlyRelations: 'Tylko z powiązanymi wpisami',
-        onlyScans: 'Tylko ze skanami',
-        moreFilters: 'Więcej filtrów (księga)',
-        lblBookFilter: 'Zawęź do konkretnej księgi:',
-        timelineTitle: 'Oś czasu wpisów',
-        lblYearFrom: 'Rok początkowy:',
-        lblYearTo: 'Rok końcowy:',
-        yearSingle: (y) => `Rok: ${y}`,
-        yearRange: (a, b) => `Zakres: ${a} – ${b}`,
-        includeUndated: 'Uwzględniaj także wpisy bez daty w wpisie',
-        resetYear: 'Cały zakres lat',
-        foundCount: (n) => `Znaleziono ${n} wpisów`,
-        activeFiltersPrefix: 'Aktywne filtry: ',
-        filterPhrase: (q) => `fraza: „${q}”`,
-        filterPlace: (p) => `miejscowość: ${p}`,
-        filterBook: (b) => `księga: ${b}`,
-        filterTr: 'tylko z transkrypcją',
-        filterRel: 'tylko z powiązanymi',
-        filterScan: 'tylko ze skanami',
-        noResultsTitle: 'Brak wpisów spełniających bieżące kryteria',
-        noResultsHint: 'Spróbuj poszerzyć zakres lat na osi czasu, włączyć wpisy bez daty albo wyczyścić filtry.',
-        loadMore: (shown, total) => `Pokaż więcej wpisów (wyświetlono ${shown} z ${total})`,
-        reconBadge: 'Księga zrekonstruowana',
-        reconNoteDefault: 'Księga bez zachowanych skanów — wpis ułożony na podstawie wzmianek w innych księgach.',
-        noDateLabel: 'Data nieokreślona w wpisie',
-        entryNr: (nr) => `Nr wpisu: ${nr}`,
-        pageNr: (p) => `Strona: ${p}`,
-        bookTooltip: 'Kliknij, aby filtrować po tej księdze',
-        participantsLabel: 'Uczestnicy:',
-        contentLabel: 'Treść / regest:',
-        notesLabel: 'Przedmiot sprawy:',
-        relationsHeader: 'Odsyłacze w księgach:',
-        relOutPrefix: 'Powiązany wpis: ',
-        relInPrefix: 'Wspomniany też w: ',
-        readTranscriptSingle: 'Czytaj transkrypcję w tym oknie',
-        readTranscriptMulti: (i) => `Czytaj transkrypcję (${i})`,
-        viewScansSingle: 'Zobacz skan aktu',
-        viewScansMulti: (n) => `Zobacz skany (${n} str.)`,
-        closeBtn: 'Zamknij',
-        backBtn: '← Wróć',
-        loadingTranscript: 'Pobieranie treści transkrypcji z Dokumentu Google…',
-        prevScan: '← Poprzedni skan',
-        nextScan: 'Następny skan →',
-        scanCounter: (i, n, name) => `Skan ${i} z ${n} (${name})`,
-        zoomLabel: 'Powiększenie:',
-        zoomReset: 'Dopasuj',
-        zoomHint: 'Kliknij obrazek lub użyj kółka myszy, aby powiększyć; przy powiększeniu przeciągnij, aby przesuwać.',
-        focusInList: 'Pokaż wpis na głównej liście',
-        nextRelationsHeader: 'Kolejne powiązania:',
-        glossary: {
-          'zapis wianowy': 'dawne rozporządzenie majątkowe (często związane z małżeństwem lub posagiem/wianem).',
-          'spłat': 'spłata części majątku lub udziałów rodzinnych.',
-          'podział majątku': 'rozdzielenie gruntów, budynków lub majątku między współwłaścicieli.',
-          'testament': 'ostatnia wola określająca przekazanie majątku lub obowiązków.',
-          'zastaw majątku': 'oddanie gruntu lub prawa w zastaw jako zabezpieczenie.',
-          'dyspartyment': 'dawny podział ciężarów lub świadczeń (np. podwód/fur).'
-        }
+        topStripBadge: 'Archiwum Narodowe w Krakowie (ANK) • Zasób dawnych ksiąg',
+        langLabel: 'Język:',
+        eyebrowText: 'Kwerenda źródeł historycznych • Księgi gruntowe i ingrossacyjne',
+        heroTitle: 'Państwo Wielkoporębskie — Indeks Wpisów',
+        headerOrigin: 'Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w ANK, uzupełniony o zrekonstruowane partie zapisów).',
+        btnImportData: 'Wczytaj / edytuj dane JSON',
+        btnResetTop: 'Resetuj widok',
+        guideTitle: 'Jak czytać wpisy i nazwiska?',
+        btnHideGuide: 'Zwiń wskazówki',
+        btnShowGuide: 'Rozwiń wskazówki',
+        guideItalicTitle: 'Nazwiska po mężu (kursywa)',
+        guideItalicDesc: 'W wykazach uczestników kursywa oznacza nazwisko kobiety po mężu, natomiast zapis prosty (bez kursywy) wskazuje zazwyczaj na nazwisko rodowe lub panieńskie.',
+        guideBynamesTitle: 'Przydomki i nazwy gruntowe',
+        guideBynamesDesc: 'W dawnych wpisach obok lub zamiast właściwego nazwiska często występują przydomki — nierzadko wywodzące się bezpośrednio od nazwy roli albo zarębku, na którym dana osoba siedziała lub gospodarowała.',
+        guideLandTitle: 'Podziały gruntów: role i czwarcizny',
+        guideLandDesc: 'Pierwotne nadziały (role, zarębki) z biegiem pokoleń dzielono między spadkobierców na mniejsze części — często na czwarcizny (ćwierci roli) i dalsze ułamki, co rodziło liczne zapisy o działach rodzinnych, granicach i spłatach.',
+        guideCurrencyTitle: 'Waluty: złote górskie, reńskie oraz W. W. / Mon. Konw.',
+        guideCurrencyDesc: 'W rozliczeniach występują złote górskie i złote reńskie oraz dopiski W. W. (Waluta Wiedeńska — papierowa, o niższej wartości) i Mon. Konw. (Moneta Konwencyjna — pełnowartościowa moneta kruszcowa). Stały przelicznik po ujednoliceniu to 1 Mon. Konw. = 2,5 W. W. (czyli 100 W. W. = 40 Mon. Konw.).',
+        searchPlaceholder: 'Szukaj po osobie, przydomku, roli, czwarciznie, walucie lub treści...',
+        btnShowTranscript: 'Pokaż transkrypcję',
+        btnHideTranscript: 'Ukryj transkrypcję',
+        btnMoreFilters: 'Więcej filtrów',
+        filterRegisterLabel: 'Księga / zespół',
+        filterCategoryLabel: 'Typ czynności',
+        filterLandLabel: 'Grunt / rola / czwarcizna',
+        filterYearRangeLabel: 'Zakres lat (od – do)',
+        filterSourceStatusLabel: 'Transkrypcja / status',
+        allOption: 'Wszystkie',
+        onlyWithTranscript: 'Tylko z transkrypcją',
+        onlyReconstructed: 'Tylko rekonstrukcje',
+        clearAllFilters: 'Wyczyść wszystko',
+        timelineTitle: 'Oś czasu wpisów (kliknij słupek, aby filtrować po roku lub okresie)',
+        timelineHint: 'Najedź na słupek, aby zobaczyć dokładny rok/okres i liczbę wpisów; ponowne kliknięcie zdejmuje filtr roku.',
+        timelineDefaultReadout: 'Wskaż słupek na osi czasu',
+        sortLabel: 'Sortuj:',
+        sortYearAsc: 'Chronologicznie (najstarsze)',
+        sortYearDesc: 'Chronologicznie (najnowsze)',
+        sortRegisterAsc: 'Księga i karta / strona',
+        pageSizeLabel: 'Na stronę:',
+        subjectLabel: 'Przedmiot sprawy',
+        participantsLabel: 'Uczestnicy wpisu',
+        transcriptLabel: 'Transkrypcja',
+        scanPreviewLabel: 'Podgląd skanu (ładowanie leniwe)',
+        btnInspectEntry: 'Podgląd i transkrypcja',
+        btnCopyCitation: 'Kopiuj cytat',
+        btnCopiedCitation: 'Skopiowano cytat',
+        badgeReconstructed: 'Rekonstrukcja zapisu',
+        badgeTranscriptAvailable: 'Transkrypcja dostępna',
+        btnPrevEntry: 'Poprzedni',
+        btnNextEntry: 'Następny',
+        modalKeyboardHint: 'Skróty: ← / → wpis, Esc zamknij',
+        footerHeading: 'Państwo Wielkoporębskie — Indeks ksiąg gruntowych i ingrossacyjnych',
+        footerOrigin: 'Źródła: księgi gruntowe i ingrossacyjne Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie — ANK), w tym zrekonstruowane partie zapisów oraz transkrypcje robocze i badawcze.',
+        footerNote: 'Wskazówka: najedź na podkreślone terminy historyczne w „Przedmiocie sprawy”, aby zobaczyć objaśnienia (m.in. czwarcizna, złote górskie/reńskie, W. W., Mon. Konw.).',
+        dataModalTitle: 'Podmiana lub rozszerzenie danych wpisów (JSON)',
+        dataModalDesc: 'Możesz wkleić własną tablicę obiektów JSON i odświeżyć indeks na żywo. Każdy wpis może zawierać: id, year, dateDisplay, register, folio, entryNo, category, landUnit, reconstructed, participants, subject, transcript, citation.',
+        btnRestoreSample: 'Przywróć przykładowe wpisy',
+        btnCancel: 'Anuluj',
+        btnApplyJson: 'Zastosuj dane',
+        noResultsTitle: 'Brak wpisów spełniających wybrane kryteria',
+        noResultsDesc: 'Spróbuj zmienić frazę wyszukiwania, zdjąć filtr roku na osi czasu albo wyczyścić filtry.',
+        prevPage: 'Poprzednia',
+        nextPage: 'Następna',
+        pageOf: 'Strona {page} z {totalPages}'
       },
       en: {
-        pageTitle: 'Land Registers of the Poręba Wielka Estate — Index & Sources',
-        heroTitle: 'Land Registers of the Poręba Wielka Estate',
-        heroSubtitle: 'Search and source viewer for historical property, family, and court entries for descendants, local researchers, and beginners.',
-        loading: 'Loading land register database…',
-        loadingSlowHint: 'Initializing the database — initial loading may take a few seconds.',
-        bgSyncing: 'Updating database in the background…',
-        loadErrorPill: 'Database error',
-        loadErrorTitle: 'Failed to load the land register database',
-        statsFmt: (entries, books) => `${entries} entries • ${books} books`,
-        guide1Title: '1. How to read names?',
-        guide1Text: 'In participants, <em>italics</em> mark a woman’s married surname.',
-        examplesLabel: 'Quick examples:',
-        exKrzan: 'Surname: Krzan',
-        exKonina: 'Village: Konina',
-        exWiano: 'Zapis wianowy',
-        exSplata: 'Spłat majątku',
-        resetAll: 'Reset all',
-        searchPlaceholder: 'Search surname, given name, village, summary, or subject matter (e.g., Krzan, Poręba Wielka, testament)…',
-        clearSearchTitle: 'Clear search',
-        allPlaces: 'All localities',
-        allBooks: 'All books',
-        reconstructedSuffix: 'reconstructed',
-        onlyTranscripts: 'Transcripts only',
-        onlyRelations: 'Cross-referenced only',
-        onlyScans: 'Scans only',
-        moreFilters: 'More filters (book)',
-        lblBookFilter: 'Filter by specific book:',
-        timelineTitle: 'Timeline',
-        lblYearFrom: 'Start year:',
-        lblYearTo: 'End year:',
-        yearSingle: (y) => `Year: ${y}`,
-        yearRange: (a, b) => `Range: ${a} – ${b}`,
-        includeUndated: 'Include entries without a recorded date',
-        resetYear: 'Full year range',
-        foundCount: (n) => `${n} entries found`,
-        activeFiltersPrefix: 'Active filters: ',
-        filterPhrase: (q) => `query: “${q}”`,
-        filterPlace: (p) => `locality: ${p}`,
-        filterBook: (b) => `book: ${b}`,
-        filterTr: 'transcripts only',
-        filterRel: 'cross-referenced only',
-        filterScan: 'scans only',
+        topStripBadge: 'National Archives in Kraków (ANK) • Historical Register Holdings',
+        langLabel: 'Language:',
+        eyebrowText: 'Historical source index • Land & ingrossation registers',
+        heroTitle: 'Wielkoporębskie Estate — Entry Index',
+        headerOrigin: 'Index of entries from the land and ingrossation registers of the Wielkoporębskie Estate (originals held in ANK, supplemented with reconstructed record sections).',
+        btnImportData: 'Load / edit JSON data',
+        btnResetTop: 'Reset view',
+        guideTitle: 'How to read entries and names?',
+        btnHideGuide: 'Collapse guide',
+        btnShowGuide: 'Expand guide',
+        guideItalicTitle: 'Married names (italics)',
+        guideItalicDesc: 'In participant lists, italics denote a married name (surname by husband), whereas plain text (non-italic) usually indicates a birth or maiden surname.',
+        guideBynamesTitle: 'Bynames & land parcel names',
+        guideBynamesDesc: 'In historical entries, bynames/nicknames frequently appear alongside or in place of a surname—often derived directly from the name of a rola or zarębek holding worked or occupied by the person.',
+        guideLandTitle: 'Land divisions: role & czwarcizny',
+        guideLandDesc: 'Original holdings (role, zarębki) were over generations divided among heirs into smaller fractions—often into czwarcizny (quarters of a role) and further subdivisions—generating numerous records of family partitions, boundaries, and buyouts.',
+        guideCurrencyTitle: 'Currencies: złote górskie, reńskie & W. W. / Mon. Konw.',
+        guideCurrencyDesc: 'Settlements feature złote górskie and złote reńskie along with W. W. (Waluta Wiedeńska / Vienna Currency — paper currency of lower value) and Mon. Konw. (Moneta Konwencyjna / Convention Coinage — standard bullion currency). After unification, the fixed conversion was 1 Mon. Konw. = 2.5 W. W. (i.e., 100 W. W. = 40 Mon. Konw.).',
+        searchPlaceholder: 'Search by person, byname, rola, czwarcizna, currency, or text...',
+        btnShowTranscript: 'Show Transcript',
+        btnHideTranscript: 'Hide Transcript',
+        btnMoreFilters: 'Advanced Filters',
+        filterRegisterLabel: 'Register / volume',
+        filterCategoryLabel: 'Entry type',
+        filterLandLabel: 'Land / rola / czwarcizna',
+        filterYearRangeLabel: 'Year range (from – to)',
+        filterSourceStatusLabel: 'Transcript / status',
+        allOption: 'All',
+        onlyWithTranscript: 'With transcript only',
+        onlyReconstructed: 'Reconstructions only',
+        clearAllFilters: 'Clear all',
+        timelineTitle: 'Entry timeline (click a bar to filter by year or period)',
+        timelineHint: 'Hover a bar to inspect the exact year/period and entry count; click again to clear the year filter.',
+        timelineDefaultReadout: 'Hover a bar on the timeline',
+        sortLabel: 'Sort:',
+        sortYearAsc: 'Chronological (oldest first)',
+        sortYearDesc: 'Chronological (newest first)',
+        sortRegisterAsc: 'Register and folio / page',
+        pageSizeLabel: 'Per page:',
+        subjectLabel: 'Subject of the Case',
+        participantsLabel: 'Entry Participants',
+        transcriptLabel: 'Transcript',
+        scanPreviewLabel: 'Scan preview (lazy loaded)',
+        btnInspectEntry: 'Inspect & transcript',
+        btnCopyCitation: 'Copy citation',
+        btnCopiedCitation: 'Citation copied',
+        badgeReconstructed: 'Reconstructed entry',
+        badgeTranscriptAvailable: 'Transcript available',
+        btnPrevEntry: 'Previous',
+        btnNextEntry: 'Next',
+        modalKeyboardHint: 'Shortcuts: ← / → entry, Esc close',
+        footerHeading: 'Wielkoporębskie Estate — Index of Land and Ingrossation Registers',
+        footerOrigin: 'Sources: land and ingrossation registers of the Wielkoporębskie Estate (originals held at the National Archives in Kraków — ANK), including reconstructed record sections and working/research transcripts.',
+        footerNote: 'Tip: hover or focus underlined historical terms in "Subject of the Case" to view definitions (e.g., czwarcizna, złote górskie/reńskie, W. W., Mon. Konw.).',
+        dataModalTitle: 'Replace or expand entry dataset (JSON)',
+        dataModalDesc: 'Paste your own JSON array of entries and refresh the index live. Each entry may include: id, year, dateDisplay, register, folio, entryNo, category, landUnit, reconstructed, participants, subject, transcript, citation.',
+        btnRestoreSample: 'Restore sample entries',
+        btnCancel: 'Cancel',
+        btnApplyJson: 'Apply data',
         noResultsTitle: 'No entries match the current filters',
-        noResultsHint: 'Widen the timeline year range, include undated entries, or reset filters.',
-        loadMore: (shown, total) => `Show more entries (${shown} of ${total} shown)`,
-        reconBadge: 'Reconstructed book',
-        reconNoteDefault: 'Book without surviving scans — entry reconstructed from references in other books.',
-        noDateLabel: 'Date not specified in entry',
-        entryNr: (nr) => `Entry #: ${nr}`,
-        pageNr: (p) => `Page: ${p}`,
-        bookTooltip: 'Click to filter by this book',
-        participantsLabel: 'Participants:',
-        contentLabel: 'Summary / text:',
-        notesLabel: 'Subject matter:',
-        relationsHeader: 'Cross-references in books:',
-        relOutPrefix: 'Linked entry: ',
-        relInPrefix: 'Also cited in: ',
-        readTranscriptSingle: 'Read transcript in window',
-        readTranscriptMulti: (i) => `Read transcript (${i})`,
-        viewScansSingle: 'View scan',
-        viewScansMulti: (n) => `View scans (${n} pp.)`,
-        closeBtn: 'Close',
-        backBtn: '← Back',
-        loadingTranscript: 'Loading transcript text from Google Docs…',
-        prevScan: '← Previous scan',
-        nextScan: 'Next scan →',
-        scanCounter: (i, n, name) => `Scan ${i} of ${n} (${name})`,
-        zoomLabel: 'Zoom:',
-        zoomReset: 'Fit',
-        zoomHint: 'Click the image or scroll to zoom; drag when zoomed in to pan.',
-        focusInList: 'Show entry in main list',
-        nextRelationsHeader: 'Further cross-references:',
-        glossary: {
-          'zapis wianowy': 'historical marital/property settlement (often tied to dowry or dower provision).',
-          'spłat': 'buyout or payout of family/sibling shares in property.',
-          'podział majątku': 'division of land, buildings, or estate among co-heirs/owners.',
-          'testament': 'last will/testamentary disposition of property or duties.',
-          'zastaw majątku': 'pledge/mortgage of land or rights as security.',
-          'dyspartyment': 'historical apportionment of levies or obligations (e.g., transport/carts).'
-        }
+        noResultsDesc: 'Try adjusting your search query, clearing the timeline year filter, or resetting all filters.',
+        prevPage: 'Previous',
+        nextPage: 'Next',
+        pageOf: 'Page {page} of {totalPages}'
       }
     };
 
-    const LEGAL_GLOSSARY = {
-      'zapis wianowy': 'dawne rozporządzenie majątkowe (często związane z małżeństwem lub posagiem/wianem).',
-      'spłat': 'spłata części majątku lub udziałów rodzinnych (np. rodzeństwa na rzecz przejmującego grunt).',
-      'podział majątku': 'rozgraniczenie lub rozdzielenie gruntów, budynków albo ruchomości między współwłaścicieli.',
-      'testament': 'ostatnia wola określająca przekazanie majątku lub obowiązków po śmierci.',
-      'zastaw majątku': 'oddanie gruntu lub prawa w zastaw jako zabezpieczenie długu czy pożyczki.',
-      'dyspartyment': 'dawny podział ciężarów, podatków lub świadczeń (np. podwód/fur) między wsie lub gospodarzy.'
+    /**
+     * =========================================================================
+     * 4. APPLICATION STATE (PERSISTED PREFERENCES WHERE APPROPRIATE)
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      lang: 'wp_index_lang_v1',
+      customEntries: 'wp_index_custom_entries_v1',
+      transcriptMode: 'wp_index_transcript_mode_v1'
     };
+
+    let entriesData = loadInitialEntries();
+    let currentLang = loadInitialLang();
+    let showTranscriptGlobally = localStorage.getItem(STORAGE_KEYS.transcriptMode) === 'true';
+    let guideExpanded = true;
+    let advancedFiltersOpen = false;
 
     const state = {
-      lang: 'pl',
-      entries: [],
-      places: [],
-      books: [],
-      minYear: 1750,
-      maxYear: DEFAULT_MAX_YEAR,
-      yearFrom: 1750,
-      yearTo: DEFAULT_MAX_YEAR,
-      includeUndated: true,
-      query: '',
-      place: '',
-      book: '',
-      onlyTranscripts: false,
-      onlyRelations: false,
-      onlyScans: false,
-      visibleLimit: 40,
-      historyStack: [],
-      currentScanIndex: 0,
-      scanZoom: 1,
-      scanPanX: 0,
-      scanPanY: 0,
-      isInitialLoading: true,
-      slowLoadTimer: null
+      search: '',
+      register: '',
+      category: '',
+      landUnit: '',
+      yearFrom: '',
+      yearTo: '',
+      exactYear: null,
+      participant: '',
+      sourceStatus: '',
+      sort: 'year_asc',
+      page: 1,
+      pageSize: 12,
+      activeModalEntryId: null
     };
 
-    const els = {
-      totalStatsPill: document.getElementById('totalStatsPill'),
-      searchInput: document.getElementById('searchInput'),
-      clearSearchBtn: document.getElementById('clearSearchBtn'),
-      placeFilter: document.getElementById('placeFilter'),
-      bookFilter: document.getElementById('bookFilter'),
-      moreFiltersBtn: document.getElementById('moreFiltersBtn'),
-      moreFiltersDrawer: document.getElementById('moreFiltersDrawer'),
-      onlyTranscriptsToggle: document.getElementById('onlyTranscriptsToggle'),
-      onlyRelationsToggle: document.getElementById('onlyRelationsToggle'),
-      onlyScansToggle: document.getElementById('onlyScansToggle'),
-      yearFromSlider: document.getElementById('yearFromSlider'),
-      yearToSlider: document.getElementById('yearToSlider'),
-      yearFromVal: document.getElementById('yearFromVal'),
-      yearToVal: document.getElementById('yearToVal'),
-      yearRangeLabel: document.getElementById('yearRangeLabel'),
-      yearHistogram: document.getElementById('yearHistogram'),
-      yearAxis: document.getElementById('yearAxis'),
-      includeUndatedToggle: document.getElementById('includeUndatedToggle'),
-      resetYearBtn: document.getElementById('resetYearBtn'),
-      resetAllBtn: document.getElementById('resetAllBtn'),
-      resultsCount: document.getElementById('resultsCount'),
-      bgSyncNote: document.getElementById('bgSyncNote'),
-      activeFiltersSummary: document.getElementById('activeFiltersSummary'),
-      cardsContainer: document.getElementById('cardsContainer'),
-      loadMoreWrap: document.getElementById('loadMoreWrap'),
-      loadMoreBtn: document.getElementById('loadMoreBtn'),
-      modal: document.getElementById('viewerModal'),
-      modalTitle: document.getElementById('modalTitle'),
-      modalMeta: document.getElementById('modalMeta'),
-      modalBody: document.getElementById('modalBody'),
-      modalCloseBtn: document.getElementById('modalCloseBtn'),
-      modalBackBtn: document.getElementById('modalBackBtn')
-    };
-
-    function syncClearSearchBtn() {
-      els.clearSearchBtn.style.display = els.searchInput.value.length > 0 ? 'block' : 'none';
-    }
-
-    function t() {
-      return I18N[state.lang] || I18N.pl;
-    }
-
-    function applyInterfaceLanguage() {
-      const tr = t();
-      document.documentElement.lang = state.lang;
-      document.title = tr.pageTitle;
-      document.getElementById('heroTitle').textContent = tr.heroTitle;
-      document.getElementById('heroSubtitle').textContent = tr.heroSubtitle;
-      document.getElementById('guide1Title').textContent = tr.guide1Title;
-      document.getElementById('guide1Text').innerHTML = tr.guide1Text;
-      document.getElementById('examplesLabel').textContent = tr.examplesLabel;
-      document.getElementById('exKrzan').textContent = tr.exKrzan;
-      document.getElementById('exKonina').textContent = tr.exKonina;
-      document.getElementById('exWiano').textContent = tr.exWiano;
-      document.getElementById('exSplata').textContent = tr.exSplata;
-      els.resetAllBtn.textContent = tr.resetAll;
-      els.searchInput.placeholder = tr.searchPlaceholder;
-      els.clearSearchBtn.title = tr.clearSearchTitle;
-      document.getElementById('lblOnlyTranscripts').textContent = tr.onlyTranscripts;
-      document.getElementById('lblOnlyRelations').textContent = tr.onlyRelations;
-      document.getElementById('lblOnlyScans').textContent = tr.onlyScans;
-      els.moreFiltersBtn.textContent = tr.moreFilters;
-      document.getElementById('lblBookFilter').textContent = tr.lblBookFilter;
-      document.getElementById('timelineTitle').textContent = tr.timelineTitle;
-      document.getElementById('lblYearFrom').textContent = tr.lblYearFrom;
-      document.getElementById('lblYearTo').textContent = tr.lblYearTo;
-      document.getElementById('lblIncludeUndated').textContent = tr.includeUndated;
-      els.resetYearBtn.textContent = tr.resetYear;
-      els.modalCloseBtn.textContent = tr.closeBtn;
-      els.modalBackBtn.textContent = tr.backBtn;
-
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === state.lang);
-      });
-
-      if (state.entries.length > 0) {
-        els.totalStatsPill.textContent = tr.statsFmt(state.entries.length, state.books.length);
-        populateFilters();
-        updateYearLabels();
-        renderAll();
-      } else if (state.isInitialLoading) {
-        els.totalStatsPill.textContent = tr.loading;
-        renderLoadingSkeleton(false);
+    function loadInitialLang() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.lang);
+        return saved === 'en' ? 'en' : 'pl';
+      } catch (_) {
+        return 'pl';
       }
     }
 
-    function normalizePl(str) {
-      return String(str || '')
+    function loadInitialEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.customEntries);
+        if (!raw) return [...DEFAULT_ENTRIES_DATA];
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch (_) {
+        // Fallback safely to default entries
+      }
+      return [...DEFAULT_ENTRIES_DATA];
+    }
+
+    /**
+     * =========================================================================
+     * 5. TEXT NORMALIZATION, GLOSSARY HIGHLIGHTING & SEARCH HIGHLIGHTING
+     * =========================================================================
+     */
+    function normalizeText(str) {
+      if (!str) return '';
+      return String(str)
         .toLowerCase()
-        .replace(/ą/g, 'a')
-        .replace(/ć/g, 'c')
-        .replace(/ę/g, 'e')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
         .replace(/ł/g, 'l')
-        .replace(/ń/g, 'n')
-        .replace(/ó/g, 'o')
-        .replace(/ś/g, 's')
-        .replace(/ź/g, 'z')
-        .replace(/ż/g, 'z')
         .replace(/\s+/g, ' ')
         .trim();
     }
 
     function escapeHtml(str) {
-      return String(str || '')
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function highlightText(text, rawQuery) {
-      const safe = escapeHtml(text);
-      const qNorm = normalizePl(rawQuery);
-      if (!qNorm || qNorm.length < 2) return safe;
-
-      const orig = String(text || '');
-      const origNorm = normalizePl(orig);
-      const idx = origNorm.indexOf(qNorm);
-      if (idx === -1) return safe;
-
-      const before = escapeHtml(orig.slice(0, idx));
-      const match = escapeHtml(orig.slice(idx, idx + qNorm.length));
-      const after = escapeHtml(orig.slice(idx + qNorm.length));
-      return `${before}<mark>${match}</mark>${after}`;
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-    function computeBookYearRange(entries, apiRange) {
-      let minY = null;
-      let maxY = null;
+    /**
+     * Wraps matching search query substrings inside already-escaped text nodes
+     * without breaking HTML tags or attributes.
+     */
+    function highlightSearchQueryInHtml(htmlFragment, rawQuery) {
+      const cleanQuery = (rawQuery || '').trim();
+      if (!cleanQuery) return htmlFragment;
 
-      entries.forEach((e) => {
-        if (e.hasDate && typeof e.year === 'number' && !e.isAnomalousDate && e.year <= DEFAULT_MAX_YEAR) {
-          if (minY === null || e.year < minY) minY = e.year;
-          if (maxY === null || e.year > maxY) maxY = e.year;
+      const terms = cleanQuery.split(/\s+/).filter(t => t.length >= 2);
+      if (terms.length === 0) return htmlFragment;
+
+      // Split HTML into tags vs. text segments
+      const parts = htmlFragment.split(/(<[^>]+>)/g);
+      return parts.map(part => {
+        if (!part || part.startsWith('<')) return part;
+        let updated = part;
+        terms.forEach(term => {
+          const rx = new RegExp(`(${escapeRegExp(term)})`, 'gi');
+          updated = updated.replace(rx, '<mark class="search-hit">$1</mark>');
+        });
+        return updated;
+      }).join('');
+    }
+
+    /**
+     * Applies historical glossary tooltips to "Przedmiot sprawy" (Subject of the Case)
+     * and optionally highlights search hits while keeping tooltip data-attributes clean.
+     */
+    function formatSubjectWithGlossary(rawSubject, rawSearchQuery) {
+      let text = String(rawSubject || '');
+      const matches = [];
+
+      // Collect non-overlapping glossary matches across all configured terms
+      GLOSSARY_TERMS.forEach(def => {
+        const regex = new RegExp(def.pattern.source, def.pattern.flags);
+        let m;
+        while ((m = regex.exec(text)) !== null) {
+          matches.push({
+            start: m.index,
+            end: m.index + m[0].length,
+            matchedText: m[0],
+            tooltip: currentLang === 'en' ? def.en : def.pl
+          });
         }
       });
 
-      if (minY === null || maxY === null) {
-        if (apiRange && typeof apiRange.min === 'number' && typeof apiRange.max === 'number') {
-          minY = apiRange.min;
-          maxY = Math.min(apiRange.max, DEFAULT_MAX_YEAR);
-        } else {
-          minY = 1750;
-          maxY = DEFAULT_MAX_YEAR;
+      // Sort matches by start index, longer match first on ties
+      matches.sort((a, b) => (a.start !== b.start ? a.start - b.start : b.end - a.end));
+
+      const nonOverlapping = [];
+      let cursor = 0;
+      for (const item of matches) {
+        if (item.start >= cursor) {
+          nonOverlapping.push(item);
+          cursor = item.end;
         }
       }
 
-      return { minYear: minY, maxYear: maxY };
-    }
-
-    function applyDataset(data, fromCache) {
-      const prevMin = state.minYear;
-      const prevMax = state.maxYear;
-      const wasFullRange = state.yearFrom === prevMin && state.yearTo === prevMax;
-
-      state.entries = Array.isArray(data.entries) ? data.entries : [];
-      state.places = Array.isArray(data.places) ? data.places : [];
-      state.books = Array.isArray(data.books) ? data.books : [];
-
-      const range = computeBookYearRange(state.entries, data.yearRange);
-      state.minYear = range.minYear;
-      state.maxYear = range.maxYear;
-
-      if (!fromCache && wasFullRange) {
-        state.yearFrom = state.minYear;
-        state.yearTo = state.maxYear;
-      } else if (fromCache) {
-        state.yearFrom = state.minYear;
-        state.yearTo = state.maxYear;
-      }
-
-      state.isInitialLoading = false;
-      clearTimeout(state.slowLoadTimer);
-
-      populateFilters();
-      configureSliders();
-      renderYearAxis();
-      els.totalStatsPill.textContent = t().statsFmt(state.entries.length, state.books.length);
-      renderAll();
-    }
-
-    function readCachedDataset() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return parsed && Array.isArray(parsed.entries) ? parsed : null;
-      } catch (err) {
-        return null;
-      }
-    }
-
-    function writeCachedDataset(data) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (err) {
-        // Ignoruj limit pamięci lokalnej przeglądarki
-      }
-    }
-
-    function renderLoadingSkeleton(showSlowHint) {
-      const tr = t();
-      els.resultsCount.textContent = tr.loading;
-      els.cardsContainer.innerHTML = `
-        <div class="loading-banner">
-          <strong>${escapeHtml(tr.loading)}</strong>
-          ${showSlowHint ? `<div style="margin-top:4px;font-size:0.86rem;color:var(--muted);">${escapeHtml(tr.loadingSlowHint)}</div>` : ''}
-          <div class="loading-progress"><div class="loading-progress-bar"></div></div>
-        </div>
-        <div class="skeleton-card">
-          <div class="skeleton-line short"></div>
-          <div class="skeleton-line medium"></div>
-          <div class="skeleton-line long"></div>
-        </div>
-        <div class="skeleton-card">
-          <div class="skeleton-line short"></div>
-          <div class="skeleton-line medium"></div>
-          <div class="skeleton-line long"></div>
-        </div>
-      `;
-      els.loadMoreWrap.style.display = 'none';
-    }
-
-    async function fetchFreshDataset(hasCachedData) {
-      if (!hasCachedData) {
-        renderLoadingSkeleton(false);
-        state.slowLoadTimer = setTimeout(() => {
-          if (state.isInitialLoading && state.entries.length === 0) {
-            renderLoadingSkeleton(true);
-          }
-        }, 4500);
-      } else {
-        els.bgSyncNote.textContent = t().bgSyncing;
-      }
-
-      try {
-        const res = await fetch(APPS_SCRIPT_URL);
-        if (!res.ok) throw new Error('Błąd sieci');
-        const data = await res.json();
-        writeCachedDataset(data);
-        els.bgSyncNote.textContent = '';
-        applyDataset(data, false);
-      } catch (err) {
-        clearTimeout(state.slowLoadTimer);
-        els.bgSyncNote.textContent = '';
-        if (!hasCachedData && state.entries.length === 0) {
-          state.isInitialLoading = false;
-          const tr = t();
-          els.totalStatsPill.textContent = tr.loadErrorPill;
-          els.resultsCount.textContent = tr.loadErrorPill;
-          els.cardsContainer.innerHTML = `
-            <div class="entry-card">
-              <strong>${escapeHtml(tr.loadErrorTitle)}</strong>
-            </div>
-          `;
+      // Build HTML string
+      let built = '';
+      let pos = 0;
+      for (const item of nonOverlapping) {
+        if (item.start > pos) {
+          const plainSeg = escapeHtml(text.slice(pos, item.start));
+          built += highlightSearchQueryInHtml(plainSeg, rawSearchQuery);
         }
+        const termInner = highlightSearchQueryInHtml(escapeHtml(item.matchedText), rawSearchQuery);
+        built += `<span class="glossary-term" tabindex="0" data-tooltip="${escapeHtml(item.tooltip)}">${termInner}</span>`;
+        pos = item.end;
       }
-    }
 
-    function init() {
-      bindEvents();
-      syncClearSearchBtn();
-      applyInterfaceLanguage();
-
-      const cached = readCachedDataset();
-      if (cached) {
-        applyDataset(cached, true);
-        fetchFreshDataset(true);
-      } else {
-        fetchFreshDataset(false);
+      if (pos < text.length) {
+        built += highlightSearchQueryInHtml(escapeHtml(text.slice(pos)), rawSearchQuery);
       }
+
+      return built;
     }
 
-    function populateFilters() {
-      const tr = t();
-      const prevPlace = state.place;
-      const prevBook = state.book;
+    /**
+     * Generates a clean inline SVG scan preview data URI (zero external image URLs).
+     */
+    function buildScanDataUri(entry) {
+      const title = escapeHtml(`${entry.register || 'Księga'} • ${entry.folio || ''}`);
+      const sub = escapeHtml(`${entry.dateDisplay || entry.year || ''} • ${entry.entryNo || ''}`);
+      const statusLabel = entry.reconstructed
+        ? (currentLang === 'en' ? 'RECONSTRUCTED' : 'REKONSTRUKCJA')
+        : 'ANK';
 
-      els.placeFilter.innerHTML = `<option value="">${escapeHtml(tr.allPlaces)}</option>`;
-      state.places.forEach((p) => {
-        const opt = document.createElement('option');
-        opt.value = p;
-        opt.textContent = p;
-        els.placeFilter.appendChild(opt);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f6efe0"/>
+            <stop offset="100%" stop-color="#e5d5b5"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="320" rx="12" fill="url(#bg)"/>
+        <rect x="18" y="18" width="444" height="284" rx="8" fill="none" stroke="#8a4b1f" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <line x1="240" y1="24" x2="240" y2="296" stroke="#8a4b1f" stroke-opacity="0.22" stroke-width="1"/>
+        <text x="240" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#3d1d07">${title}</text>
+        <text x="240" y="124" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6e3914">${sub}</text>
+        <rect x="182" y="146" width="116" height="26" rx="13" fill="#8a4b1f" fill-opacity="0.14"/>
+        <text x="240" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#5c2e0e">${statusLabel}</text>
+        <line x1="56" y1="204" x2="212" y2="204" stroke="#5c2e0e" stroke-opacity="0.35" stroke-width="2"/>
+        <line x1="56" y1="222" x2="195" y2="222" stroke="#5c2e0e" stroke-opacity="0.25" stroke-width="2"/>
+        <line x1="56" y1="240" x2="218" y2="240" stroke="#5c2e0e" stroke-opacity="0.25" stroke-width="2"/>
+        <line x1="268" y1="204" x2="424" y2="204" stroke="#5c2e0e" stroke-opacity="0.35" stroke-width="2"/>
+        <line x1="268" y1="222" x2="405" y2="222" stroke="#5c2e0e" stroke-opacity="0.25" stroke-width="2"/>
+        <line x1="268" y1="240" x2="420" y2="240" stroke="#5c2e0e" stroke-opacity="0.25" stroke-width="2"/>
+        <text x="240" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">${currentLang === 'en' ? 'Click to inspect full entry &amp; transcript' : 'Kliknij, aby otworzyć podgląd i transkrypcję'}</text>
+      </svg>`;
+
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    /**
+     * =========================================================================
+     * 6. FILTER OPTIONS POPULATION & FILTERING / SORTING ENGINE
+     * =========================================================================
+     */
+    function populateFilterSelects() {
+      const registers = [...new Set(entriesData.map(e => e.register).filter(Boolean))].sort();
+      const categories = [...new Set(entriesData.map(e => e.category).filter(Boolean))].sort();
+      const landUnits = [...new Set(entriesData.map(e => e.landUnit).filter(Boolean))].sort();
+
+      const regEl = document.getElementById('filterRegister');
+      const catEl = document.getElementById('filterCategory');
+      const landEl = document.getElementById('filterLandUnit');
+
+      const prevReg = state.register;
+      const prevCat = state.category;
+      const prevLand = state.landUnit;
+
+      regEl.innerHTML = `<option value="">${escapeHtml(t('allOption'))}</option>` +
+        registers.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+      catEl.innerHTML = `<option value="">${escapeHtml(t('allOption'))}</option>` +
+        categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      landEl.innerHTML = `<option value="">${escapeHtml(t('allOption'))}</option>` +
+        landUnits.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+
+      regEl.value = registers.includes(prevReg) ? prevReg : '';
+      catEl.value = categories.includes(prevCat) ? prevCat : '';
+      landEl.value = landUnits.includes(prevLand) ? prevLand : '';
+    }
+
+    function getFilteredAndSortedEntries() {
+      const normSearch = normalizeText(state.search);
+      const searchTokens = normSearch ? normSearch.split(/\s+/).filter(Boolean) : [];
+      const yearFromNum = state.yearFrom !== '' ? Number(state.yearFrom) : null;
+      const yearToNum = state.yearTo !== '' ? Number(state.yearTo) : null;
+
+      const filtered = entriesData.filter(entry => {
+        if (state.register && entry.register !== state.register) return false;
+        if (state.category && entry.category !== state.category) return false;
+        if (state.landUnit && entry.landUnit !== state.landUnit) return false;
+
+        if (state.exactYear !== null && Number(entry.year) !== Number(state.exactYear)) {
+          return false;
+        }
+
+        if (yearFromNum !== null && !Number.isNaN(yearFromNum) && Number(entry.year) < yearFromNum) {
+          return false;
+        }
+        if (yearToNum !== null && !Number.isNaN(yearToNum) && Number(entry.year) > yearToNum) {
+          return false;
+        }
+
+        if (state.sourceStatus === 'has_transcript' && !entry.transcript) {
+          return false;
+        }
+        if (state.sourceStatus === 'reconstructed' && !entry.reconstructed) {
+          return false;
+        }
+
+        if (state.participant) {
+          const targetPart = normalizeText(state.participant);
+          const hasPart = (entry.participants || []).some(p => normalizeText(p.name) === targetPart);
+          if (!hasPart) return false;
+        }
+
+        if (searchTokens.length > 0) {
+          const participantNames = (entry.participants || []).map(p => p.name).join(' ');
+          const searchableHaystack = normalizeText([
+            entry.year,
+            entry.dateDisplay,
+            entry.register,
+            entry.folio,
+            entry.entryNo,
+            entry.category,
+            entry.landUnit,
+            participantNames,
+            entry.subject,
+            entry.transcript,
+            entry.citation
+          ].join(' '));
+
+          const allMatch = searchTokens.every(token => searchableHaystack.includes(token));
+          if (!allMatch) return false;
+        }
+
+        return true;
       });
-      els.placeFilter.value = prevPlace;
 
-      els.bookFilter.innerHTML = `<option value="">${escapeHtml(tr.allBooks)}</option>`;
-      state.books.forEach((b) => {
-        const opt = document.createElement('option');
-        opt.value = b.sheetName;
-        opt.textContent = b.isReconstructed
-          ? `${b.sheetName} (${tr.reconstructedSuffix}, ${b.count})`
-          : `${b.sheetName} (${b.count})`;
-        els.bookFilter.appendChild(opt);
+      filtered.sort((a, b) => {
+        if (state.sort === 'year_desc') {
+          return (Number(b.year) || 0) - (Number(a.year) || 0) || String(a.id).localeCompare(String(b.id));
+        }
+        if (state.sort === 'register_asc') {
+          const regCmp = String(a.register || '').localeCompare(String(b.register || ''), 'pl');
+          if (regCmp !== 0) return regCmp;
+          return String(a.folio || '').localeCompare(String(b.folio || ''), 'pl');
+        }
+        return (Number(a.year) || 0) - (Number(b.year) || 0) || String(a.id).localeCompare(String(b.id));
       });
-      els.bookFilter.value = prevBook;
+
+      return filtered;
     }
 
-    function configureSliders() {
-      els.yearFromSlider.min = state.minYear;
-      els.yearFromSlider.max = state.maxYear;
-      els.yearFromSlider.value = state.yearFrom;
+    /**
+     * =========================================================================
+     * 7. INTERACTIVE TIMELINE RENDERER (HOVER TOOLTIP + CLICK TO FILTER)
+     * =========================================================================
+     */
+    function renderTimeline(allMatchingEntries) {
+      const container = document.getElementById('timelineContainer');
+      const readout = document.getElementById('timelineTooltipReadout');
 
-      els.yearToSlider.min = state.minYear;
-      els.yearToSlider.max = state.maxYear;
-      els.yearToSlider.value = state.yearTo;
-
-      updateYearLabels();
-    }
-
-    function updateYearLabels() {
-      const tr = t();
-      els.yearFromVal.textContent = state.yearFrom;
-      els.yearToVal.textContent = state.yearTo;
-      els.yearRangeLabel.textContent =
-        state.yearFrom === state.yearTo
-          ? tr.yearSingle(state.yearFrom)
-          : tr.yearRange(state.yearFrom, state.yearTo);
-    }
-
-    function renderYearAxis() {
-      const span = state.maxYear - state.minYear;
-      if (span <= 0) {
-        els.yearAxis.innerHTML = `<span class="axis-tick" style="left:50%;">${state.minYear}</span>`;
+      if (!entriesData.length) {
+        container.innerHTML = '';
         return;
       }
 
-      let step = 10;
-      if (span <= 25) step = 5;
-      else if (span <= 60) step = 10;
-      else if (span <= 140) step = 20;
-      else step = 25;
+      // Build year counts across the full dataset so bars show distribution,
+      // while also highlighting matching count when filters are active.
+      const totalByYear = new Map();
+      const filteredByYear = new Map();
 
-      const ticks = new Set([state.minYear, state.maxYear]);
-      const firstTick = Math.ceil(state.minYear / step) * step;
-      for (let y = firstTick; y < state.maxYear; y += step) {
-        if (y - state.minYear >= step * 0.45 && state.maxYear - y >= step * 0.45) {
-          ticks.add(y);
+      for (const e of entriesData) {
+        const y = Number(e.year);
+        if (!Number.isNaN(y)) {
+          totalByYear.set(y, (totalByYear.get(y) || 0) + 1);
+        }
+      }
+      for (const e of allMatchingEntries) {
+        const y = Number(e.year);
+        if (!Number.isNaN(y)) {
+          filteredByYear.set(y, (filteredByYear.get(y) || 0) + 1);
         }
       }
 
-      const sortedTicks = Array.from(ticks).sort((a, b) => a - b);
-      els.yearAxis.innerHTML = sortedTicks
-        .map((y) => {
-          const pct = ((y - state.minYear) / span) * 100;
-          return `<span class="axis-tick" style="left:${pct.toFixed(2)}%;">${y}</span>`;
-        })
-        .join('');
-    }
-
-    function matchesNonYearFilters(entry) {
-      if (state.place) {
-        const pNorm = normalizePl(state.place);
-        if (!normalizePl(entry.place).includes(pNorm)) return false;
+      const years = [...totalByYear.keys()].sort((a, b) => a - b);
+      if (!years.length) {
+        container.innerHTML = '';
+        return;
       }
 
-      if (state.book && entry.sheetName !== state.book) {
-        return false;
-      }
+      const maxCount = Math.max(...years.map(y => totalByYear.get(y) || 1), 1);
+      const svgWidth = Math.max(620, years.length * 68 + 60);
+      const svgHeight = 145;
+      const plotTop = 16;
+      const plotBottom = 108;
+      const plotHeight = plotBottom - plotTop;
+      const barWidth = Math.min(38, Math.max(18, Math.floor((svgWidth - 70) / years.length) - 10));
+      const stepX = (svgWidth - 60) / years.length;
 
-      if (state.onlyTranscripts && (!entry.transcripts || entry.transcripts.length === 0)) {
-        return false;
-      }
+      let barsSvg = '';
+      years.forEach((y, idx) => {
+        const totalCnt = totalByYear.get(y) || 0;
+        const matchCnt = filteredByYear.get(y) || 0;
+        const barHeight = Math.max(8, Math.round((totalCnt / maxCount) * plotHeight));
+        const x = 30 + idx * stepX + (stepX - barWidth) / 2;
+        const yPos = plotBottom - barHeight;
+        const isSelected = state.exactYear === y;
+        const fillColor = isSelected ? '#6e3914' : (matchCnt > 0 ? '#b4692e' : '#cbd5e1');
 
-      const hasRel =
-        (entry.relatedEntries && entry.relatedEntries.length > 0) ||
-        (entry.referencedByEntries && entry.referencedByEntries.length > 0);
-      if (state.onlyRelations && !hasRel) {
-        return false;
-      }
-
-      if (state.onlyScans && (!entry.scans || entry.scans.length === 0)) {
-        return false;
-      }
-
-      if (state.query) {
-        const qNorm = normalizePl(state.query);
-        const haystack = normalizePl([
-          entry.sheetName,
-          entry.nr,
-          entry.place,
-          entry.date,
-          entry.participants,
-          entry.contentText,
-          entry.notesText,
-          entry.page
-        ].join(' '));
-        if (!haystack.includes(qNorm)) return false;
-      }
-
-      return true;
-    }
-
-    function getFilteredEntries() {
-      return state.entries.filter((entry) => {
-        if (!matchesNonYearFilters(entry)) return false;
-
-        if (!entry.hasDate || typeof entry.year !== 'number') {
-          return state.includeUndated;
-        }
-
-        return entry.year >= state.yearFrom && entry.year <= state.yearTo;
-      });
-    }
-
-    function renderHistogram(baseEntries) {
-      const countsByYear = new Map();
-      baseEntries.forEach((e) => {
-        if (e.hasDate && typeof e.year === 'number' && e.year >= state.minYear && e.year <= state.maxYear) {
-          countsByYear.set(e.year, (countsByYear.get(e.year) || 0) + 1);
-        }
+        barsSvg += `
+          <g class="timeline-group">
+            <rect
+              x="${x}"
+              y="${yPos}"
+              width="${barWidth}"
+              height="${barHeight}"
+              rx="6"
+              fill="${fillColor}"
+              stroke="${isSelected ? '#141b22' : 'none'}"
+              stroke-width="${isSelected ? '2' : '0'}"
+              class="timeline-bar"
+              data-year="${y}"
+              data-total="${totalCnt}"
+              data-matched="${matchCnt}"
+              onmouseenter="handleTimelineHover(${y}, ${totalCnt}, ${matchCnt})"
+              onmouseleave="handleTimelineLeave()"
+              onclick="toggleExactYearFilter(${y})"
+            />
+            <text
+              x="${x + barWidth / 2}"
+              y="${yPos - 5}"
+              text-anchor="middle"
+              font-size="11"
+              font-weight="600"
+              fill="#334155"
+              pointer-events="none"
+            >${matchCnt}</text>
+            <text
+              x="${x + barWidth / 2}"
+              y="${plotBottom + 18}"
+              text-anchor="middle"
+              font-size="11"
+              font-weight="${isSelected ? '700' : '500'}"
+              fill="${isSelected ? '#6e3914' : '#475569'}"
+              pointer-events="none"
+            >${y}</text>
+          </g>
+        `;
       });
 
-      let maxCount = 1;
-      for (let y = state.minYear; y <= state.maxYear; y++) {
-        const c = countsByYear.get(y) || 0;
-        if (c > maxCount) maxCount = c;
-      }
+      container.innerHTML = `
+        <svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="w-full h-auto block select-none" role="img" aria-label="${escapeHtml(t('timelineTitle'))}">
+          <line x1="24" y1="${plotBottom}" x2="${svgWidth - 24}" y2="${plotBottom}" stroke="#d7c8a6" stroke-width="1.5" />
+          ${barsSvg}
+        </svg>
+      `;
 
-      const frag = document.createDocumentFragment();
-      for (let y = state.minYear; y <= state.maxYear; y++) {
-        const c = countsByYear.get(y) || 0;
-        const pct = c === 0 ? 4 : Math.max(12, Math.round((c / maxCount) * 100));
-        const bar = document.createElement('div');
-        const inRange = y >= state.yearFrom && y <= state.yearTo;
-        bar.className = 'hist-bar' + (inRange ? ' in-range' : '');
-        bar.style.height = `${pct}%`;
-        bar.title = `${y}: ${c}`;
-        frag.appendChild(bar);
+      if (state.exactYear !== null) {
+        const mCnt = filteredByYear.get(state.exactYear) || 0;
+        const tCnt = totalByYear.get(state.exactYear) || 0;
+        readout.textContent = currentLang === 'en'
+          ? `Active year filter: ${state.exactYear} (${mCnt} matching / ${tCnt} total)`
+          : `Aktywny filtr roku: ${state.exactYear} (${mCnt} pasujących / ${tCnt} ogółem)`;
       }
-
-      els.yearHistogram.innerHTML = '';
-      els.yearHistogram.appendChild(frag);
     }
 
-    function renderParticipantsHtml(entry) {
-      if (Array.isArray(entry.participantsRuns) && entry.participantsRuns.length > 0) {
-        return entry.participantsRuns
-          .map((run) => {
-            const inner = highlightText(run.text, state.query);
-            return run.italic ? `<span class="married-surname">${inner}</span>` : inner;
-          })
-          .join('');
+    function handleTimelineHover(year, totalCnt, matchCnt) {
+      const readout = document.getElementById('timelineTooltipReadout');
+      readout.textContent = currentLang === 'en'
+        ? `Year ${year}: ${matchCnt} matching entry(ies) out of ${totalCnt} in register index (click to toggle filter)`
+        : `Rok ${year}: ${matchCnt} pasujących wpisów z ${totalCnt} w indeksie (kliknij, aby filtrować)`;
+    }
+
+    function handleTimelineLeave() {
+      const readout = document.getElementById('timelineTooltipReadout');
+      if (state.exactYear !== null) {
+        readout.textContent = currentLang === 'en'
+          ? `Filtered by year: ${state.exactYear} (click bar again to clear)`
+          : `Filtrowanie po roku: ${state.exactYear} (kliknij słupek ponownie, aby zdjąć)`;
+      } else {
+        readout.textContent = t('timelineDefaultReadout');
       }
-      return highlightText(entry.participants || '—', state.query);
     }
 
-    function renderNotesWithGlossary(notesText) {
-      if (!notesText) return '';
-      const gloss = t().glossary || LEGAL_GLOSSARY;
-      let html = highlightText(notesText, state.query);
-      const lower = notesText.toLowerCase();
-
-      Object.entries(gloss).forEach(([term, explanation]) => {
-        if (lower.includes(term)) {
-          html += `<span class="glossary-hint" title="${escapeHtml(explanation)}">${escapeHtml(term)}: ${escapeHtml(explanation)}</span>`;
-        }
-      });
-      return html;
+    function toggleExactYearFilter(year) {
+      state.exactYear = state.exactYear === year ? null : year;
+      state.page = 1;
+      refreshView();
     }
 
-    function renderCard(entry) {
-      const tr = t();
-      const reconBadge = entry.isReconstructedBook
-        ? `<span class="badge badge-recon">${escapeHtml(tr.reconBadge)}</span>`
-        : '';
+    /**
+     * =========================================================================
+     * 8. ACTIVE FILTERS BAR, ENTRY CARDS, PAGINATION & CITATION COPY
+     * =========================================================================
+     */
+    function renderActiveFiltersBar() {
+      const bar = document.getElementById('activeFiltersBar');
+      const chipsWrap = document.getElementById('activeFilterChips');
+      const chips = [];
 
-      const reconNoteText = entry.reconstructionNote || tr.reconNoteDefault;
-      const reconNoteHtml = entry.isReconstructedBook
-        ? `<div class="recon-note">${escapeHtml(reconNoteText)}</div>`
-        : '';
-
-      const placeHtml = entry.place
-        ? `<span class="badge badge-place">${highlightText(entry.place, state.query)}</span>`
-        : '';
-
-      const datePageParts = [];
-      if (entry.date) datePageParts.push(`${highlightText(entry.date, state.query)}`);
-      else datePageParts.push(escapeHtml(tr.noDateLabel));
-      if (entry.nr) datePageParts.push(escapeHtml(tr.entryNr(entry.nr)));
-      if (entry.page) datePageParts.push(escapeHtml(tr.pageNr(entry.page)));
-
-      const contentHtml = entry.contentText
-        ? `<div class="entry-content"><strong>${escapeHtml(tr.contentLabel)}</strong> ${highlightText(entry.contentText, state.query)}</div>`
-        : '';
-
-      const notesHtml = entry.notesText
-        ? `<div class="entry-notes"><strong>${escapeHtml(tr.notesLabel)}</strong> ${renderNotesWithGlossary(entry.notesText)}</div>`
-        : '';
-
-      const relOut = entry.relatedEntries || [];
-      const relIn = entry.referencedByEntries || [];
-      let relationsHtml = '';
-
-      if (relOut.length > 0 || relIn.length > 0) {
-        let itemsHtml = '';
-        relOut.forEach((r) => {
-          const label = `${r.sheetName}${r.nr ? ', nr ' + r.nr : ''}${r.date ? ' (' + r.date + ')' : ''}${r.place ? ' — ' + r.place : ''}`;
-          itemsHtml += `<button type="button" class="rel-link-btn" data-jump-id="${escapeHtml(r.id)}">${escapeHtml(tr.relOutPrefix)}${escapeHtml(label)}</button>`;
+      if (state.search.trim()) {
+        chips.push({
+          label: currentLang === 'en' ? `Search: "${state.search.trim()}"` : `Fraza: „${state.search.trim()}”`,
+          onRemove: () => {
+            state.search = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+          }
         });
-        relIn.forEach((r) => {
-          const label = `${r.sheetName}${r.nr ? ', nr ' + r.nr : ''}${r.date ? ' (' + r.date + ')' : ''}${r.place ? ' — ' + r.place : ''}`;
-          itemsHtml += `<button type="button" class="rel-link-btn" data-jump-id="${escapeHtml(r.id)}">${escapeHtml(tr.relInPrefix)}${escapeHtml(label)}</button>`;
+      }
+      if (state.exactYear !== null) {
+        chips.push({
+          label: currentLang === 'en' ? `Year: ${state.exactYear}` : `Rok: ${state.exactYear}`,
+          onRemove: () => { state.exactYear = null; }
         });
-        relationsHtml = `
-          <div class="relations-box">
-            <div class="rel-label">${escapeHtml(tr.relationsHeader)}</div>
-            ${itemsHtml}
+      }
+      if (state.register) {
+        chips.push({
+          label: currentLang === 'en' ? `Register: ${state.register}` : `Księga: ${state.register}`,
+          onRemove: () => {
+            state.register = '';
+            document.getElementById('filterRegister').value = '';
+          }
+        });
+      }
+      if (state.category) {
+        chips.push({
+          label: currentLang === 'en' ? `Type: ${state.category}` : `Typ: ${state.category}`,
+          onRemove: () => {
+            state.category = '';
+            document.getElementById('filterCategory').value = '';
+          }
+        });
+      }
+      if (state.landUnit) {
+        chips.push({
+          label: currentLang === 'en' ? `Land: ${state.landUnit}` : `Grunt: ${state.landUnit}`,
+          onRemove: () => {
+            state.landUnit = '';
+            document.getElementById('filterLandUnit').value = '';
+          }
+        });
+      }
+      if (state.yearFrom !== '' || state.yearTo !== '') {
+        chips.push({
+          label: currentLang === 'en'
+            ? `Years: ${state.yearFrom || '…'} – ${state.yearTo || '…'}`
+            : `Lata: ${state.yearFrom || '…'} – ${state.yearTo || '…'}`,
+          onRemove: () => {
+            state.yearFrom = '';
+            state.yearTo = '';
+            document.getElementById('filterYearFrom').value = '';
+            document.getElementById('filterYearTo').value = '';
+          }
+        });
+      }
+      if (state.participant) {
+        chips.push({
+          label: currentLang === 'en' ? `Person: ${state.participant}` : `Osoba: ${state.participant}`,
+          onRemove: () => { state.participant = ''; }
+        });
+      }
+      if (state.sourceStatus) {
+        const statusText = state.sourceStatus === 'has_transcript' ? t('onlyWithTranscript') : t('onlyReconstructed');
+        chips.push({
+          label: statusText,
+          onRemove: () => {
+            state.sourceStatus = '';
+            document.getElementById('filterTranscriptOnly').value = '';
+          }
+        });
+      }
+
+      if (chips.length === 0) {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+        chipsWrap.innerHTML = '';
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      chipsWrap.innerHTML = chips.map((c, idx) => `
+        <span class="inline-flex items-center gap-1.5 bg-accent-100 text-accent-700 border border-accent-600/25 px-3 py-1 rounded-full text-xs font-medium">
+          <span>${escapeHtml(c.label)}</span>
+          <button
+            type="button"
+            onclick="removeFilterChip(${idx})"
+            aria-label="Usuń filtr"
+            class="hover:text-archive-900 font-bold cursor-pointer leading-none"
+          >×</button>
+        </span>
+      `).join('');
+
+      window.__activeChipRemovers = chips.map(c => c.onRemove);
+    }
+
+    function removeFilterChip(index) {
+      if (window.__activeChipRemovers && typeof window.__activeChipRemovers[index] === 'function') {
+        window.__activeChipRemovers[index]();
+        state.page = 1;
+        refreshView();
+      }
+    }
+
+    function renderEntriesList(filteredEntries) {
+      const listEl = document.getElementById('entriesList');
+      const summaryEl = document.getElementById('resultsSummary');
+
+      const withTranscriptCount = filteredEntries.filter(e => Boolean(e.transcript)).length;
+      summaryEl.textContent = currentLang === 'en'
+        ? `Found ${filteredEntries.length} entry(ies) (${withTranscriptCount} with transcript)`
+        : `Znaleziono ${filteredEntries.length} wpisów (${withTranscriptCount} z transkrypcją)`;
+
+      if (filteredEntries.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-parchment-300 p-8 text-center space-y-2">
+            <p class="font-serif text-lg font-semibold text-archive-900">${escapeHtml(t('noResultsTitle'))}</p>
+            <p class="text-sm text-slate-600 max-w-lg mx-auto">${escapeHtml(t('noResultsDesc'))}</p>
           </div>
         `;
+        return;
       }
 
-      let actionsHtml = '';
-      if (entry.transcripts && entry.transcripts.length > 0) {
-        entry.transcripts.forEach((trItem, idx) => {
-          const btnTitle = entry.transcripts.length > 1
-            ? tr.readTranscriptMulti(idx + 1)
-            : tr.readTranscriptSingle;
-          actionsHtml += `
-            <button type="button" class="btn btn-primary" data-open-transcript="${escapeHtml(entry.id)}" data-tr-index="${idx}">
-              ${escapeHtml(btnTitle)}
+      const totalPages = Math.max(1, Math.ceil(filteredEntries.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const startIdx = (state.page - 1) * state.pageSize;
+      const pageItems = filteredEntries.slice(startIdx, startIdx + state.pageSize);
+
+      listEl.innerHTML = pageItems.map(entry => {
+        const subjectHtml = formatSubjectWithGlossary(entry.subject, state.search);
+        const transcriptHtml = entry.transcript
+          ? highlightSearchQueryInHtml(escapeHtml(entry.transcript), state.search)
+          : '';
+
+        const participantsHtml = (entry.participants || []).map(p => {
+          const isSelectedPerson = normalizeText(state.participant) === normalizeText(p.name);
+          const nameEscaped = escapeHtml(p.name);
+          const nameHighlighted = highlightSearchQueryInHtml(nameEscaped, state.search);
+          const styledName = p.marriedItalic
+            ? `<em class="italic font-serif text-[15px]">${nameHighlighted}</em>`
+            : `<span>${nameHighlighted}</span>`;
+          const roleBadge = p.role ? `<span class="text-[11px] opacity-75">(${escapeHtml(p.role)})</span>` : '';
+
+          return `
+            <button
+              type="button"
+              onclick="selectParticipantFilter(${JSON.stringify(p.name)})"
+              title="${currentLang === 'en' ? 'Filter by this participant' : 'Filtruj wpisy z udziałem tej osoby'}"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border transition cursor-pointer ${
+                isSelectedPerson
+                  ? 'bg-accent-700 text-white border-accent-700'
+                  : 'bg-parchment-50 hover:bg-accent-100 text-archive-900 border-parchment-300'
+              }"
+            >
+              ${styledName}
+              ${roleBadge}
             </button>
           `;
-        });
-      }
+        }).join('');
 
-      if (!entry.isReconstructedBook && entry.scans && entry.scans.length > 0) {
-        const countLabel = entry.scans.length > 1
-          ? tr.viewScansMulti(entry.scans.length)
-          : tr.viewScansSingle;
-        actionsHtml += `
-          <button type="button" class="btn" data-open-scans="${escapeHtml(entry.id)}">
-            ${escapeHtml(countLabel)}
-          </button>
-        `;
-      }
+        const scanUri = buildScanDataUri(entry);
 
-      const actionsBlock = actionsHtml ? `<div class="entry-actions">${actionsHtml}</div>` : '';
+        return `
+          <article id="card-${escapeHtml(entry.id)}" class="bg-white rounded-2xl border border-parchment-300 p-5 sm:p-6 shadow-sm hover:border-accent-600/50 transition">
+            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+              <!-- Main Entry Information -->
+              <div class="space-y-3.5 flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2.5 py-1 rounded-lg bg-archive-900 text-white font-semibold">
+                    ${escapeHtml(entry.dateDisplay || entry.year || '')}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-parchment-100 text-archive-900 border border-parchment-300 font-medium">
+                    ${escapeHtml(entry.register || '')}${entry.folio ? ` • ${escapeHtml(entry.folio)}` : ''}${entry.entryNo ? ` • ${escapeHtml(entry.entryNo)}` : ''}
+                  </span>
+                  ${entry.category ? `<span class="px-2.5 py-1 rounded-lg bg-accent-100 text-accent-700 font-medium">${escapeHtml(entry.category)}</span>` : ''}
+                  ${entry.reconstructed ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 font-semibold">${escapeHtml(t('badgeReconstructed'))}</span>` : ''}
+                </div>
 
-      return `
-        <article class="entry-card" id="entry-${escapeHtml(entry.id)}">
-          <div class="entry-top">
-            <div class="entry-badges">
-              <button type="button" class="badge badge-book" data-select-book="${escapeHtml(entry.sheetName)}" title="${escapeHtml(tr.bookTooltip)}">
-                ${highlightText(entry.sheetName, state.query)}
-              </button>
-              ${placeHtml}
-              ${reconBadge}
+                <!-- Subject of the Case with Historical Glossary Tooltips -->
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                    ${escapeHtml(t('subjectLabel'))}
+                  </h3>
+                  <p class="font-serif text-base sm:text-lg text-archive-900 leading-relaxed">
+                    ${subjectHtml}
+                  </p>
+                </div>
+
+                <!-- Clickable Participant Chips -->
+                ${(entry.participants && entry.participants.length > 0) ? `
+                  <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                      ${escapeHtml(t('participantsLabel'))}
+                    </h4>
+                    <div class="flex flex-wrap gap-2">
+                      ${participantsHtml}
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- Optional Inline Transcript when "Pokaż transkrypcję" is toggled ON -->
+                ${(showTranscriptGlobally && entry.transcript) ? `
+                  <div class="mt-3 p-4 rounded-xl bg-parchment-50 border border-parchment-300">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-accent-700 mb-1.5">
+                      ${escapeHtml(t('transcriptLabel'))}
+                    </div>
+                    <p class="font-serif text-sm sm:text-base text-archive-900 leading-relaxed whitespace-pre-line">
+                      ${transcriptHtml}
+                    </p>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Right Side Lazy-Loaded Scan Thumbnail & Actions -->
+              <div class="lg:w-56 shrink-0 flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onclick="openEntryModal(${JSON.stringify(entry.id)})"
+                  class="group block w-full rounded-xl overflow-hidden border border-parchment-300 bg-parchment-100 text-left cursor-pointer"
+                  title="${escapeHtml(t('btnInspectEntry'))}"
+                >
+                  <img
+                    src="${scanUri}"
+                    loading="lazy"
+                    alt="${escapeHtml(`${entry.register || ''} ${entry.folio || ''}`)}"
+                    class="w-full h-32 object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                  />
+                  <span class="block px-2.5 py-1.5 text-[11px] text-slate-600 bg-white/90 border-t border-parchment-200">
+                    ${escapeHtml(t('scanPreviewLabel'))}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="openEntryModal(${JSON.stringify(entry.id)})"
+                  class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-archive-900 hover:bg-archive-800 text-white text-xs font-medium transition cursor-pointer"
+                >
+                  <span>${escapeHtml(t('btnInspectEntry'))}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="copyCitationForEntry(${JSON.stringify(entry.id)}, this)"
+                  class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-parchment-300 bg-parchment-50 hover:bg-parchment-100 text-archive-900 text-xs font-medium transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5 text-accent-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span class="copy-btn-label">${escapeHtml(t('btnCopyCitation'))}</span>
+                </button>
+              </div>
             </div>
-            <div class="entry-date-page">${datePageParts.join(' • ')}</div>
-          </div>
-
-          ${reconNoteHtml}
-
-          <div class="participants-line">
-            <strong>${escapeHtml(tr.participantsLabel)}</strong> ${renderParticipantsHtml(entry)}
-          </div>
-
-          ${contentHtml}
-          ${notesHtml}
-          ${relationsHtml}
-          ${actionsBlock}
-        </article>
-      `;
+          </article>
+        `;
+      }).join('');
     }
 
-    function renderAll() {
-      if (state.isInitialLoading && state.entries.length === 0) return;
+    function renderPagination(filteredEntries) {
+      const nav = document.getElementById('paginationNav');
+      const totalItems = filteredEntries.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
 
-      const tr = t();
-      const baseForTimeline = state.entries.filter(matchesNonYearFilters);
-      renderHistogram(baseForTimeline);
-
-      const filtered = getFilteredEntries();
-      els.resultsCount.textContent = tr.foundCount(filtered.length);
-
-      const activeChips = [];
-      if (state.query) activeChips.push(tr.filterPhrase(state.query));
-      if (state.place) activeChips.push(tr.filterPlace(state.place));
-      if (state.book) activeChips.push(tr.filterBook(state.book));
-      if (state.onlyTranscripts) activeChips.push(tr.filterTr);
-      if (state.onlyRelations) activeChips.push(tr.filterRel);
-      if (state.onlyScans) activeChips.push(tr.filterScan);
-      els.activeFiltersSummary.textContent = activeChips.length ? `${tr.activeFiltersPrefix}${activeChips.join(', ')}` : '';
-
-      if (filtered.length === 0) {
-        els.cardsContainer.innerHTML = `
-          <div class="entry-card">
-            <strong>${escapeHtml(tr.noResultsTitle)}</strong>
-            <p style="margin:6px 0 0;color:var(--muted);">
-              ${escapeHtml(tr.noResultsHint)}
-            </p>
-          </div>
-        `;
-        els.loadMoreWrap.style.display = 'none';
+      if (totalItems <= state.pageSize) {
+        nav.innerHTML = '';
         return;
       }
 
-      const slice = filtered.slice(0, state.visibleLimit);
-      els.cardsContainer.innerHTML = slice.map(renderCard).join('');
+      const pageLabel = t('pageOf')
+        .replace('{page}', String(state.page))
+        .replace('{totalPages}', String(totalPages));
 
-      if (filtered.length > state.visibleLimit) {
-        els.loadMoreWrap.style.display = 'block';
-        els.loadMoreBtn.textContent = tr.loadMore(slice.length, filtered.length);
-      } else {
-        els.loadMoreWrap.style.display = 'none';
-      }
-    }
-
-    async function openTranscriptModal(entryId, trIndex = 0) {
-      const tr = t();
-      const entry = state.entries.find((e) => e.id === entryId);
-      if (!entry || !entry.transcripts || !entry.transcripts[trIndex]) return;
-
-      const item = entry.transcripts[trIndex];
-      els.modalTitle.textContent = item.title || 'Transkrypcja aktu';
-      els.modalMeta.textContent = `${entry.sheetName}${entry.nr ? ', nr ' + entry.nr : ''} • ${entry.place || '—'} • ${entry.date || '—'}`;
-      els.modalBody.innerHTML = `<p style="color:var(--muted);">${escapeHtml(tr.loadingTranscript)}</p>`;
-      openModal();
-
-      if (!item.docId) {
-        els.modalBody.innerHTML = `<div class="transcript-paper"><p>${escapeHtml(entry.contentText || '—')}</p></div>`;
-        return;
-      }
-
-      try {
-        const sep = APPS_SCRIPT_URL.includes('?') ? '&' : '?';
-        const url = `${APPS_SCRIPT_URL}${sep}action=transcript&docId=${encodeURIComponent(item.docId)}`;
-        const resp = await fetch(url);
-        const payload = await resp.json();
-
-        if (!payload.ok) {
-          els.modalBody.innerHTML = `
-            <p style="color:var(--warn-ink);">${escapeHtml(payload.error || 'Error')}</p>
-            <p style="font-size:0.9rem;color:var(--muted);">${escapeHtml(entry.contentText || '—')}</p>
-          `;
-          return;
-        }
-
-        const paras = Array.isArray(payload.paragraphs) && payload.paragraphs.length > 0
-          ? payload.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')
-          : '<p>—</p>';
-
-        els.modalBody.innerHTML = `
-          <div class="transcript-paper" id="transcriptPaperBox">
-            ${paras}
-          </div>
+      let pageButtons = '';
+      for (let p = 1; p <= totalPages; p++) {
+        const activeClass = p === state.page
+          ? 'bg-accent-700 text-white border-accent-700'
+          : 'bg-white text-archive-900 border-parchment-300 hover:bg-parchment-100';
+        pageButtons += `
+          <button
+            type="button"
+            onclick="goToPage(${p})"
+            class="w-9 h-9 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer ${activeClass}"
+          >${p}</button>
         `;
-      } catch (err) {
-        els.modalBody.innerHTML = `<p style="color:var(--warn-ink);">Error</p>`;
       }
-    }
 
-    function applyScanTransform() {
-      const img = document.getElementById('scanZoomImg');
-      const readout = document.getElementById('scanZoomReadout');
-      if (readout) {
-        readout.textContent = `${Math.round(state.scanZoom * 100)}%`;
-      }
-      if (!img) return;
-
-      if (state.scanZoom <= 1) {
-        state.scanZoom = 1;
-        state.scanPanX = 0;
-        state.scanPanY = 0;
-        img.classList.remove('zoomed');
-        img.style.transform = 'translate(0px, 0px) scale(1)';
-      } else {
-        img.classList.add('zoomed');
-        img.style.transform = `translate(${state.scanPanX}px, ${state.scanPanY}px) scale(${state.scanZoom})`;
-      }
-    }
-
-    function setScanZoom(newZoom) {
-      state.scanZoom = Math.max(1, Math.min(4, Number(newZoom.toFixed(2))));
-      if (state.scanZoom === 1) {
-        state.scanPanX = 0;
-        state.scanPanY = 0;
-      }
-      applyScanTransform();
-    }
-
-    function bindScanZoomInteractions() {
-      const img = document.getElementById('scanZoomImg');
-      const stage = document.getElementById('scanStageBox');
-      const zoomInBtn = document.getElementById('zoomInBtn');
-      const zoomOutBtn = document.getElementById('zoomOutBtn');
-      const zoomResetBtn = document.getElementById('zoomResetBtn');
-
-      if (zoomInBtn) zoomInBtn.addEventListener('click', () => setScanZoom(state.scanZoom + 0.5));
-      if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => setScanZoom(state.scanZoom - 0.5));
-      if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => setScanZoom(1));
-
-      if (!img || !stage) return;
-
-      let isDragging = false;
-      let startX = 0;
-      let startY = 0;
-      let movedDuringDrag = false;
-
-      stage.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.35 : -0.35;
-        setScanZoom(state.scanZoom + delta);
-      }, { passive: false });
-
-      img.addEventListener('mousedown', (e) => {
-        if (e.button !== 0) return;
-        movedDuringDrag = false;
-        if (state.scanZoom > 1) {
-          isDragging = true;
-          startX = e.clientX - state.scanPanX;
-          startY = e.clientY - state.scanPanY;
-          img.classList.add('dragging');
-        }
-      });
-
-      window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const nextX = e.clientX - startX;
-        const nextY = e.clientY - startY;
-        if (Math.abs(nextX - state.scanPanX) > 3 || Math.abs(nextY - state.scanPanY) > 3) {
-          movedDuringDrag = true;
-        }
-        state.scanPanX = nextX;
-        state.scanPanY = nextY;
-        applyScanTransform();
-      });
-
-      window.addEventListener('mouseup', () => {
-        if (isDragging) {
-          isDragging = false;
-          img.classList.remove('dragging');
-        }
-      });
-
-      img.addEventListener('click', () => {
-        if (movedDuringDrag) {
-          movedDuringDrag = false;
-          return;
-        }
-        setScanZoom(state.scanZoom > 1 ? 1 : 2);
-      });
-    }
-
-    function openScansModal(entryId, scanIdx = 0) {
-      const tr = t();
-      const entry = state.entries.find((e) => e.id === entryId);
-      if (!entry || !entry.scans || entry.scans.length === 0) return;
-
-      state.currentScanIndex = Math.max(0, Math.min(scanIdx, entry.scans.length - 1));
-      state.scanZoom = 1;
-      state.scanPanX = 0;
-      state.scanPanY = 0;
-
-      const scan = entry.scans[state.currentScanIndex];
-      const total = entry.scans.length;
-
-      els.modalTitle.textContent = `${entry.sheetName}${entry.nr ? ', nr ' + entry.nr : ''}`;
-      els.modalMeta.textContent = `${entry.place || '—'} • ${entry.date || '—'}${entry.page ? ' • ' + entry.page : ''}`;
-
-      const hasDirectImage = Boolean(scan.imageUrl);
-      const mediaHtml = hasDirectImage
-        ? `<img id="scanZoomImg" src="${escapeHtml(scan.imageUrl)}" alt="${escapeHtml(scan.name)}" onerror="this.style.display='none'; document.getElementById('scanFallbackFrame').style.display='block';" />
-           <iframe id="scanFallbackFrame" src="${escapeHtml(scan.previewUrl)}" style="display:none;"></iframe>`
-        : scan.previewUrl
-        ? `<iframe src="${escapeHtml(scan.previewUrl)}"></iframe>`
-        : `<p style="color:#f6f3ec;"><strong>${escapeHtml(scan.name)}</strong></p>`;
-
-      const navControlsHtml = total > 1
-        ? `
-          <div class="scan-viewer-controls">
-            <button type="button" class="btn" id="prevScanBtn" ${state.currentScanIndex === 0 ? 'disabled' : ''}>${escapeHtml(tr.prevScan)}</button>
-            <span style="font-weight:600;font-size:0.9rem;">
-              ${escapeHtml(tr.scanCounter(state.currentScanIndex + 1, total, scan.name))}
-            </span>
-            <button type="button" class="btn" id="nextScanBtn" ${state.currentScanIndex >= total - 1 ? 'disabled' : ''}>${escapeHtml(tr.nextScan)}</button>
-          </div>
-        `
-        : `
-          <div class="scan-viewer-controls" style="justify-content:center;">
-            <span style="font-weight:600;font-size:0.9rem;color:var(--muted);">
-              ${escapeHtml(scan.name)}
-            </span>
-          </div>
-        `;
-
-      const zoomToolbarHtml = hasDirectImage
-        ? `
-          <div class="zoom-toolbar">
-            <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">${escapeHtml(tr.zoomLabel)}</span>
-            <button type="button" class="btn" id="zoomOutBtn" title="-">−</button>
-            <span class="zoom-readout" id="scanZoomReadout">100%</span>
-            <button type="button" class="btn" id="zoomInBtn" title="+">+</button>
-            <button type="button" class="chip-btn" id="zoomResetBtn">${escapeHtml(tr.zoomReset)}</button>
-          </div>
-        `
-        : '';
-
-      const hintHtml = hasDirectImage
-        ? `<div class="scan-hint">${escapeHtml(tr.zoomHint)}</div>`
-        : '';
-
-      els.modalBody.innerHTML = `
-        ${navControlsHtml}
-        ${zoomToolbarHtml}
-        <div class="scan-stage" id="scanStageBox">
-          ${mediaHtml}
+      nav.innerHTML = `
+        <div class="text-xs sm:text-sm text-slate-600 font-medium">${escapeHtml(pageLabel)}</div>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="goToPage(${state.page - 1})"
+            ${state.page <= 1 ? 'disabled' : ''}
+            class="px-3.5 py-2 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-xs sm:text-sm font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >${escapeHtml(t('prevPage'))}</button>
+          ${pageButtons}
+          <button
+            type="button"
+            onclick="goToPage(${state.page + 1})"
+            ${state.page >= totalPages ? 'disabled' : ''}
+            class="px-3.5 py-2 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-xs sm:text-sm font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >${escapeHtml(t('nextPage'))}</button>
         </div>
-        ${hintHtml}
       `;
+    }
 
-      openModal();
-      bindScanZoomInteractions();
+    function goToPage(pageNum) {
+      state.page = Math.max(1, pageNum);
+      refreshView();
+      document.getElementById('resultsSummary').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
-      const prevBtn = document.getElementById('prevScanBtn');
-      const nextBtn = document.getElementById('nextScanBtn');
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => openScansModal(entryId, state.currentScanIndex - 1));
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => openScansModal(entryId, state.currentScanIndex + 1));
+    /**
+     * =========================================================================
+     * 9. INTERACTION HANDLERS, MODAL & KEYBOARD NAVIGATION (ESC, ARROWS)
+     * =========================================================================
+     */
+    function handleSearchInput(val) {
+      state.search = val;
+      state.page = 1;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val.trim());
+      refreshView();
+    }
+
+    function clearSearchInput() {
+      state.search = '';
+      state.page = 1;
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      input.focus();
+      refreshView();
+    }
+
+    function toggleTranscriptMode() {
+      showTranscriptGlobally = !showTranscriptGlobally;
+      try {
+        localStorage.setItem(STORAGE_KEYS.transcriptMode, String(showTranscriptGlobally));
+      } catch (_) {}
+      updateTranscriptButtonAppearance();
+      refreshView();
+    }
+
+    function updateTranscriptButtonAppearance() {
+      const btn = document.getElementById('btnToggleTranscriptMode');
+      btn.setAttribute('aria-pressed', String(showTranscriptGlobally));
+      const labelSpan = btn.querySelector('[data-i18n]');
+      if (showTranscriptGlobally) {
+        btn.classList.remove('bg-parchment-50', 'text-archive-900');
+        btn.classList.add('bg-accent-700', 'text-white', 'border-accent-700');
+        labelSpan.textContent = t('btnHideTranscript');
+      } else {
+        btn.classList.add('bg-parchment-50', 'text-archive-900');
+        btn.classList.remove('bg-accent-700', 'text-white', 'border-accent-700');
+        labelSpan.textContent = t('btnShowTranscript');
       }
     }
 
-    function openRelatedEntryModal(targetId, fromId = null) {
-      const tr = t();
-      const target = state.entries.find((e) => e.id === targetId);
+    function toggleAdvancedFilters() {
+      advancedFiltersOpen = !advancedFiltersOpen;
+      const panel = document.getElementById('advancedFiltersPanel');
+      const btn = document.getElementById('btnAdvancedFilters');
+      panel.classList.toggle('hidden', !advancedFiltersOpen);
+      btn.setAttribute('aria-expanded', String(advancedFiltersOpen));
+    }
+
+    function applyFilters() {
+      state.register = document.getElementById('filterRegister').value;
+      state.category = document.getElementById('filterCategory').value;
+      state.landUnit = document.getElementById('filterLandUnit').value;
+      state.yearFrom = document.getElementById('filterYearFrom').value;
+      state.yearTo = document.getElementById('filterYearTo').value;
+      state.sourceStatus = document.getElementById('filterTranscriptOnly').value;
+      state.page = 1;
+      refreshView();
+    }
+
+    function selectParticipantFilter(personName) {
+      if (normalizeText(state.participant) === normalizeText(personName)) {
+        state.participant = '';
+      } else {
+        state.participant = personName;
+      }
+      state.page = 1;
+      refreshView();
+    }
+
+    function handleSortChange(val) {
+      state.sort = val;
+      state.page = 1;
+      refreshView();
+    }
+
+    function handlePageSizeChange(val) {
+      state.pageSize = Number(val) || 12;
+      state.page = 1;
+      refreshView();
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.register = '';
+      state.category = '';
+      state.landUnit = '';
+      state.yearFrom = '';
+      state.yearTo = '';
+      state.exactYear = null;
+      state.participant = '';
+      state.sourceStatus = '';
+      state.page = 1;
+
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('filterRegister').value = '';
+      document.getElementById('filterCategory').value = '';
+      document.getElementById('filterLandUnit').value = '';
+      document.getElementById('filterYearFrom').value = '';
+      document.getElementById('filterYearTo').value = '';
+      document.getElementById('filterTranscriptOnly').value = '';
+
+      refreshView();
+    }
+
+    function toggleGuideBody() {
+      guideExpanded = !guideExpanded;
+      document.getElementById('guideBody').classList.toggle('hidden', !guideExpanded);
+      const btn = document.getElementById('btnToggleGuide');
+      btn.textContent = guideExpanded ? t('btnHideGuide') : t('btnShowGuide');
+    }
+
+    function getCitationText(entry) {
+      if (entry.citation) return entry.citation;
+      return `ANK, ${entry.register || 'Księgi Państwa Wielkoporębskiego'}, ${entry.folio || ''}, ${entry.entryNo || ''} (${entry.dateDisplay || entry.year || ''}).`;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).catch(() => fallbackExecCommandCopy(text));
+      } else {
+        fallbackExecCommandCopy(text);
+      }
+    }
+
+    function fallbackExecCommandCopy(text) {
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+      } catch (_) {}
+      document.body.removeChild(helper);
+    }
+
+    function copyCitationForEntry(entryId, buttonEl) {
+      const entry = entriesData.find(e => e.id === entryId);
+      if (!entry) return;
+      const citation = getCitationText(entry);
+      copyTextToClipboard(citation);
+
+      const labelEl = buttonEl ? buttonEl.querySelector('.copy-btn-label') : null;
+      if (labelEl) {
+        const originalText = t('btnCopyCitation');
+        labelEl.textContent = t('btnCopiedCitation');
+        setTimeout(() => {
+          labelEl.textContent = originalText;
+        }, 1800);
+      }
+
+      showToast(currentLang === 'en' ? `Copied: ${citation}` : `Skopiowano cytat: ${citation}`);
+    }
+
+    function copyModalCitation() {
+      if (!state.activeModalEntryId) return;
+      const entry = entriesData.find(e => e.id === state.activeModalEntryId);
+      if (!entry) return;
+      const citation = getCitationText(entry);
+      copyTextToClipboard(citation);
+      showToast(currentLang === 'en' ? `Copied: ${citation}` : `Skopiowano cytat: ${citation}`);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Entry Inspection Modal
+     */
+    function openEntryModal(entryId) {
+      const filtered = getFilteredAndSortedEntries();
+      const target = entriesData.find(e => e.id === entryId) || filtered[0];
       if (!target) return;
 
-      if (fromId && fromId !== targetId) {
-        state.historyStack.push(fromId);
-      }
+      state.activeModalEntryId = target.id;
+      const modal = document.getElementById('entryModal');
+      const metaEl = document.getElementById('modalEntryMeta');
+      const titleEl = document.getElementById('modalEntryTitle');
+      const bodyEl = document.getElementById('modalEntryBody');
 
-      els.modalBackBtn.style.display = state.historyStack.length > 0 ? 'inline-block' : 'none';
-      els.modalTitle.textContent = `${target.sheetName}${target.nr ? ', nr ' + target.nr : ''}`;
-      els.modalMeta.textContent = `${target.place || '—'} • ${target.date || '—'}${target.page ? ' • ' + target.page : ''}`;
+      metaEl.textContent = `${target.register || ''} • ${target.folio || ''} • ${target.entryNo || ''} • ${target.dateDisplay || target.year || ''}`;
+      titleEl.textContent = target.category || (currentLang === 'en' ? 'Archival Entry' : 'Wpis archiwalny');
 
-      let linkedButtons = '';
-      (target.relatedEntries || []).forEach((r) => {
-        linkedButtons += `<button type="button" class="rel-link-btn" data-jump-id="${escapeHtml(r.id)}">${escapeHtml(tr.relOutPrefix)}${escapeHtml(r.sheetName)}${r.nr ? ', nr ' + r.nr : ''} ${r.date ? '(' + escapeHtml(r.date) + ')' : ''}</button>`;
-      });
+      const participantsList = (target.participants || []).map(p => {
+        const formattedName = p.marriedItalic
+          ? `<em class="italic font-serif text-base">${escapeHtml(p.name)}</em>`
+          : `<span class="font-medium">${escapeHtml(p.name)}</span>`;
+        return `<li class="text-sm text-archive-900">${formattedName}${p.role ? ` — <span class="text-slate-600">${escapeHtml(p.role)}</span>` : ''}</li>`;
+      }).join('');
 
-      els.modalBody.innerHTML = `
-        <div class="participants-line"><strong>${escapeHtml(tr.participantsLabel)}</strong> ${renderParticipantsHtml(target)}</div>
-        ${target.contentText ? `<p><strong>${escapeHtml(tr.contentLabel)}</strong> ${escapeHtml(target.contentText)}</p>` : ''}
-        ${target.notesText ? `<div class="entry-notes"><strong>${escapeHtml(tr.notesLabel)}</strong> ${renderNotesWithGlossary(target.notesText)}</div>` : ''}
-        ${target.isReconstructedBook ? `<div class="recon-note">${escapeHtml(target.reconstructionNote || tr.reconNoteDefault)}</div>` : ''}
-        ${linkedButtons ? `<div class="relations-box"><div class="rel-label">${escapeHtml(tr.nextRelationsHeader)}</div>${linkedButtons}</div>` : ''}
-        <div class="entry-actions">
-          <button type="button" class="btn btn-primary" id="focusEntryInListBtn">${escapeHtml(tr.focusInList)}</button>
+      const fullScanUri = buildScanDataUri(target);
+
+      bodyEl.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+              ${escapeHtml(t('scanPreviewLabel'))}
+            </div>
+            <img
+              src="${fullScanUri}"
+              loading="lazy"
+              alt="${escapeHtml(`${target.register || ''} ${target.folio || ''}`)}"
+              class="w-full rounded-xl border border-parchment-300 bg-parchment-100"
+            />
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                ${escapeHtml(t('subjectLabel'))}
+              </div>
+              <p class="font-serif text-base text-archive-900 leading-relaxed">
+                ${formatSubjectWithGlossary(target.subject, state.search)}
+              </p>
+            </div>
+
+            ${participantsList ? `
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                  ${escapeHtml(t('participantsLabel'))}
+                </div>
+                <ul class="list-disc pl-5 space-y-1">${participantsList}</ul>
+              </div>
+            ` : ''}
+
+            <div class="p-3 rounded-xl bg-parchment-50 border border-parchment-200 text-xs text-slate-700">
+              <strong class="text-archive-900">${currentLang === 'en' ? 'Citation:' : 'Cytowanie:'}</strong>
+              <span class="font-mono break-all">${escapeHtml(getCitationText(target))}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-parchment-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent-700 mb-2">
+            ${escapeHtml(t('transcriptLabel'))}
+          </div>
+          <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-300 font-serif text-sm sm:text-base text-archive-900 leading-relaxed whitespace-pre-line">
+            ${target.transcript ? highlightSearchQueryInHtml(escapeHtml(target.transcript), state.search) : (currentLang === 'en' ? 'No transcript recorded for this entry yet.' : 'Brak zapisanej transkrypcji dla tego wpisu.')}
+          </div>
         </div>
       `;
 
-      openModal();
+      // Update Prev / Next buttons based on current filtered list (or full dataset fallback)
+      const navPool = filtered.some(e => e.id === target.id) ? filtered : entriesData;
+      const idx = navPool.findIndex(e => e.id === target.id);
+      document.getElementById('btnModalPrev').disabled = idx <= 0;
+      document.getElementById('btnModalNext').disabled = idx < 0 || idx >= navPool.length - 1;
 
-      els.modalBody.querySelectorAll('[data-jump-id]').forEach((b) => {
-        b.addEventListener('click', () => openRelatedEntryModal(b.getAttribute('data-jump-id'), target.id));
-      });
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
 
-      const focusBtn = document.getElementById('focusEntryInListBtn');
-      if (focusBtn) {
-        focusBtn.addEventListener('click', () => {
-          closeModal();
-          state.query = target.participants || target.place || '';
-          els.searchInput.value = state.query;
-          syncClearSearchBtn();
-          state.visibleLimit = 40;
-          renderAll();
-        });
+    function navigateModalEntry(delta) {
+      if (!state.activeModalEntryId) return;
+      const filtered = getFilteredAndSortedEntries();
+      const navPool = filtered.some(e => e.id === state.activeModalEntryId) ? filtered : entriesData;
+      const idx = navPool.findIndex(e => e.id === state.activeModalEntryId);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < navPool.length) {
+        openEntryModal(navPool[nextIdx].id);
       }
     }
 
-    function openModal() {
-      els.modal.classList.add('open');
+    function closeEntryModal() {
+      state.activeModalEntryId = null;
+      document.getElementById('entryModal').classList.add('hidden');
+      if (document.getElementById('dataLoaderModal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
     }
 
-    function closeModal() {
-      els.modal.classList.remove('open');
-      state.historyStack = [];
-      els.modalBackBtn.style.display = 'none';
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'entryModal') {
+        closeEntryModal();
+      }
     }
 
-    function bindEvents() {
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.lang = btn.getAttribute('data-lang');
-          applyInterfaceLanguage();
-        });
-      });
-
-      let debounceTimer = null;
-      els.searchInput.addEventListener('input', () => {
-        syncClearSearchBtn();
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-          state.query = els.searchInput.value;
-          state.visibleLimit = 40;
-          renderAll();
-        }, 140);
-      });
-
-      els.clearSearchBtn.addEventListener('click', () => {
-        els.searchInput.value = '';
-        state.query = '';
-        syncClearSearchBtn();
-        state.visibleLimit = 40;
-        renderAll();
-        els.searchInput.focus();
-      });
-
-      els.placeFilter.addEventListener('change', () => {
-        state.place = els.placeFilter.value;
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.bookFilter.addEventListener('change', () => {
-        state.book = els.bookFilter.value;
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.moreFiltersBtn.addEventListener('click', () => {
-        els.moreFiltersDrawer.classList.toggle('open');
-      });
-
-      els.onlyTranscriptsToggle.addEventListener('change', () => {
-        state.onlyTranscripts = els.onlyTranscriptsToggle.checked;
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.onlyRelationsToggle.addEventListener('change', () => {
-        state.onlyRelations = els.onlyRelationsToggle.checked;
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.onlyScansToggle.addEventListener('change', () => {
-        state.onlyScans = els.onlyScansToggle.checked;
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.yearFromSlider.addEventListener('input', () => {
-        let fromVal = parseInt(els.yearFromSlider.value, 10);
-        if (fromVal > state.yearTo) {
-          state.yearTo = fromVal;
-          els.yearToSlider.value = fromVal;
-        }
-        state.yearFrom = fromVal;
-        updateYearLabels();
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.yearToSlider.addEventListener('input', () => {
-        let toVal = parseInt(els.yearToSlider.value, 10);
-        if (toVal < state.yearFrom) {
-          state.yearFrom = toVal;
-          els.yearFromSlider.value = toVal;
-        }
-        state.yearTo = toVal;
-        updateYearLabels();
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.includeUndatedToggle.addEventListener('change', () => {
-        state.includeUndated = els.includeUndatedToggle.checked;
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.resetYearBtn.addEventListener('click', () => {
-        state.yearFrom = state.minYear;
-        state.yearTo = state.maxYear;
-        configureSliders();
-        state.visibleLimit = 40;
-        renderAll();
-      });
-
-      els.resetAllBtn.addEventListener('click', () => {
-        state.query = '';
-        state.place = '';
-        state.book = '';
-        state.onlyTranscripts = false;
-        state.onlyRelations = false;
-        state.onlyScans = false;
-        state.includeUndated = true;
-        state.yearFrom = state.minYear;
-        state.yearTo = state.maxYear;
-        state.visibleLimit = 40;
-
-        els.searchInput.value = '';
-        syncClearSearchBtn();
-        els.placeFilter.value = '';
-        els.bookFilter.value = '';
-        els.onlyTranscriptsToggle.checked = false;
-        els.onlyRelationsToggle.checked = false;
-        els.onlyScansToggle.checked = false;
-        els.includeUndatedToggle.checked = true;
-        configureSliders();
-        renderAll();
-      });
-
-      document.querySelectorAll('[data-example-q]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.query = btn.getAttribute('data-example-q');
-          els.searchInput.value = state.query;
-          syncClearSearchBtn();
-          state.visibleLimit = 40;
-          renderAll();
-        });
-      });
-
-      document.querySelectorAll('[data-example-place]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.place = btn.getAttribute('data-example-place');
-          els.placeFilter.value = state.place;
-          state.visibleLimit = 40;
-          renderAll();
-        });
-      });
-
-      els.loadMoreBtn.addEventListener('click', () => {
-        state.visibleLimit += 40;
-        renderAll();
-      });
-
-      els.cardsContainer.addEventListener('click', (e) => {
-        const bookBtn = e.target.closest('[data-select-book]');
-        if (bookBtn) {
-          state.book = bookBtn.getAttribute('data-select-book');
-          els.bookFilter.value = state.book;
-          els.moreFiltersDrawer.classList.add('open');
-          state.visibleLimit = 40;
-          renderAll();
-          return;
-        }
-
-        const trBtn = e.target.closest('[data-open-transcript]');
-        if (trBtn) {
-          openTranscriptModal(
-            trBtn.getAttribute('data-open-transcript'),
-            parseInt(trBtn.getAttribute('data-tr-index') || '0', 10)
-          );
-          return;
-        }
-
-        const scanBtn = e.target.closest('[data-open-scans]');
-        if (scanBtn) {
-          openScansModal(scanBtn.getAttribute('data-open-scans'), 0);
-          return;
-        }
-
-        const jumpBtn = e.target.closest('[data-jump-id]');
-        if (jumpBtn) {
-          const targetId = jumpBtn.getAttribute('data-jump-id');
-          const parentCard = jumpBtn.closest('.entry-card');
-          const fromId = parentCard ? parentCard.id.replace('entry-', '') : null;
-          openRelatedEntryModal(targetId, fromId);
-        }
-      });
-
-      els.modalCloseBtn.addEventListener('click', closeModal);
-      els.modal.addEventListener('click', (e) => {
-        if (e.target === els.modal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && els.modal.classList.contains('open')) {
-          closeModal();
-        }
-      });
-
-      els.modalBackBtn.addEventListener('click', () => {
-        const prevId = state.historyStack.pop();
-        if (prevId) {
-          openRelatedEntryModal(prevId, null);
-        }
-      });
+    /**
+     * JSON Data Loader Modal
+     */
+    function openDataLoaderModal() {
+      document.getElementById('dataLoaderError').classList.add('hidden');
+      document.getElementById('jsonDataTextarea').value = JSON.stringify(entriesData, null, 2);
+      document.getElementById('dataLoaderModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
-    init();
+    function closeDataLoaderModal() {
+      document.getElementById('dataLoaderModal').classList.add('hidden');
+      if (document.getElementById('entryModal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleDataModalBackdropClick(event) {
+      if (event.target.id === 'dataLoaderModal') {
+        closeDataLoaderModal();
+      }
+    }
+
+    function saveCustomJsonData() {
+      const raw = document.getElementById('jsonDataTextarea').value;
+      const errorBox = document.getElementById('dataLoaderError');
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error(currentLang === 'en' ? 'JSON must be a non-empty array of entries.' : 'JSON musi być niepustą tablicą obiektów wpisów.');
+        }
+        entriesData = parsed.map((item, i) => ({
+          id: item.id || `entry-${i + 1}`,
+          year: Number(item.year) || 1800,
+          dateDisplay: item.dateDisplay || String(item.year || ''),
+          register: item.register || 'Księgi Państwa Wielkoporębskiego',
+          folio: item.folio || '',
+          entryNo: item.entryNo || '',
+          category: item.category || '',
+          landUnit: item.landUnit || '',
+          reconstructed: Boolean(item.reconstructed),
+          participants: Array.isArray(item.participants) ? item.participants : [],
+          subject: item.subject || '',
+          transcript: item.transcript || '',
+          citation: item.citation || ''
+        }));
+
+        try {
+          localStorage.setItem(STORAGE_KEYS.customEntries, JSON.stringify(entriesData));
+        } catch (_) {}
+
+        errorBox.classList.add('hidden');
+        closeDataLoaderModal();
+        populateFilterSelects();
+        state.page = 1;
+        refreshView();
+        showToast(currentLang === 'en' ? `Loaded ${entriesData.length} entries.` : `Wczytano ${entriesData.length} wpisów.`);
+      } catch (err) {
+        errorBox.textContent = err.message || 'Błąd parsowania JSON.';
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    function restoreDefaultSampleData() {
+      entriesData = [...DEFAULT_ENTRIES_DATA];
+      try {
+        localStorage.removeItem(STORAGE_KEYS.customEntries);
+      } catch (_) {}
+      document.getElementById('jsonDataTextarea').value = JSON.stringify(entriesData, null, 2);
+      document.getElementById('dataLoaderError').classList.add('hidden');
+      populateFilterSelects();
+      state.page = 1;
+      refreshView();
+      showToast(currentLang === 'en' ? 'Sample dataset restored.' : 'Przywrócono przykładowe wpisy.');
+    }
+
+    /**
+     * Global Keyboard Shortcuts (Esc, ArrowLeft, ArrowRight inside Entry Modal)
+     */
+    document.addEventListener('keydown', event => {
+      const entryModalOpen = !document.getElementById('entryModal').classList.contains('hidden');
+      const dataModalOpen = !document.getElementById('dataLoaderModal').classList.contains('hidden');
+
+      if (event.key === 'Escape') {
+        if (entryModalOpen) {
+          event.preventDefault();
+          closeEntryModal();
+        } else if (dataModalOpen) {
+          event.preventDefault();
+          closeDataLoaderModal();
+        }
+        return;
+      }
+
+      if (entryModalOpen) {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          navigateModalEntry(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          navigateModalEntry(1);
+        }
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 10. LANGUAGE SWITCHER (PL / EN) & MASTER VIEW REFRESH
+     * =========================================================================
+     */
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.pl && I18N.pl[key]) || key;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'pl';
+      document.documentElement.lang = currentLang;
+      try {
+        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+      } catch (_) {}
+
+      const btnPl = document.getElementById('btnLangPl');
+      const btnEn = document.getElementById('btnLangEn');
+
+      if (currentLang === 'pl') {
+        btnPl.className = 'px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer bg-amber-500 text-archive-900';
+        btnEn.className = 'px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer text-parchment-200 hover:text-white';
+      } else {
+        btnEn.className = 'px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer bg-amber-500 text-archive-900';
+        btnPl.className = 'px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer text-parchment-200 hover:text-white';
+      }
+
+      // Translate static elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (k) el.textContent = t(k);
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const k = el.getAttribute('data-i18n-placeholder');
+        if (k) el.setAttribute('placeholder', t(k));
+      });
+
+      // Header Wariant 2 & Footer origin text
+      document.getElementById('headerOriginText').textContent = t('headerOrigin');
+      document.getElementById('footerOriginText').textContent = t('footerOrigin');
+      document.getElementById('btnToggleGuide').textContent = guideExpanded ? t('btnHideGuide') : t('btnShowGuide');
+
+      updateTranscriptButtonAppearance();
+      populateFilterSelects();
+      refreshView();
+    }
+
+    function refreshView() {
+      const filtered = getFilteredAndSortedEntries();
+      renderActiveFiltersBar();
+      renderTimeline(filtered);
+      renderEntriesList(filtered);
+      renderPagination(filtered);
+    }
+
+    // Initialize application on DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+    });
   </script>
 </body>
 </html>
