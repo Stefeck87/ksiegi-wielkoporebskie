@@ -113,13 +113,80 @@
       border-radius: 3px;
     }
 
-    .timeline-bar {
-      transition: fill 0.15s ease, opacity 0.15s ease;
-      cursor: pointer;
+    /* Classic compact timeline track & interactive year pills/markers */
+    .classic-timeline-track {
+      position: relative;
+      height: 6px;
+      background-color: #e8dfc9;
+      border-radius: 9999px;
+      margin: 22px 18px 26px 18px;
     }
 
-    .timeline-bar:hover {
-      opacity: 0.9;
+    .classic-timeline-node {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      transition: transform 0.14s ease;
+    }
+
+    .classic-timeline-node:hover {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .classic-timeline-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 2px solid #6e3914;
+      background-color: #ffffff;
+      transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .classic-timeline-node.has-matches .classic-timeline-dot {
+      background-color: #b4692e;
+      border-color: #6e3914;
+    }
+
+    .classic-timeline-node.is-selected .classic-timeline-dot {
+      background-color: #6e3914;
+      border-color: #141b22;
+      box-shadow: 0 0 0 4px rgba(110, 57, 20, 0.2);
+    }
+
+    .classic-timeline-year {
+      position: absolute;
+      top: 18px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .classic-timeline-node.is-selected .classic-timeline-year {
+      color: #6e3914;
+      font-weight: 700;
+    }
+
+    .classic-timeline-count {
+      position: absolute;
+      bottom: 18px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #6e3914;
+      background-color: #f7ece2;
+      border: 1px solid #e8dfc9;
+      border-radius: 9999px;
+      padding: 0 5px;
+      line-height: 15px;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -406,23 +473,23 @@
     </section>
 
     <!-- Interactive Timeline Section -->
-    <section aria-labelledby="timelineHeading" class="bg-white rounded-2xl border border-parchment-300 p-4 sm:p-6 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+    <section aria-labelledby="timelineHeading" class="bg-white rounded-2xl border border-parchment-300 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
         <div>
           <h2 id="timelineHeading" class="font-serif text-lg font-semibold text-archive-900" data-i18n="timelineTitle">
-            Oś czasu wpisów (kliknij słupek, aby filtrować po roku lub okresie)
+            Oś czasu wpisów (kliknij rok, aby filtrować)
           </h2>
           <p class="text-xs text-slate-600" data-i18n="timelineHint">
-            Najedź na słupek, aby zobaczyć dokładny rok/okres i liczbę wpisów; ponowne kliknięcie zdejmuje filtr roku.
+            Najedź na punkt roku, aby zobaczyć liczbę wpisów; ponowne kliknięcie zdejmuje filtr roku.
           </p>
         </div>
         <div id="timelineTooltipReadout" class="text-xs font-medium text-accent-700 bg-accent-100/70 px-3 py-1.5 rounded-lg self-start sm:self-auto">
-          <span data-i18n="timelineDefaultReadout">Wskaż słupek na osi czasu</span>
+          <span data-i18n="timelineDefaultReadout">Wskaż punkt na osi czasu</span>
         </div>
       </div>
 
       <div class="w-full overflow-x-auto">
-        <div id="timelineContainer" class="min-w-[540px] w-full relative"></div>
+        <div id="timelineContainer" class="min-w-[460px] w-full relative py-1"></div>
       </div>
     </section>
 
@@ -621,673 +688,7 @@
   <script>
     /**
      * =========================================================================
-     * 1. HISTORICAL GLOSSARY DEFINITIONS (PL & EN)
-     * Highlighted inside "Przedmiot sprawy" (Subject of the Case) and previews.
-     * =========================================================================
-     */
-    const GLOSSARY_TERMS = [
-      {
-        id: 'czwarcizna',
-        // Matches czwarcizna, czwarcizny, czwarciznę, czwarcizną, czwarciznach, etc.
-        pattern: /\bczwarcizn[aąeęiouy]?(?:ch|mi|om)?\b/gi,
-        pl: 'Czwarcizna — dawna część gruntu (zwykle ćwierć roli) powstała z dziedzicznego podziału większego nadziału.',
-        en: 'Czwarcizna — historical land fraction (typically a quarter of a role) resulting from hereditary partition of a larger holding.'
-      },
-      {
-        id: 'mon_konw',
-        // Matches Mon. Konw., Mon.Konw., M.K.
-        pattern: /\bMon\.?\s*Konw\.?\b/gi,
-        pl: 'Moneta Konwencyjna (Mon. Konw.) — pełnowartościowa waluta kruszcowa; stały przelicznik: 1 złr. Mon. Konw. = 2,5 złr. W. W. (100 W. W. = 40 Mon. Konw.).',
-        en: 'Convention Coinage (Mon. Konw.) — standard bullion currency; fixed rate: 1 fl. Mon. Konw. = 2.5 fl. W. W. (100 W. W. = 40 Mon. Konw.).'
-      },
-      {
-        id: 'ww',
-        // Matches W. W. or W.W.
-        pattern: /\bW\.?\s*W\.?\b/g,
-        pl: 'Waluta Wiedeńska (W. W.) — dawna waluta papierowa o niższej wartości niż Moneta Konwencyjna (relacja 2,5 : 1 względem Mon. Konw., czyli 100 W. W. = 40 Mon. Konw.).',
-        en: 'Vienna Currency (W. W.) — former paper currency of lower value than Convention Coinage (2.5 : 1 ratio to Mon. Konw., i.e., 100 W. W. = 40 Mon. Konw.).'
-      },
-      {
-        id: 'zlote_gorskie',
-        pattern: /\bzłot(?:ych|e|ym|ymi|ego|emu|ej)\s+górsk(?:ich|ie|im|imi|iego|iemu|iej)\b/gi,
-        pl: 'Złote górskie — dawne określenie jednostki pieniężnej/obrachunkowej występujące w wpisach spłat, wycen i aktów majątkowych.',
-        en: 'Złote górskie ("mountain guilders") — historical accounting/currency designation used in buyouts, valuations, and property records.'
-      },
-      {
-        id: 'zlote_renskie',
-        pattern: /\bzłot(?:ych|e|ym|ymi|ego|emu|ej)\s+reńsk(?:ich|ie|im|imi|iego|iemu|iej)\b/gi,
-        pl: 'Złote reńskie — dawne określenie jednostki pieniężnej/obrachunkowej (floren reński) w rozliczeniach i aktach majątkowych.',
-        en: 'Złote reńskie (Rhenish guilders/florins) — historical accounting/currency designation used in property settlements and valuations.'
-      },
-      {
-        id: 'zarebek',
-        pattern: /\bzaręb(?:ek|ku|ki|ków|kiem|kach)\b/gi,
-        pl: 'Zarębek — dawny nadział lub polana/parcela wykarczowana i zagospodarowana na grunt rolny, często dająca początek przydomkowi.',
-        en: 'Zarębek — historical cleared plot or smallholding carved out for cultivation, often giving rise to a family byname.'
-      },
-      {
-        id: 'rola',
-        pattern: /\brol(?:a|i|ę|ą|e|i|ach|ami)\b/gi,
-        pl: 'Rola — podstawowy dawny nadział gruntu chłopskiego/góralskiego wraz z zabudowaniami, dzielony z czasem na mniejsze części.',
-        en: 'Rola — traditional peasant/highland landholding unit with farmstead, later subdivided into smaller fractions.'
-      },
-      {
-        id: 'ingrosacja',
-        pattern: /\bingrosac(?:ja|ji|ję|ją|ji)\b/gi,
-        pl: 'Ingrosacja — urzędowe wpisanie (przepisanie) dokumentu lub umowy do księgi publicznej/dworskiej dla nadania mocy prawnej i trwałości.',
-        en: 'Ingrossation — official copying/entering of a deed or contract into a public or estate register for legal validity and permanence.'
-      }
-    ];
-
-    /**
-     * =========================================================================
-     * 2. SAMPLE DATASET (ENTRIES_DATA) — PAŃSTWO WIELKOPORĘBSKIE (ANK)
-     * Replace or expand this array via the "Wczytaj / edytuj dane JSON" button
-     * or directly in the source code.
-     * =========================================================================
-     */
-    const DEFAULT_ENTRIES_DATA = [
-      {
-        id: 'wp-1748-01',
-        year: 1748,
-        dateDisplay: '1748-05-14',
-        register: 'Księga gruntowa Państwa Wielkoporębskiego I',
-        folio: 'k. 12v–13r',
-        entryNo: 'nr 4',
-        category: 'Dział i spłata gruntowa',
-        landUnit: 'Rola i czwarcizna',
-        reconstructed: false,
-        participants: [
-          { name: 'Maciej Kowalczyk', marriedItalic: false, role: 'sprzedający / działający' },
-          { name: 'Zofia z Kowalczyków', marriedItalic: false, role: 'siostra / współdziedziczka' },
-          { name: 'Zofia Budzowa', marriedItalic: true, role: 'żona kupującego' },
-          { name: 'Jędrzej Budz (przyd. Na Roli)', marriedItalic: false, role: 'nabywca' }
-        ],
-        subject: 'Ingrosacja układu o podziale roli na dwie równe części oraz odstąpieniu jednej czwarcizny za kwotę 180 złotych górskich spłacanych ratami.',
-        transcript: 'Roku Pańskiego 1748 dnia 14 miesiąca maja przed urzędem Państwa Wielkoporębskiego stanęli osobiście Maciej Kowalczyk oraz Jędrzej Budz zwany Na Roli wraz z małżonką swoją Zofią Budzową, zeznając dobrowolnie, iż czwarciznę gruntu z dawnej roli odstępują i na tę spłatę 180 złotych górskich ustanawiają.',
-        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. grunt. I, k. 12v–13r, wpis nr 4 (1748-05-14).'
-      },
-      {
-        id: 'wp-1763-02',
-        year: 1763,
-        dateDisplay: '1763-11-03',
-        register: 'Księga ingrossacyjna Państwa Wielkoporębskiego II',
-        folio: 'k. 48r',
-        entryNo: 'nr 19',
-        category: 'Zarębek i granice',
-        landUnit: 'Zarębek',
-        reconstructed: false,
-        participants: [
-          { name: 'Tomasz Zaręba (z Zarębka)', marriedItalic: false, role: 'posiadacz zarębku' },
-          { name: 'Agnieszka Zarębina', marriedItalic: true, role: 'małżonka' },
-          { name: 'Bartłomiej Fudala', marriedItalic: false, role: 'sąsiad graniczny' }
-        ],
-        subject: 'Zeznanie graniczne dotyczące zarębku pod lasem oraz wyceny pożytków na 95 złotych reńskich z zaznaczeniem dawnego przydomku od zarębku.',
-        transcript: 'Działo się w kancelarii Państwa Wielkoporębskiego dnia 3 listopada 1763 roku. Tomasz Zaręba, którego przydomek od zarębku pochodzi, wraz z małżonką Agnieszką Zarębiną granice zarębku z Bartłomiejem Fudalą opisali, szacując wartość poprawy na 95 złotych reńskich.',
-        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. ingross. II, k. 48r, wpis nr 19 (1763-11-03).'
-      },
-      {
-        id: 'wp-1784-03',
-        year: 1784,
-        dateDisplay: '1784-02-22',
-        register: 'Księga gruntowa Państwa Wielkoporębskiego III',
-        folio: 'k. 91v',
-        entryNo: 'nr 7',
-        category: 'Zapis wianowy i oprawa',
-        landUnit: 'Czwarcizna',
-        reconstructed: true,
-        participants: [
-          { name: 'Jan Ligęza', marriedItalic: false, role: 'mąż' },
-          { name: 'Marianna Ligęzina', marriedItalic: true, role: 'żona' },
-          { name: 'Katarzyna z Ligęzów', marriedItalic: false, role: 'rodzina' }
-        ],
-        subject: 'Zrekonstruowany wpis o zapisie oprawy i wiana na jednej czwarciznie roli w kwocie 240 złotych reńskich oraz 120 złotych górskich.',
-        transcript: '[Rekonstrukcja na podstawie powiązanych zapisków] Marianna Ligęzina na zabezpieczenie posagu i wiana otrzymuje prawo do części gruntu na czwarciznie, wycenionej łącznie na 240 złotych reńskich oraz 120 złotych górskich.',
-        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. grunt. III, k. 91v, wpis nr 7 [rekonstrukcja] (1784-02-22).'
-      },
-      {
-        id: 'wp-1814-04',
-        year: 1814,
-        dateDisplay: '1814-07-19',
-        register: 'Księga ingrossacyjna Państwa Wielkoporębskiego IV',
-        folio: 'k. 15r–16r',
-        entryNo: 'nr 12',
-        category: 'Spłata rodzinna',
-        landUnit: 'Czwarcizna',
-        reconstructed: false,
-        participants: [
-          { name: 'Wojciech Nowak (przyd. Gąsior)', marriedItalic: false, role: 'spłacający' },
-          { name: 'Regina Nowakowa', marriedItalic: true, role: 'żona' },
-          { name: 'Franciszek Nowak', marriedItalic: false, role: 'brat / współspadkobierca' }
-        ],
-        subject: 'Kwitacja ze spłaty udziału w czwarciznie po ojcu w wysokości 500 złr. W. W. (Waluta Wiedeńska) z odniesieniem do wartości w Mon. Konw.',
-        transcript: 'Roku 1814 dnia 19 lipca. Wojciech Nowak zwany Gąsior i Regina Nowakowa zeznają, że Franciszkowi Nowakowi z tytułu spłaty części czwarcizny wypłacili 500 złr. W. W., co przy przeliczeniu wedle stopy 2,5 : 1 odpowiada 200 złr. Mon. Konw.',
-        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. ingross. IV, k. 15r–16r, wpis nr 12 (1814-07-19).'
-      },
-      {
-        id: 'wp-1826-05',
-        year: 1826,
-        dateDisplay: '1826-09-08',
-        register: 'Księga gruntowa Państwa Wielkoporębskiego V',
-        folio: 'k. 64r',
-        entryNo: 'nr 31',
-        category: 'Kupno-sprzedaż gruntu',
-        landUnit: 'Rola i czwarcizna',
-        reconstructed: false,
-        participants: [
-          { name: 'Józef Talaga', marriedItalic: false, role: 'nabywca' },
-          { name: 'Ewa Talagowa', marriedItalic: true, role: 'żona' },
-          { name: 'Antoni Piętoń', marriedItalic: false, role: 'zbywca' },
-          { name: 'Helena Piętoniowa', marriedItalic: true, role: 'żona zbywcy' }
-        ],
-        subject: 'Kontrakt kupna-sprzedaży półtorej czwarcizny na dawnej roli za cenę 300 złr. Mon. Konw. (odpowiadającą 750 złr. W. W.).',
-        transcript: 'Dnia 8 września 1826 roku spisano kontrakt, mocą którego Antoni Piętoń z małżonką Heleną Piętoniową sprzedają Józefowi Talandze i Ewie Talagowej półtorej czwarcizny z dawnej roli za sumę 300 złr. Mon. Konw.',
-        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. grunt. V, k. 64r, wpis nr 31 (1826-09-08).'
-      },
-      {
-        id: 'wp-1839-06',
-        year: 1839,
-        dateDisplay: '1839-03-27',
-        register: 'Księga ingrossacyjna Państwa Wielkoporębskiego VI',
-        folio: 'k. 102v',
-        entryNo: 'nr 5',
-        category: 'Dział i spłata gruntowa',
-        landUnit: 'Zarębek',
-        reconstructed: true,
-        participants: [
-          { name: 'Szymon Świder', marriedItalic: false, role: 'dziedzic' },
-          { name: 'Magdalena Świderkowa', marriedItalic: true, role: 'żona' },
-          { name: 'Katarzyna Świderówna', marriedItalic: false, role: 'siostra' }
-        ],
-        subject: 'Zrekonstruowany wpis o podziale zarębku na dwie czwarcizny i spłacie siostrzanej w kwocie 250 złr. W. W. (100 złr. Mon. Konw.).',
-        transcript: '[Rekonstrukcja na podstawie indeksów i odpisów] Szymon Świder wraz z żoną Magdaleną Świderkową zobowiązują się spłacić Katarzynę Świderównę z jej udziału na podzielonym zarębku kwotą 250 złr. W. W. (100 złr. Mon. Konw.).',
-        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. ingross. VI, k. 102v, wpis nr 5 [rekonstrukcja] (1839-03-27).'
-      },
-      {
-        id: 'wp-1851-07',
-        year: 1851,
-        dateDisplay: '1851-01-18',
-        register: 'Księga gruntowa Państwa Wielkoporębskiego V',
-        folio: 'k. 119r',
-        entryNo: 'nr 14',
-        category: 'Spłata rodzinna',
-        landUnit: 'Rola i czwarcizna',
-        reconstructed: false,
-        participants: [
-          { name: 'Walenty Kurek (przyd. spod Potoka)', marriedItalic: false, role: 'gospodarz' },
-          { name: 'Anna Kurkowa', marriedItalic: true, role: 'małżonka' },
-          { name: 'Paweł Kurek', marriedItalic: false, role: 'syn' }
-        ],
-        subject: 'Ingrosacja ugody majątkowej na roli oraz spłaty rodzinnej w wysokości 160 złr. Mon. Konw. na rzecz syna.',
-        transcript: 'Dnia 18 stycznia 1851 roku Walenty Kurek zwany spod Potoka i Anna Kurkowa zapisują synowi Pawłowi spłatę w sumie 160 złr. Mon. Konw. z zabezpieczeniem na gruncie roli.',
-        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. grunt. V, k. 119r, wpis nr 14 (1851-01-18).'
-      },
-      {
-        id: 'wp-1796-08',
-        year: 1796,
-        dateDisplay: '1796-10-05',
-        register: 'Księga ingrossacyjna Państwa Wielkoporębskiego III',
-        folio: 'k. 134r–135r',
-        entryNo: 'nr 28',
-        category: 'Kupno-sprzedaż gruntu',
-        landUnit: 'Zarębek',
-        reconstructed: false,
-        participants: [
-          { name: 'Grzegorz Wrona', marriedItalic: false, role: 'sprzedający' },
-          { name: 'Jadwiga Wronowa', marriedItalic: true, role: 'żona sprzedającego' },
-          { name: 'Mikołaj Cieślik', marriedItalic: false, role: 'nabywca' }
-        ],
-        subject: 'Sprzedaż połowy zarębku z sadem i zabudową za kwotę 310 złotych górskich oraz 40 złotych reńskich.',
-        transcript: 'Roku 1796 dnia 5 października Grzegorz Wrona z małżonką Jadwigą Wronową odstępują Mikołajowi Cieślikowi połowę zarębku za łączną kwotę 310 złotych górskich i 40 złotych reńskich.',
-        citation: 'ANK, Księgi Państwa Wielkoporębskiego, Ks. ingross. III, k. 134r–135r, wpis nr 28 (1796-10-05).'
-      }
-    ];
-
-    /**
-     * =========================================================================
-     * 3. UI TRANSLATIONS (PL & EN)
-     * =========================================================================
-     */
-    const I18N = {
-      pl: {
-        topStripBadge: 'Archiwum Narodowe w Krakowie (ANK) • Zasób dawnych ksiąg',
-        langLabel: 'Język:',
-        eyebrowText: 'Kwerenda źródeł historycznych • Księgi gruntowe i ingrossacyjne',
-        heroTitle: 'Państwo Wielkoporębskie — Indeks Wpisów',
-        headerOrigin: 'Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w ANK, uzupełniony o zrekonstruowane partie zapisów).',
-        btnImportData: 'Wczytaj / edytuj dane JSON',
-        btnResetTop: 'Resetuj widok',
-        guideTitle: 'Jak czytać wpisy i nazwiska?',
-        btnHideGuide: 'Zwiń wskazówki',
-        btnShowGuide: 'Rozwiń wskazówki',
-        guideItalicTitle: 'Nazwiska po mężu (kursywa)',
-        guideItalicDesc: 'W wykazach uczestników kursywa oznacza nazwisko kobiety po mężu, natomiast zapis prosty (bez kursywy) wskazuje zazwyczaj na nazwisko rodowe lub panieńskie.',
-        guideBynamesTitle: 'Przydomki i nazwy gruntowe',
-        guideBynamesDesc: 'W dawnych wpisach obok lub zamiast właściwego nazwiska często występują przydomki — nierzadko wywodzące się bezpośrednio od nazwy roli albo zarębku, na którym dana osoba siedziała lub gospodarowała.',
-        guideLandTitle: 'Podziały gruntów: role i czwarcizny',
-        guideLandDesc: 'Pierwotne nadziały (role, zarębki) z biegiem pokoleń dzielono między spadkobierców na mniejsze części — często na czwarcizny (ćwierci roli) i dalsze ułamki, co rodziło liczne zapisy o działach rodzinnych, granicach i spłatach.',
-        guideCurrencyTitle: 'Waluty: złote górskie, reńskie oraz W. W. / Mon. Konw.',
-        guideCurrencyDesc: 'W rozliczeniach występują złote górskie i złote reńskie oraz dopiski W. W. (Waluta Wiedeńska — papierowa, o niższej wartości) i Mon. Konw. (Moneta Konwencyjna — pełnowartościowa moneta kruszcowa). Stały przelicznik po ujednoliceniu to 1 Mon. Konw. = 2,5 W. W. (czyli 100 W. W. = 40 Mon. Konw.).',
-        searchPlaceholder: 'Szukaj po osobie, przydomku, roli, czwarciznie, walucie lub treści...',
-        btnShowTranscript: 'Pokaż transkrypcję',
-        btnHideTranscript: 'Ukryj transkrypcję',
-        btnMoreFilters: 'Więcej filtrów',
-        filterRegisterLabel: 'Księga / zespół',
-        filterCategoryLabel: 'Typ czynności',
-        filterLandLabel: 'Grunt / rola / czwarcizna',
-        filterYearRangeLabel: 'Zakres lat (od – do)',
-        filterSourceStatusLabel: 'Transkrypcja / status',
-        allOption: 'Wszystkie',
-        onlyWithTranscript: 'Tylko z transkrypcją',
-        onlyReconstructed: 'Tylko rekonstrukcje',
-        clearAllFilters: 'Wyczyść wszystko',
-        timelineTitle: 'Oś czasu wpisów (kliknij słupek, aby filtrować po roku lub okresie)',
-        timelineHint: 'Najedź na słupek, aby zobaczyć dokładny rok/okres i liczbę wpisów; ponowne kliknięcie zdejmuje filtr roku.',
-        timelineDefaultReadout: 'Wskaż słupek na osi czasu',
-        sortLabel: 'Sortuj:',
-        sortYearAsc: 'Chronologicznie (najstarsze)',
-        sortYearDesc: 'Chronologicznie (najnowsze)',
-        sortRegisterAsc: 'Księga i karta / strona',
-        pageSizeLabel: 'Na stronę:',
-        subjectLabel: 'Przedmiot sprawy',
-        participantsLabel: 'Uczestnicy wpisu',
-        transcriptLabel: 'Transkrypcja',
-        scanPreviewLabel: 'Podgląd skanu (ładowanie leniwe)',
-        btnInspectEntry: 'Podgląd i transkrypcja',
-        btnCopyCitation: 'Kopiuj cytat',
-        btnCopiedCitation: 'Skopiowano cytat',
-        badgeReconstructed: 'Rekonstrukcja zapisu',
-        badgeTranscriptAvailable: 'Transkrypcja dostępna',
-        btnPrevEntry: 'Poprzedni',
-        btnNextEntry: 'Następny',
-        modalKeyboardHint: 'Skróty: ← / → wpis, Esc zamknij',
-        footerHeading: 'Państwo Wielkoporębskie — Indeks ksiąg gruntowych i ingrossacyjnych',
-        footerOrigin: 'Źródła: księgi gruntowe i ingrossacyjne Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie — ANK), w tym zrekonstruowane partie zapisów oraz transkrypcje robocze i badawcze.',
-        footerNote: 'Wskazówka: najedź na podkreślone terminy historyczne w „Przedmiocie sprawy”, aby zobaczyć objaśnienia (m.in. czwarcizna, złote górskie/reńskie, W. W., Mon. Konw.).',
-        dataModalTitle: 'Podmiana lub rozszerzenie danych wpisów (JSON)',
-        dataModalDesc: 'Możesz wkleić własną tablicę obiektów JSON i odświeżyć indeks na żywo. Każdy wpis może zawierać: id, year, dateDisplay, register, folio, entryNo, category, landUnit, reconstructed, participants, subject, transcript, citation.',
-        btnRestoreSample: 'Przywróć przykładowe wpisy',
-        btnCancel: 'Anuluj',
-        btnApplyJson: 'Zastosuj dane',
-        noResultsTitle: 'Brak wpisów spełniających wybrane kryteria',
-        noResultsDesc: 'Spróbuj zmienić frazę wyszukiwania, zdjąć filtr roku na osi czasu albo wyczyścić filtry.',
-        prevPage: 'Poprzednia',
-        nextPage: 'Następna',
-        pageOf: 'Strona {page} z {totalPages}'
-      },
-      en: {
-        topStripBadge: 'National Archives in Kraków (ANK) • Historical Register Holdings',
-        langLabel: 'Language:',
-        eyebrowText: 'Historical source index • Land & ingrossation registers',
-        heroTitle: 'Wielkoporębskie Estate — Entry Index',
-        headerOrigin: 'Index of entries from the land and ingrossation registers of the Wielkoporębskie Estate (originals held in ANK, supplemented with reconstructed record sections).',
-        btnImportData: 'Load / edit JSON data',
-        btnResetTop: 'Reset view',
-        guideTitle: 'How to read entries and names?',
-        btnHideGuide: 'Collapse guide',
-        btnShowGuide: 'Expand guide',
-        guideItalicTitle: 'Married names (italics)',
-        guideItalicDesc: 'In participant lists, italics denote a married name (surname by husband), whereas plain text (non-italic) usually indicates a birth or maiden surname.',
-        guideBynamesTitle: 'Bynames & land parcel names',
-        guideBynamesDesc: 'In historical entries, bynames/nicknames frequently appear alongside or in place of a surname—often derived directly from the name of a rola or zarębek holding worked or occupied by the person.',
-        guideLandTitle: 'Land divisions: role & czwarcizny',
-        guideLandDesc: 'Original holdings (role, zarębki) were over generations divided among heirs into smaller fractions—often into czwarcizny (quarters of a role) and further subdivisions—generating numerous records of family partitions, boundaries, and buyouts.',
-        guideCurrencyTitle: 'Currencies: złote górskie, reńskie & W. W. / Mon. Konw.',
-        guideCurrencyDesc: 'Settlements feature złote górskie and złote reńskie along with W. W. (Waluta Wiedeńska / Vienna Currency — paper currency of lower value) and Mon. Konw. (Moneta Konwencyjna / Convention Coinage — standard bullion currency). After unification, the fixed conversion was 1 Mon. Konw. = 2.5 W. W. (i.e., 100 W. W. = 40 Mon. Konw.).',
-        searchPlaceholder: 'Search by person, byname, rola, czwarcizna, currency, or text...',
-        btnShowTranscript: 'Show Transcript',
-        btnHideTranscript: 'Hide Transcript',
-        btnMoreFilters: 'Advanced Filters',
-        filterRegisterLabel: 'Register / volume',
-        filterCategoryLabel: 'Entry type',
-        filterLandLabel: 'Land / rola / czwarcizna',
-        filterYearRangeLabel: 'Year range (from – to)',
-        filterSourceStatusLabel: 'Transcript / status',
-        allOption: 'All',
-        onlyWithTranscript: 'With transcript only',
-        onlyReconstructed: 'Reconstructions only',
-        clearAllFilters: 'Clear all',
-        timelineTitle: 'Entry timeline (click a bar to filter by year or period)',
-        timelineHint: 'Hover a bar to inspect the exact year/period and entry count; click again to clear the year filter.',
-        timelineDefaultReadout: 'Hover a bar on the timeline',
-        sortLabel: 'Sort:',
-        sortYearAsc: 'Chronological (oldest first)',
-        sortYearDesc: 'Chronological (newest first)',
-        sortRegisterAsc: 'Register and folio / page',
-        pageSizeLabel: 'Per page:',
-        subjectLabel: 'Subject of the Case',
-        participantsLabel: 'Entry Participants',
-        transcriptLabel: 'Transcript',
-        scanPreviewLabel: 'Scan preview (lazy loaded)',
-        btnInspectEntry: 'Inspect & transcript',
-        btnCopyCitation: 'Copy citation',
-        btnCopiedCitation: 'Citation copied',
-        badgeReconstructed: 'Reconstructed entry',
-        badgeTranscriptAvailable: 'Transcript available',
-        btnPrevEntry: 'Previous',
-        btnNextEntry: 'Next',
-        modalKeyboardHint: 'Shortcuts: ← / → entry, Esc close',
-        footerHeading: 'Wielkoporębskie Estate — Index of Land and Ingrossation Registers',
-        footerOrigin: 'Sources: land and ingrossation registers of the Wielkoporębskie Estate (originals held at the National Archives in Kraków — ANK), including reconstructed record sections and working/research transcripts.',
-        footerNote: 'Tip: hover or focus underlined historical terms in "Subject of the Case" to view definitions (e.g., czwarcizna, złote górskie/reńskie, W. W., Mon. Konw.).',
-        dataModalTitle: 'Replace or expand entry dataset (JSON)',
-        dataModalDesc: 'Paste your own JSON array of entries and refresh the index live. Each entry may include: id, year, dateDisplay, register, folio, entryNo, category, landUnit, reconstructed, participants, subject, transcript, citation.',
-        btnRestoreSample: 'Restore sample entries',
-        btnCancel: 'Cancel',
-        btnApplyJson: 'Apply data',
-        noResultsTitle: 'No entries match the current filters',
-        noResultsDesc: 'Try adjusting your search query, clearing the timeline year filter, or resetting all filters.',
-        prevPage: 'Previous',
-        nextPage: 'Next',
-        pageOf: 'Page {page} of {totalPages}'
-      }
-    };
-
-    /**
-     * =========================================================================
-     * 4. APPLICATION STATE (PERSISTED PREFERENCES WHERE APPROPRIATE)
-     * =========================================================================
-     */
-    const STORAGE_KEYS = {
-      lang: 'wp_index_lang_v1',
-      customEntries: 'wp_index_custom_entries_v1',
-      transcriptMode: 'wp_index_transcript_mode_v1'
-    };
-
-    let entriesData = loadInitialEntries();
-    let currentLang = loadInitialLang();
-    let showTranscriptGlobally = localStorage.getItem(STORAGE_KEYS.transcriptMode) === 'true';
-    let guideExpanded = true;
-    let advancedFiltersOpen = false;
-
-    const state = {
-      search: '',
-      register: '',
-      category: '',
-      landUnit: '',
-      yearFrom: '',
-      yearTo: '',
-      exactYear: null,
-      participant: '',
-      sourceStatus: '',
-      sort: 'year_asc',
-      page: 1,
-      pageSize: 12,
-      activeModalEntryId: null
-    };
-
-    function loadInitialLang() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEYS.lang);
-        return saved === 'en' ? 'en' : 'pl';
-      } catch (_) {
-        return 'pl';
-      }
-    }
-
-    function loadInitialEntries() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.customEntries);
-        if (!raw) return [...DEFAULT_ENTRIES_DATA];
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
-        }
-      } catch (_) {
-        // Fallback safely to default entries
-      }
-      return [...DEFAULT_ENTRIES_DATA];
-    }
-
-    /**
-     * =========================================================================
-     * 5. TEXT NORMALIZATION, GLOSSARY HIGHLIGHTING & SEARCH HIGHLIGHTING
-     * =========================================================================
-     */
-    function normalizeText(str) {
-      if (!str) return '';
-      return String(str)
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/ł/g, 'l')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function escapeRegExp(str) {
-      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }
-
-    /**
-     * Wraps matching search query substrings inside already-escaped text nodes
-     * without breaking HTML tags or attributes.
-     */
-    function highlightSearchQueryInHtml(htmlFragment, rawQuery) {
-      const cleanQuery = (rawQuery || '').trim();
-      if (!cleanQuery) return htmlFragment;
-
-      const terms = cleanQuery.split(/\s+/).filter(t => t.length >= 2);
-      if (terms.length === 0) return htmlFragment;
-
-      // Split HTML into tags vs. text segments
-      const parts = htmlFragment.split(/(<[^>]+>)/g);
-      return parts.map(part => {
-        if (!part || part.startsWith('<')) return part;
-        let updated = part;
-        terms.forEach(term => {
-          const rx = new RegExp(`(${escapeRegExp(term)})`, 'gi');
-          updated = updated.replace(rx, '<mark class="search-hit">$1</mark>');
-        });
-        return updated;
-      }).join('');
-    }
-
-    /**
-     * Applies historical glossary tooltips to "Przedmiot sprawy" (Subject of the Case)
-     * and optionally highlights search hits while keeping tooltip data-attributes clean.
-     */
-    function formatSubjectWithGlossary(rawSubject, rawSearchQuery) {
-      let text = String(rawSubject || '');
-      const matches = [];
-
-      // Collect non-overlapping glossary matches across all configured terms
-      GLOSSARY_TERMS.forEach(def => {
-        const regex = new RegExp(def.pattern.source, def.pattern.flags);
-        let m;
-        while ((m = regex.exec(text)) !== null) {
-          matches.push({
-            start: m.index,
-            end: m.index + m[0].length,
-            matchedText: m[0],
-            tooltip: currentLang === 'en' ? def.en : def.pl
-          });
-        }
-      });
-
-      // Sort matches by start index, longer match first on ties
-      matches.sort((a, b) => (a.start !== b.start ? a.start - b.start : b.end - a.end));
-
-      const nonOverlapping = [];
-      let cursor = 0;
-      for (const item of matches) {
-        if (item.start >= cursor) {
-          nonOverlapping.push(item);
-          cursor = item.end;
-        }
-      }
-
-      // Build HTML string
-      let built = '';
-      let pos = 0;
-      for (const item of nonOverlapping) {
-        if (item.start > pos) {
-          const plainSeg = escapeHtml(text.slice(pos, item.start));
-          built += highlightSearchQueryInHtml(plainSeg, rawSearchQuery);
-        }
-        const termInner = highlightSearchQueryInHtml(escapeHtml(item.matchedText), rawSearchQuery);
-        built += `<span class="glossary-term" tabindex="0" data-tooltip="${escapeHtml(item.tooltip)}">${termInner}</span>`;
-        pos = item.end;
-      }
-
-      if (pos < text.length) {
-        built += highlightSearchQueryInHtml(escapeHtml(text.slice(pos)), rawSearchQuery);
-      }
-
-      return built;
-    }
-
-    /**
-     * Generates a clean inline SVG scan preview data URI (zero external image URLs).
-     */
-    function buildScanDataUri(entry) {
-      const title = escapeHtml(`${entry.register || 'Księga'} • ${entry.folio || ''}`);
-      const sub = escapeHtml(`${entry.dateDisplay || entry.year || ''} • ${entry.entryNo || ''}`);
-      const statusLabel = entry.reconstructed
-        ? (currentLang === 'en' ? 'RECONSTRUCTED' : 'REKONSTRUKCJA')
-        : 'ANK';
-
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f6efe0"/>
-            <stop offset="100%" stop-color="#e5d5b5"/>
-          </linearGradient>
-        </defs>
-        <rect width="480" height="320" rx="12" fill="url(#bg)"/>
-        <rect x="18" y="18" width="444" height="284" rx="8" fill="none" stroke="#8a4b1f" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <line x1="240" y1="24" x2="240" y2="296" stroke="#8a4b1f" stroke-opacity="0.22" stroke-width="1"/>
-        <text x="240" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#3d1d07">${title}</text>
-        <text x="240" y="124" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6e3914">${sub}</text>
-        <rect x="182" y="146" width="116" height="26" rx="13" fill="#8a4b1f" fill-opacity="0.14"/>
-        <text x="240" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#5c2e0e">${statusLabel}</text>
-        <line x1="56" y1="204" x2="212" y2="204" stroke="#5c2e0e" stroke-opacity="0.35" stroke-width="2"/>
-        <line x1="56" y1="222" x2="195" y2="222" stroke="#5c2e0e" stroke-opacity="0.25" stroke-width="2"/>
-        <line x1="56" y1="240" x2="218" y2="240" stroke="#5c2e0e" stroke-opacity="0.25" stroke-width="2"/>
-        <line x1="268" y1="204" x2="424" y2="204" stroke="#5c2e0e" stroke-opacity="0.35" stroke-width="2"/>
-        <line x1="268" y1="222" x2="405" y2="222" stroke="#5c2e0e" stroke-opacity="0.25" stroke-width="2"/>
-        <line x1="268" y1="240" x2="420" y2="240" stroke="#5c2e0e" stroke-opacity="0.25" stroke-width="2"/>
-        <text x="240" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">${currentLang === 'en' ? 'Click to inspect full entry &amp; transcript' : 'Kliknij, aby otworzyć podgląd i transkrypcję'}</text>
-      </svg>`;
-
-      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    }
-
-    /**
-     * =========================================================================
-     * 6. FILTER OPTIONS POPULATION & FILTERING / SORTING ENGINE
-     * =========================================================================
-     */
-    function populateFilterSelects() {
-      const registers = [...new Set(entriesData.map(e => e.register).filter(Boolean))].sort();
-      const categories = [...new Set(entriesData.map(e => e.category).filter(Boolean))].sort();
-      const landUnits = [...new Set(entriesData.map(e => e.landUnit).filter(Boolean))].sort();
-
-      const regEl = document.getElementById('filterRegister');
-      const catEl = document.getElementById('filterCategory');
-      const landEl = document.getElementById('filterLandUnit');
-
-      const prevReg = state.register;
-      const prevCat = state.category;
-      const prevLand = state.landUnit;
-
-      regEl.innerHTML = `<option value="">${escapeHtml(t('allOption'))}</option>` +
-        registers.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
-      catEl.innerHTML = `<option value="">${escapeHtml(t('allOption'))}</option>` +
-        categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      landEl.innerHTML = `<option value="">${escapeHtml(t('allOption'))}</option>` +
-        landUnits.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
-
-      regEl.value = registers.includes(prevReg) ? prevReg : '';
-      catEl.value = categories.includes(prevCat) ? prevCat : '';
-      landEl.value = landUnits.includes(prevLand) ? prevLand : '';
-    }
-
-    function getFilteredAndSortedEntries() {
-      const normSearch = normalizeText(state.search);
-      const searchTokens = normSearch ? normSearch.split(/\s+/).filter(Boolean) : [];
-      const yearFromNum = state.yearFrom !== '' ? Number(state.yearFrom) : null;
-      const yearToNum = state.yearTo !== '' ? Number(state.yearTo) : null;
-
-      const filtered = entriesData.filter(entry => {
-        if (state.register && entry.register !== state.register) return false;
-        if (state.category && entry.category !== state.category) return false;
-        if (state.landUnit && entry.landUnit !== state.landUnit) return false;
-
-        if (state.exactYear !== null && Number(entry.year) !== Number(state.exactYear)) {
-          return false;
-        }
-
-        if (yearFromNum !== null && !Number.isNaN(yearFromNum) && Number(entry.year) < yearFromNum) {
-          return false;
-        }
-        if (yearToNum !== null && !Number.isNaN(yearToNum) && Number(entry.year) > yearToNum) {
-          return false;
-        }
-
-        if (state.sourceStatus === 'has_transcript' && !entry.transcript) {
-          return false;
-        }
-        if (state.sourceStatus === 'reconstructed' && !entry.reconstructed) {
-          return false;
-        }
-
-        if (state.participant) {
-          const targetPart = normalizeText(state.participant);
-          const hasPart = (entry.participants || []).some(p => normalizeText(p.name) === targetPart);
-          if (!hasPart) return false;
-        }
-
-        if (searchTokens.length > 0) {
-          const participantNames = (entry.participants || []).map(p => p.name).join(' ');
-          const searchableHaystack = normalizeText([
-            entry.year,
-            entry.dateDisplay,
-            entry.register,
-            entry.folio,
-            entry.entryNo,
-            entry.category,
-            entry.landUnit,
-            participantNames,
-            entry.subject,
-            entry.transcript,
-            entry.citation
-          ].join(' '));
-
-          const allMatch = searchTokens.every(token => searchableHaystack.includes(token));
-          if (!allMatch) return false;
-        }
-
-        return true;
-      });
-
-      filtered.sort((a, b) => {
-        if (state.sort === 'year_desc') {
-          return (Number(b.year) || 0) - (Number(a.year) || 0) || String(a.id).localeCompare(String(b.id));
-        }
-        if (state.sort === 'register_asc') {
-          const regCmp = String(a.register || '').localeCompare(String(b.register || ''), 'pl');
-          if (regCmp !== 0) return regCmp;
-          return String(a.folio || '').localeCompare(String(b.folio || ''), 'pl');
-        }
-        return (Number(a.year) || 0) - (Number(b.year) || 0) || String(a.id).localeCompare(String(b.id));
-      });
-
-      return filtered;
-    }
-
-    /**
-     * =========================================================================
-     * 7. INTERACTIVE TIMELINE RENDERER (HOVER TOOLTIP + CLICK TO FILTER)
+     * 7. CLASSIC COMPACT INTERACTIVE TIMELINE (HOVER TOOLTIP + CLICK TO FILTER)
      * =========================================================================
      */
     function renderTimeline(allMatchingEntries) {
@@ -1299,8 +700,6 @@
         return;
       }
 
-      // Build year counts across the full dataset so bars show distribution,
-      // while also highlighting matching count when filters are active.
       const totalByYear = new Map();
       const filteredByYear = new Map();
 
@@ -1323,71 +722,41 @@
         return;
       }
 
-      const maxCount = Math.max(...years.map(y => totalByYear.get(y) || 1), 1);
-      const svgWidth = Math.max(620, years.length * 68 + 60);
-      const svgHeight = 145;
-      const plotTop = 16;
-      const plotBottom = 108;
-      const plotHeight = plotBottom - plotTop;
-      const barWidth = Math.min(38, Math.max(18, Math.floor((svgWidth - 70) / years.length) - 10));
-      const stepX = (svgWidth - 60) / years.length;
+      const minYear = years[0];
+      const maxYear = years[years.length - 1];
+      const span = Math.max(1, maxYear - minYear);
 
-      let barsSvg = '';
-      years.forEach((y, idx) => {
+      const nodesHtml = years.map(y => {
         const totalCnt = totalByYear.get(y) || 0;
         const matchCnt = filteredByYear.get(y) || 0;
-        const barHeight = Math.max(8, Math.round((totalCnt / maxCount) * plotHeight));
-        const x = 30 + idx * stepX + (stepX - barWidth) / 2;
-        const yPos = plotBottom - barHeight;
+        const pct = years.length === 1 ? 50 : ((y - minYear) / span) * 100;
         const isSelected = state.exactYear === y;
-        const fillColor = isSelected ? '#6e3914' : (matchCnt > 0 ? '#b4692e' : '#cbd5e1');
+        const hasMatches = matchCnt > 0;
 
-        barsSvg += `
-          <g class="timeline-group">
-            <rect
-              x="${x}"
-              y="${yPos}"
-              width="${barWidth}"
-              height="${barHeight}"
-              rx="6"
-              fill="${fillColor}"
-              stroke="${isSelected ? '#141b22' : 'none'}"
-              stroke-width="${isSelected ? '2' : '0'}"
-              class="timeline-bar"
-              data-year="${y}"
-              data-total="${totalCnt}"
-              data-matched="${matchCnt}"
-              onmouseenter="handleTimelineHover(${y}, ${totalCnt}, ${matchCnt})"
-              onmouseleave="handleTimelineLeave()"
-              onclick="toggleExactYearFilter(${y})"
-            />
-            <text
-              x="${x + barWidth / 2}"
-              y="${yPos - 5}"
-              text-anchor="middle"
-              font-size="11"
-              font-weight="600"
-              fill="#334155"
-              pointer-events="none"
-            >${matchCnt}</text>
-            <text
-              x="${x + barWidth / 2}"
-              y="${plotBottom + 18}"
-              text-anchor="middle"
-              font-size="11"
-              font-weight="${isSelected ? '700' : '500'}"
-              fill="${isSelected ? '#6e3914' : '#475569'}"
-              pointer-events="none"
-            >${y}</text>
-          </g>
+        return `
+          <button
+            type="button"
+            style="left: ${pct}%;"
+            aria-pressed="${isSelected ? 'true' : 'false'}"
+            aria-label="${escapeHtml(`${y}: ${matchCnt} / ${totalCnt}`)}"
+            onmouseenter="handleTimelineHover(${y}, ${totalCnt}, ${matchCnt})"
+            onfocus="handleTimelineHover(${y}, ${totalCnt}, ${matchCnt})"
+            onmouseleave="handleTimelineLeave()"
+            onblur="handleTimelineLeave()"
+            onclick="toggleExactYearFilter(${y})"
+            class="classic-timeline-node ${hasMatches ? 'has-matches' : ''} ${isSelected ? 'is-selected' : ''}"
+          >
+            <span class="classic-timeline-count">${matchCnt}</span>
+            <span class="classic-timeline-dot"></span>
+            <span class="classic-timeline-year">${y}</span>
+          </button>
         `;
-      });
+      }).join('');
 
       container.innerHTML = `
-        <svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="w-full h-auto block select-none" role="img" aria-label="${escapeHtml(t('timelineTitle'))}">
-          <line x1="24" y1="${plotBottom}" x2="${svgWidth - 24}" y2="${plotBottom}" stroke="#d7c8a6" stroke-width="1.5" />
-          ${barsSvg}
-        </svg>
+        <div class="classic-timeline-track" role="group" aria-label="${escapeHtml(t('timelineTitle'))}">
+          ${nodesHtml}
+        </div>
       `;
 
       if (state.exactYear !== null) {
@@ -1410,8 +779,8 @@
       const readout = document.getElementById('timelineTooltipReadout');
       if (state.exactYear !== null) {
         readout.textContent = currentLang === 'en'
-          ? `Filtered by year: ${state.exactYear} (click bar again to clear)`
-          : `Filtrowanie po roku: ${state.exactYear} (kliknij słupek ponownie, aby zdjąć)`;
+          ? `Filtered by year: ${state.exactYear} (click year again to clear)`
+          : `Filtrowanie po roku: ${state.exactYear} (kliknij rok ponownie, aby zdjąć)`;
       } else {
         readout.textContent = t('timelineDefaultReadout');
       }
