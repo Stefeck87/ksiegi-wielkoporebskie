@@ -6,7 +6,7 @@
   <title>Księgi gruntowe Państwa Wielkoporębskiego — Indeks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -56,36 +56,102 @@
 
     /* Nagłówek główny */
     .hero {
-      background: var(--surface);
+      background:
+        radial-gradient(circle at top right, rgba(166, 124, 82, 0.08), transparent 46%),
+        linear-gradient(180deg, #fffdf9 0%, #faf6ee 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 26px;
+      padding: 26px 30px 24px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(107, 62, 38, 0.14);
+      border-radius: calc(var(--radius) - 4px);
+      pointer-events: none;
     }
 
     .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 20px;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      flex: 1 1 560px;
+      max-width: 820px;
+    }
+
+    .hero-kicker {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-kicker::after {
+      content: "";
+      height: 1px;
+      width: 54px;
+      background: linear-gradient(90deg, rgba(107, 62, 38, 0.42), transparent);
     }
 
     .hero h1 {
-      margin: 0 0 6px;
+      margin: 0 0 10px;
       font-family: 'Crimson Pro', Georgia, serif;
-      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
       font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: #3b2114;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-subtitle-card {
+      background: rgba(243, 234, 227, 0.55);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 11px 16px;
+      margin-top: 4px;
     }
 
     .hero-subtitle {
       margin: 0;
-      color: var(--ink-muted);
+      font-family: 'Crimson Pro', Georgia, serif;
+      color: #3a312b;
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
+
+    .hero-flourish {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(107, 62, 38, 0.65);
+      font-family: 'Crimson Pro', Georgia, serif;
       font-size: 0.95rem;
-      max-width: 820px;
+    }
+
+    .hero-flourish::before,
+    .hero-flourish::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(107, 62, 38, 0.16);
     }
 
     .hero-actions {
@@ -123,7 +189,9 @@
 
     /* Ramka przewodnika */
     .guide-box {
-      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
       background: var(--surface-alt);
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -1025,14 +1093,13 @@
     <!-- Nagłówek -->
     <header class="hero">
       <div class="hero-top">
-        <div>
+        <div class="hero-copy">
+          <div class="hero-kicker" id="heroKicker">Archiwum dawnych ksiąg sądowo-gruntowych</div>
           <h1 id="heroTitle">Księgi gruntowe Państwa Wielkoporębskiego</h1>
-          <p class="hero-subtitle" id="heroSubtitle">
+          <div class="hero-subtitle-card">
+            <p class="hero-subtitle" id="heroSubtitle">
             Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie, uzupełniony o zrekonstruowane partie zapisów). Zbiór obejmuje sprawy majątkowe i spadkowe, umowy cywilne, wyroki oraz zarządzenia dotyczące mieszkańców dawnego Klucza Porębskiego.
           </p>
-        </div>
-        <div class="hero-actions">
-          <button type="button" class="btn" id="refreshDataBtn" title="Odśwież dane z arkusza">↻ <span id="refreshBtnLabel">Odśwież</span></button>
         </div>
       </div>
 
@@ -1201,6 +1268,7 @@
 
       const I18N = {
         pl: {
+          heroKicker: 'Archiwum dawnych ksiąg sądowo-gruntowych',
           heroTitle: 'Księgi gruntowe Państwa Wielkoporębskiego',
           heroSubtitle: 'Indeks wpisów z ksiąg gruntowych i ingrossacyjnych Państwa Wielkoporębskiego (oryginały przechowywane w Archiwum Narodowym w Krakowie, uzupełniony o zrekonstruowane partie zapisów). Zbiór obejmuje sprawy majątkowe i spadkowe, umowy cywilne, wyroki oraz zarządzenia dotyczące mieszkańców dawnego Klucza Porębskiego.',
           guideBannerTitle: 'Co warto wiedzieć?',
@@ -1222,7 +1290,6 @@
           onlyScans: 'Tylko ze skanami',
           onlyTranscripts: 'Tylko z transkrypcją',
           resetFilters: 'Wyczyść filtry',
-          refreshBtn: 'Odśwież',
           sortDefault: 'Kolejność z ksiąg',
           sortYearAsc: 'Data: od najstarszych',
           sortYearDesc: 'Data: od najnowszych',
@@ -1253,6 +1320,7 @@
           closeModalBtn: '✕ Zamknij'
         },
         en: {
+          heroKicker: 'Archive of Historical Land & Court Registers',
           heroTitle: 'Land Registers of the Wielka Poręba Estate',
           heroSubtitle: 'Index of entries from the land and engrossment registers of the Wielka Poręba Estate (originals preserved at the National Archives in Kraków, supplemented with reconstructed sections). The collection encompasses property and inheritance matters, civil contracts, court rulings, and ordinances concerning the inhabitants of the former Poręba Estate.',
           guideBannerTitle: 'Good to know',
@@ -1274,7 +1342,6 @@
           onlyScans: 'Only with scans',
           onlyTranscripts: 'Only with transcript',
           resetFilters: 'Clear filters',
-          refreshBtn: 'Refresh',
           sortDefault: 'Register order',
           sortYearAsc: 'Date: oldest first',
           sortYearDesc: 'Date: newest first',
@@ -1346,7 +1413,6 @@
         onlyScansToggle: $('onlyScansToggle'),
         onlyTranscriptsToggle: $('onlyTranscriptsToggle'),
         resetFiltersBtn: $('resetFiltersBtn'),
-        refreshDataBtn: $('refreshDataBtn'),
         activeFiltersBar: $('activeFiltersBar'),
         resultsSummary: $('resultsSummary'),
         sortSelect: $('sortSelect'),
@@ -1409,6 +1475,7 @@
           btn.classList.toggle('active', btn.dataset.lang === state.lang);
         });
 
+        $('heroKicker').textContent = d.heroKicker;
         $('heroTitle').textContent = d.heroTitle;
         $('heroSubtitle').textContent = d.heroSubtitle;
         $('guideBannerTitle').textContent = d.guideBannerTitle;
@@ -1427,7 +1494,6 @@
         $('onlyScansLabel').textContent = d.onlyScans;
         $('onlyTranscriptsLabel').textContent = d.onlyTranscripts;
         $('resetFiltersLabel').textContent = d.resetFilters;
-        $('refreshBtnLabel').textContent = d.refreshBtn;
         $('sortDefaultOpt').textContent = d.sortDefault;
         $('sortYearAscOpt').textContent = d.sortYearAsc;
         $('sortYearDescOpt').textContent = d.sortYearDesc;
@@ -2399,11 +2465,6 @@
       });
 
       els.resetFiltersBtn.addEventListener('click', () => resetAllFilters(true));
-
-      els.refreshDataBtn.addEventListener('click', () => {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        loadIndexData(true);
-      });
 
       els.sortSelect.addEventListener('change', () => {
         state.sort = els.sortSelect.value;
