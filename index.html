@@ -385,18 +385,42 @@
       max-width: 100%;
       min-width: 0;
       overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
     }
 
     .hist-bar {
       flex: 1 1 0;
       min-width: 1px;
-      background: #d7cfc2;
-      border-radius: 2px 2px 0 0;
-      transition: background-color 0.1s ease, height 0.2s ease;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      border-radius: 3px 3px 0 0;
+      transition: background-color 0.1s ease;
     }
 
-    .hist-bar.in-range {
+    .hist-bar.has-entries {
+      cursor: pointer;
+    }
+
+    .hist-bar.has-entries:hover {
+      background: rgba(107, 62, 38, 0.12);
+    }
+
+    .hist-bar-fill {
+      width: 100%;
+      background: #d7cfc2;
+      border-radius: 2px 2px 0 0;
+      pointer-events: none;
+      transition: background-color 0.1s ease, height 0.2s ease, transform 0.1s ease;
+    }
+
+    .hist-bar.in-range .hist-bar-fill {
       background: var(--accent);
+    }
+
+    .hist-bar.has-entries:hover .hist-bar-fill {
+      background: var(--accent-hover);
     }
 
     .dual-slider-wrap {
@@ -596,13 +620,56 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 7px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .active-filters-bar.visible {
       display: flex;
+    }
+
+    .active-filters-bar:has(.close-filters-bar-btn:hover),
+    .active-filters-bar:has(.close-filters-bar-btn:focus-visible) {
+      background: rgba(243, 234, 227, 0.72);
+      border-color: rgba(107, 62, 38, 0.45);
+      box-shadow: 0 2px 10px rgba(107, 62, 38, 0.1);
+    }
+
+    .active-filters-bar:has(.close-filters-bar-btn:hover) .filter-pill,
+    .active-filters-bar:has(.close-filters-bar-btn:focus-visible) .filter-pill {
+      border-color: rgba(107, 62, 38, 0.45);
+      background: rgba(255, 255, 255, 0.9);
+      opacity: 0.85;
+    }
+
+    .close-filters-bar-btn {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      font-size: 0.92rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .close-filters-bar-btn:hover,
+    .close-filters-bar-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
     }
 
     .filter-pill {
@@ -616,6 +683,7 @@
       padding: 4px 10px;
       font-size: 0.81rem;
       font-weight: 600;
+      transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
     }
 
     .filter-pill button {
@@ -1279,6 +1347,7 @@
       </div>
 
       <!-- Dodatkowe przełączniki i reset -->
+      <!-- Dodatkowe przełączniki -->
       <div class="toggles-row">
         <div class="toggles-group">
           <label class="check-label">
@@ -1294,7 +1363,6 @@
             <span id="onlyTranscriptsLabel">Tylko z transkrypcją</span>
           </label>
         </div>
-        <button type="button" class="btn" id="resetFiltersBtn">↺ <span id="resetFiltersLabel">Wyczyść filtry</span></button>
       </div>
 
       <!-- Pasek aktywnych filtrów -->
@@ -1403,7 +1471,7 @@
           undatedPill: 'Tylko z datą',
           onlyScans: 'Tylko ze skanami',
           onlyTranscripts: 'Tylko z transkrypcją',
-          resetFilters: 'Wyczyść filtry',
+          resetFilters: 'Resetuj filtry',
           sortDefault: 'Kolejność z ksiąg',
           sortYearAsc: 'Data: od najstarszych',
           sortYearDesc: 'Data: od najnowszych',
@@ -1455,7 +1523,7 @@
           undatedPill: 'Only with date',
           onlyScans: 'Only with scans',
           onlyTranscripts: 'Only with transcript',
-          resetFilters: 'Clear filters',
+          resetFilters: 'Reset filters',
           sortDefault: 'Register order',
           sortYearAsc: 'Date: oldest first',
           sortYearDesc: 'Date: newest first',
@@ -1530,7 +1598,6 @@
         includeUndatedToggle: $('includeUndatedToggle'),
         onlyScansToggle: $('onlyScansToggle'),
         onlyTranscriptsToggle: $('onlyTranscriptsToggle'),
-        resetFiltersBtn: $('resetFiltersBtn'),
         activeFiltersBar: $('activeFiltersBar'),
         resultsSummary: $('resultsSummary'),
         sortSelect: $('sortSelect'),
@@ -1701,7 +1768,6 @@
         $('includeUndatedLabel').textContent = d.includeUndated;
         $('onlyScansLabel').textContent = d.onlyScans;
         $('onlyTranscriptsLabel').textContent = d.onlyTranscripts;
-        $('resetFiltersLabel').textContent = d.resetFilters;
         $('sortDefaultOpt').textContent = d.sortDefault;
         $('sortYearAscOpt').textContent = d.sortYearAsc;
         $('sortYearDescOpt').textContent = d.sortYearDesc;
@@ -2130,15 +2196,25 @@
 
         for (let i = 0; i < span; i++) {
           const year = minY + i;
+          const count = counts[i];
           const bar = document.createElement('div');
           bar.className = 'hist-bar';
+          if (count > 0) {
+            bar.classList.add('has-entries');
+          }
           if (year >= state.yearMin && year <= state.yearMax) {
             bar.classList.add('in-range');
           }
           bar.dataset.year = String(year);
-          const pct = counts[i] === 0 ? 4 : Math.max(12, Math.round((counts[i] / peak) * 100));
-          bar.style.height = `${pct}%`;
-          bar.title = `${year}: ${counts[i]}`;
+          bar.dataset.count = String(count);
+          bar.title = `${year}: ${count}`;
+
+          const fill = document.createElement('div');
+          fill.className = 'hist-bar-fill';
+          const pct = count === 0 ? 4 : Math.max(12, Math.round((count / peak) * 100));
+          fill.style.height = `${pct}%`;
+
+          bar.appendChild(fill);
           els.histogramBars.appendChild(bar);
         }
       }
@@ -2353,6 +2429,15 @@
           span.innerHTML = `${escapeHtml(p.label)} <button type="button" data-clear-pill="${escapeHtml(p.type)}" aria-label="Usuń filtr">×</button>`;
           els.activeFiltersBar.appendChild(span);
         });
+
+        const closeAllBtn = document.createElement('button');
+        closeAllBtn.type = 'button';
+        closeAllBtn.className = 'close-filters-bar-btn';
+        closeAllBtn.dataset.clearAllFilters = '1';
+        closeAllBtn.title = d.resetFilters;
+        closeAllBtn.setAttribute('aria-label', d.resetFilters);
+        closeAllBtn.textContent = '✕';
+        els.activeFiltersBar.appendChild(closeAllBtn);
       }
 
       function highlightMatches(text, rawQuery) {
@@ -2656,10 +2741,11 @@
             .join('');
           els.modalBody.innerHTML = `<div class="transcript-paper">${paragraphsHtml || '<p>Dokument jest pusty.</p>'}</div>`;
         } catch (err) {
+          const detail = err && err.message ? escapeHtml(err.message) : '';
           els.modalBody.innerHTML = `
             <div class="state-box">
               <strong>Nie udało się wczytać transkrypcji w oknie podglądu.</strong>
-              <p style="margin:8px 0 0;">Sprawdź uprawnienia udostępniania dokumentu transkrypcji.</p>
+              ${detail ? `<p style="margin:8px 0 0;font-size:0.86rem;color:#8a3b2b;">${detail}</p>` : '<p style="margin:8px 0 0;">Sprawdź uprawnienia udostępniania dokumentu transkrypcji.</p>'}
             </div>
           `;
         }
@@ -2883,6 +2969,102 @@
       els.yearMinSlider.addEventListener('change', handleYearSliderCommit);
       els.yearMaxSlider.addEventListener('change', handleYearSliderCommit);
 
+      // Interaktywny histogram: przeciągnięcie zakresu lat lub kliknięcie pojedynczego roku
+      const histBrushState = {
+        active: false,
+        startYear: null,
+        currentYear: null,
+        moved: false,
+        startBarHasEntries: false
+      };
+
+      function getYearFromHistogramClientX(clientX) {
+        const rect = els.histogramBars.getBoundingClientRect();
+        if (!rect.width) return state.minBoundYear;
+        const ratio = Math.max(0, Math.min(0.999999, (clientX - rect.left) / rect.width));
+        const span = Math.max(1, state.maxBoundYear - state.minBoundYear + 1);
+        return Math.min(state.maxBoundYear, state.minBoundYear + Math.floor(ratio * span));
+      }
+
+      function previewHistogramRange(y1, y2) {
+        const nextMin = Math.max(state.minBoundYear, Math.min(y1, y2));
+        const nextMax = Math.min(state.maxBoundYear, Math.max(y1, y2));
+        state.yearMin = nextMin;
+        state.yearMax = nextMax;
+        els.yearMinSlider.value = String(nextMin);
+        els.yearMaxSlider.value = String(nextMax);
+        updateTimelineVisuals();
+      }
+
+      els.histogramBars.addEventListener('pointerdown', (ev) => {
+        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+        const bar = ev.target.closest('.hist-bar');
+        const clickedYear = bar ? Number(bar.dataset.year) : getYearFromHistogramClientX(ev.clientX);
+        if (!Number.isFinite(clickedYear)) return;
+
+        histBrushState.active = true;
+        histBrushState.startYear = clickedYear;
+        histBrushState.currentYear = clickedYear;
+        histBrushState.moved = false;
+        histBrushState.startBarHasEntries = bar ? Number(bar.dataset.count) > 0 : false;
+
+        if (els.histogramBars.setPointerCapture) {
+          try {
+            els.histogramBars.setPointerCapture(ev.pointerId);
+          } catch (e) {
+            // Ignoruj brak obsługi capture
+          }
+        }
+      });
+
+      els.histogramBars.addEventListener('pointermove', (ev) => {
+        if (!histBrushState.active) return;
+        const hoverYear = getYearFromHistogramClientX(ev.clientX);
+        if (hoverYear !== histBrushState.currentYear) {
+          histBrushState.moved = true;
+          histBrushState.currentYear = hoverYear;
+          previewHistogramRange(histBrushState.startYear, hoverYear);
+          clearTimeout(yearFilterDebounce);
+          yearFilterDebounce = setTimeout(() => {
+            applyYearFilterAndRender(true);
+          }, 130);
+        }
+      });
+
+      function finishHistogramBrush(ev) {
+        if (!histBrushState.active) return;
+        const { startYear, currentYear, moved, startBarHasEntries } = histBrushState;
+        histBrushState.active = false;
+        clearTimeout(yearFilterDebounce);
+
+        if (ev && els.histogramBars.releasePointerCapture) {
+          try {
+            els.histogramBars.releasePointerCapture(ev.pointerId);
+          } catch (e) {
+            // Ignoruj
+          }
+        }
+
+        if (moved) {
+          previewHistogramRange(startYear, currentYear);
+          applyYearFilterAndRender(true);
+          return;
+        }
+
+        // Pojedyncze kliknięcie bez przeciągania: działa tylko na niepustych słupkach
+        if (!startBarHasEntries) return;
+
+        if (state.yearMin === startYear && state.yearMax === startYear) {
+          previewHistogramRange(state.minBoundYear, state.maxBoundYear);
+        } else {
+          previewHistogramRange(startYear, startYear);
+        }
+        applyYearFilterAndRender(true);
+      }
+
+      els.histogramBars.addEventListener('pointerup', finishHistogramBrush);
+      els.histogramBars.addEventListener('pointercancel', finishHistogramBrush);
+
       els.includeUndatedToggle.addEventListener('change', () => {
         state.includeUndated = els.includeUndatedToggle.checked;
         applyYearFilterAndRender(true);
@@ -2896,10 +3078,6 @@
       els.onlyTranscriptsToggle.addEventListener('change', () => {
         state.onlyTranscripts = els.onlyTranscriptsToggle.checked;
         applyFiltersAndRender(true);
-      });
-
-      els.resetFiltersBtn.addEventListener('click', () => {
-        resetAllFilters(true);
       });
 
       els.sortSelect.addEventListener('change', () => {
@@ -2932,6 +3110,12 @@
       });
 
       els.activeFiltersBar.addEventListener('click', (ev) => {
+        const closeAllBtn = ev.target.closest('[data-clear-all-filters]');
+        if (closeAllBtn) {
+          resetAllFilters(true);
+          return;
+        }
+
         const btn = ev.target.closest('[data-clear-pill]');
         if (!btn) return;
         const type = btn.dataset.clearPill;
