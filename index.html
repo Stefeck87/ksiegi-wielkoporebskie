@@ -1346,7 +1346,6 @@
         <div class="year-axis" id="yearAxis"></div>
       </div>
 
-      <!-- Dodatkowe przełączniki i reset -->
       <!-- Dodatkowe przełączniki -->
       <div class="toggles-row">
         <div class="toggles-group">
@@ -1443,7 +1442,7 @@
 
       // Adres wdrożenia Google Apps Script Web App
       const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynW5LsBKgNMaacilsc5-dUDtTrEu8A0rgL8wjGgVTtpIg-8bUUTdMFZ9I1tQmdnc6YPw/exec';
-      const STORAGE_KEY = 'ksiegi_wielkoporebskie_v9';
+      const STORAGE_KEY = 'ksiegi_wielkoporebskie_v11';
       const STORAGE_TTL_MS = 1000 * 60 * 30; // 30 minut
 
       const $ = (id) => document.getElementById(id);
@@ -2764,7 +2763,7 @@
 
         const visibleIdx = state.filteredEntries.findIndex((e) => e.id === targetId);
         if (visibleIdx < 0) {
-          resetAllFilters(false);
+          resetAllFilters(true);
         }
 
         const idxAfter = state.filteredEntries.findIndex((e) => e.id === targetId);
