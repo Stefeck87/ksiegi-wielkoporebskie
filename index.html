@@ -1456,8 +1456,6 @@
           pageShort: 's.',
           entryShort: 'nr',
           reconstructedBadge: 'Rekonstrukcja',
-          openOriginalDrive: 'Otwórz oryginał na Dysku Google ↗',
-          openOriginalDoc: 'Otwórz w Dokumentach Google ↗',
           closeModalBtn: '✕ Zamknij'
         },
         en: {
@@ -1512,8 +1510,6 @@
           pageShort: 'p.',
           entryShort: 'no.',
           reconstructedBadge: 'Reconstructed',
-          openOriginalDrive: 'Open original in Google Drive ↗',
-          openOriginalDoc: 'Open in Google Docs ↗',
           closeModalBtn: '✕ Close'
         }
       };
@@ -2589,7 +2585,6 @@
                 <button type="button" class="btn" id="zoomResetBtn" title="Dopasuj">100%</button>
               </div>
             </div>
-            <a href="${escapeHtml(scan.url)}" target="_blank" rel="noopener noreferrer" class="btn">${escapeHtml(d.openOriginalDrive)}</a>
           `;
 
           const applyZoom = (newZoom) => {
@@ -2648,7 +2643,7 @@
 
         els.modalTitle.textContent = tr.title || `${formatBookName(entry.sheetName)} — ${d.transcriptBtn}`;
         els.modalBody.innerHTML = `<div class="state-box" style="border:none;"><div class="spinner"></div><div>Wczytywanie transkrypcji…</div></div>`;
-        els.modalFooter.innerHTML = `<span></span><a href="${escapeHtml(tr.url)}" target="_blank" rel="noopener noreferrer" class="btn">${escapeHtml(d.openOriginalDoc)}</a>`;
+        els.modalFooter.innerHTML = '';
         els.previewModal.classList.add('open');
 
         try {
