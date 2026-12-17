@@ -2588,7 +2588,7 @@
           `;
 
           const applyZoom = (newZoom) => {
-            zoomPct = Math.max(100, Math.min(350, newZoom));
+            zoomPct = Math.max(100, Math.min(400, newZoom));
             const badge = $('zoomBadge');
             if (badge) badge.textContent = `${zoomPct}%`;
             if (!img) return;
@@ -2609,6 +2609,32 @@
           if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => applyZoom(100));
 
           if (img && stage) {
+            stage.addEventListener('wheel', (ev) => {
+              ev.preventDefault();
+              const prevZoom = zoomPct;
+              const delta = ev.deltaY < 0 ? 25 : -25;
+              const nextZoom = Math.max(100, Math.min(400, prevZoom + delta));
+              if (nextZoom === prevZoom) return;
+
+              const rect = stage.getBoundingClientRect();
+              const cursorX = ev.clientX - rect.left;
+              const cursorY = ev.clientY - rect.top;
+              const ratio = nextZoom / prevZoom;
+
+              const targetScrollLeft = (stage.scrollLeft + cursorX) * ratio - cursorX;
+              const targetScrollTop = (stage.scrollTop + cursorY) * ratio - cursorY;
+
+              applyZoom(nextZoom);
+
+              if (nextZoom > 100) {
+                stage.scrollLeft = Math.max(0, targetScrollLeft);
+                stage.scrollTop = Math.max(0, targetScrollTop);
+              } else {
+                stage.scrollLeft = 0;
+                stage.scrollTop = 0;
+              }
+            }, { passive: false });
+
             img.addEventListener('mousedown', (ev) => {
               if (ev.button !== 0) return;
               ev.preventDefault();
